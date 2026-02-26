@@ -3,13 +3,13 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
-import { questionsByTopic, Question } from '@/lib/questions-data';
+import { questionsByTopic, Question, MultipleChoiceQuestion, FillInTheBlankQuestion, SpeechQuestion } from '@/lib/questions-data';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
-import { CheckCircle, XCircle, X } from 'lucide-react';
+import { CheckCircle, XCircle, X, Mic } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-// URLs for the sound effects
 const CORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_289689a740.mp3';
 const INCORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_c3919f3f9e.mp3';
 
@@ -43,20 +43,50 @@ export default function TopicPage() {
   );
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [selection, setSelection] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+  const [hasChecked, setHasChecked] = useState(false);
   const [correctAnswers, setCorrectAnswers] = useState(0);
   const [incorrectAnswers, setIncorrectAnswers] = useState<IncorrectAnswer[]>([]);
+  
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
 
   const correctSoundRef = useRef<HTMLAudioElement | null>(null);
   const incorrectSoundRef = useRef<HTMLAudioElement | null>(null);
 
-  // Initialize and preload audio on the client side to prevent hydration errors
   useEffect(() => {
     correctSoundRef.current = new Audio(CORRECT_SOUND_URL);
     incorrectSoundRef.current = new Audio(INCORRECT_SOUND_URL);
     correctSoundRef.current.load();
     incorrectSoundRef.current.load();
+    
+    // @ts-ignore
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.lang = 'es-ES';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        setIsListening(true);
+      };
+      recognition.onend = () => {
+        setIsListening(false);
+      };
+      recognition.onresult = (event) => {
+        const transcript = event.results[event.results.length - 1][0].transcript;
+        setSelection(transcript);
+      };
+      recognition.onerror = (event) => {
+        console.error("Speech recognition error", event.error);
+        setIsListening(false);
+      };
+      recognitionRef.current = recognition;
+    }
+
   }, []);
 
   if (!topic || !unit) {
@@ -86,41 +116,134 @@ export default function TopicPage() {
   const currentQuestion: Question = topicQuestions[currentQuestionIndex];
   const progress = ((currentQuestionIndex) / topicQuestions.length) * 100;
 
-  const handleAnswerSelect = (answer: string) => {
-    if (selectedAnswer) return; // Already answered
-    setSelectedAnswer(answer);
-    const correct = answer === currentQuestion.correctAnswer;
+  const handleCheck = () => {
+    if (hasChecked) { // "Continue" button was clicked
+        setHasChecked(false);
+        setSelection(null);
+        setIsCorrect(null);
+        if (currentQuestionIndex < topicQuestions.length - 1) {
+          setCurrentQuestionIndex(currentQuestionIndex + 1);
+        } else {
+          // Lesson finished - navigate to results page
+          const results = {
+            totalQuestions: topicQuestions.length,
+            correctAnswers: correctAnswers,
+            incorrectAnswers: incorrectAnswers,
+            topicId: topicId as string,
+          };
+          sessionStorage.setItem('quizResults', JSON.stringify(results));
+          router.push(`/quests/${topicId}/results`); 
+        }
+        return;
+    }
+    
+    // "Check" button was clicked
+    if (!selection) return;
+
+    let correct = false;
+    let answer = '';
+    if (currentQuestion.type === 'speech') {
+        answer = (currentQuestion as SpeechQuestion).sentence;
+    } else {
+        answer = (currentQuestion as MultipleChoiceQuestion | FillInTheBlankQuestion).correctAnswer;
+    }
+
+    const normalizedSelection = selection.trim().toLowerCase().replace(/[.?!,]/g, '');
+    const normalizedAnswer = answer.trim().toLowerCase().replace(/[.?!,]/g, '');
+
+    if (normalizedSelection === normalizedAnswer) {
+        correct = true;
+    }
+    
+    setHasChecked(true);
     setIsCorrect(correct);
     if(correct) {
         setCorrectAnswers(c => c + 1);
         correctSoundRef.current?.play();
     } else {
         incorrectSoundRef.current?.play();
-        setIncorrectAnswers(prev => [...prev, { question: currentQuestion, selectedAnswer: answer }]);
+        setIncorrectAnswers(prev => [...prev, { question: currentQuestion, selectedAnswer: selection }]);
     }
   };
+  
+  const renderQuestion = () => {
+    switch(currentQuestion.type) {
+        case 'multiple-choice': {
+            const q = currentQuestion as MultipleChoiceQuestion;
+            return (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {q.options.map((option) => {
+                        const isSelected = selection === option;
+                        const isCorrectAnswer = option === q.correctAnswer;
+                        return (
+                            <Button
+                                key={option}
+                                onClick={() => setSelection(option)}
+                                className={cn(
+                                    "h-auto text-lg py-4 whitespace-normal justify-start text-left",
+                                    "border-b-4 text-card-foreground",
+                                    !hasChecked && `border-gray-300 bg-card ${isSelected ? 'bg-secondary border-primary' : 'hover:bg-muted'}`,
+                                    hasChecked && isCorrectAnswer && "bg-green-500 border-green-700 text-white hover:bg-green-500",
+                                    hasChecked && isSelected && !isCorrectAnswer && "bg-red-500 border-red-700 text-white hover:bg-red-500",
+                                    hasChecked && !isSelected && !isCorrectAnswer && "bg-card border-gray-300 text-muted-foreground opacity-50"
+                                )}
+                                disabled={hasChecked}
+                            >
+                                {option}
+                            </Button>
+                        );
+                    })}
+                </div>
+            )
+        }
+        case 'fill-in-the-blank': {
+            const q = currentQuestion as FillInTheBlankQuestion;
+            const isCorrectAnswer = selection === q.correctAnswer;
+            return (
+                 <div className="flex items-center justify-center gap-2 text-2xl">
+                    <span>{q.sentenceParts[0]}</span>
+                    <Input 
+                        type="text" 
+                        value={selection || ''}
+                        onChange={(e) => setSelection(e.target.value)}
+                        placeholder="Type here"
+                        className={cn(
+                            "w-40 text-2xl h-14 text-center",
+                            hasChecked && (isCorrectAnswer ? "bg-green-100 border-green-500" : "bg-red-100 border-red-500")
+                        )}
+                        disabled={hasChecked}
+                        autoFocus
+                    />
+                    <span>{q.sentenceParts[1]}</span>
+                </div>
+            )
+        }
+        case 'speech': {
+            const q = currentQuestion as SpeechQuestion;
+            return (
+                <div className="text-center space-y-6">
+                    <p className="text-3xl font-bold">{q.sentence}</p>
+                    <Button 
+                        size="icon" 
+                        className={cn("h-24 w-24 rounded-full", isListening && "animate-pulse bg-red-500")}
+                        onClick={() => recognitionRef.current?.start()}
+                        disabled={isListening || hasChecked}
+                    >
+                        <Mic className="h-10 w-10" />
+                    </Button>
+                    <p className="h-8 text-muted-foreground text-lg">{selection || (isListening ? "Listening..." : "Tap the mic to speak")}</p>
+                </div>
+            )
+        }
+        default:
+            return <p>Unsupported question type</p>;
+    }
+  }
 
-  const handleContinue = () => {
-    setSelectedAnswer(null);
-    setIsCorrect(null);
-    if (currentQuestionIndex < topicQuestions.length - 1) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
-    } else {
-      // Lesson finished - navigate to results page
-      const results = {
-        totalQuestions: topicQuestions.length,
-        correctAnswers: correctAnswers,
-        incorrectAnswers: incorrectAnswers,
-        topicId: topicId as string,
-      };
-      sessionStorage.setItem('quizResults', JSON.stringify(results));
-      router.push(`/quests/${topicId}/results`); 
-    }
-  };
 
   return (
     <div className="flex flex-col h-screen bg-secondary">
-      <header className="p-4 flex items-center gap-4 border-b">
+      <header className="p-4 flex items-center gap-4 border-b bg-background">
         <Button variant="ghost" size="icon" onClick={() => router.push('/quests')}>
           <X className="h-6 w-6 text-muted-foreground" />
         </Button>
@@ -128,55 +251,51 @@ export default function TopicPage() {
       </header>
       <main className="flex-1 flex items-center justify-center p-4">
         <div className="w-full max-w-2xl mx-auto">
-            <h2 className="text-2xl font-bold text-center mb-8">{currentQuestion.question}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {currentQuestion.options.map((option) => {
-                    const isSelected = selectedAnswer === option;
-                    const isCorrectAnswer = option === currentQuestion.correctAnswer;
-                    
-                    return (
-                        <Button
-                            key={option}
-                            onClick={() => handleAnswerSelect(option)}
-                            className={cn(
-                                "h-auto text-lg py-4 whitespace-normal justify-start text-left",
-                                "border-b-4 text-card-foreground",
-                                !selectedAnswer && "border-gray-300 bg-card hover:bg-muted",
-                                selectedAnswer && isCorrectAnswer && "bg-green-500 border-green-700 text-white hover:bg-green-500",
-                                selectedAnswer && isSelected && !isCorrectAnswer && "bg-red-500 border-red-700 text-white hover:bg-red-500",
-                                selectedAnswer && !isSelected && !isCorrectAnswer && "bg-card border-gray-300 text-muted-foreground opacity-50"
-                            )}
-                            disabled={!!selectedAnswer}
-                        >
-                            {option}
-                        </Button>
-                    );
-                })}
-            </div>
+            <h2 className="text-2xl font-bold text-center mb-8">{currentQuestion.prompt}</h2>
+            {renderQuestion()}
         </div>
       </main>
-      {selectedAnswer !== null && (
-        <div className={cn(
-            "p-4 border-t-2",
-            isCorrect ? "bg-green-100 border-green-500" : "bg-red-100 border-red-500"
+      
+      <div className={cn(
+            "p-4 border-t-2 bg-secondary",
+            hasChecked && isCorrect && "bg-green-100 border-green-500",
+            hasChecked && !isCorrect && "bg-red-100 border-red-500"
         )}>
             <div className="max-w-2xl mx-auto flex items-center justify-between">
-                <div className="flex items-center gap-4 font-bold">
-                    {isCorrect ? (
-                        <CheckCircle className="h-10 w-10 text-green-500" />
-                    ) : (
-                        <XCircle className="h-10 w-10 text-red-500" />
-                    )}
-                    <span className={cn("text-xl", isCorrect ? "text-green-500" : "text-red-500")}>
-                        {isCorrect ? "Correct!" : "Incorrect!"}
-                    </span>
-                </div>
-                <Button onClick={handleContinue} className={cn(isCorrect ? "bg-green-500 hover:bg-green-600" : "bg-red-500 hover:bg-red-600", "text-white text-lg font-bold px-8 py-6 rounded-2xl border-b-4", isCorrect ? "border-green-700" : "border-red-700")}>
-                    Continue
+                {hasChecked ? (
+                    <div className="flex items-center gap-4 font-bold">
+                        {isCorrect ? (
+                            <CheckCircle className="h-10 w-10 text-green-500" />
+                        ) : (
+                            <XCircle className="h-10 w-10 text-red-500" />
+                        )}
+                        <div className="flex flex-col">
+                             <span className={cn("text-xl", isCorrect ? "text-green-500" : "text-red-500")}>
+                                {isCorrect ? "Correct!" : "Incorrect!"}
+                            </span>
+                            {!isCorrect && currentQuestion.type !== 'speech' && (
+                                <p className="text-sm font-medium text-muted-foreground">Correct answer: <span className="font-bold text-foreground">{(currentQuestion as (MultipleChoiceQuestion | FillInTheBlankQuestion)).correctAnswer}</span></p>
+                            )}
+                             {!isCorrect && currentQuestion.type === 'speech' && (
+                                <p className="text-sm font-medium text-muted-foreground">You said: <span className="font-bold text-foreground">{selection}</span></p>
+                            )}
+                        </div>
+                    </div>
+                ) : <div className="h-10 w-10"></div> }
+                <Button 
+                    onClick={handleCheck} 
+                    disabled={!selection && !hasChecked}
+                    className={cn(
+                        "text-white text-lg font-bold px-8 py-6 rounded-2xl border-b-4",
+                        !hasChecked && "bg-primary hover:bg-primary/90 border-purple-800",
+                        hasChecked && isCorrect && "bg-green-500 hover:bg-green-600 border-green-700",
+                        hasChecked && !isCorrect && "bg-red-500 hover:bg-red-600 border-red-700"
+                     )}
+                >
+                    {hasChecked ? "Continue" : "Check"}
                 </Button>
             </div>
         </div>
-      )}
     </div>
   );
 }
