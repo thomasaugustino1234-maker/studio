@@ -24,9 +24,9 @@ export function UserProfile() {
     <DropdownMenuContent side="right" align="start" className="w-56">
       <DropdownMenuLabel>
         <div className="flex flex-col space-y-1">
-          <p className="text-sm font-medium leading-none">Lingo User</p>
+          <p className="text-sm font-medium leading-none">Jacob</p>
           <p className="text-xs leading-none text-muted-foreground">
-            user@lingolink.com
+            jacob@lingolink.com
           </p>
         </div>
       </DropdownMenuLabel>
@@ -60,7 +60,7 @@ export function UserProfile() {
           <Button variant="ghost" className="w-full justify-start p-2">
             <Avatar className="h-8 w-8">
               {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
-              <AvatarFallback>LU</AvatarFallback>
+              <AvatarFallback>J</AvatarFallback>
             </Avatar>
             <span className="sr-only">Toggle user menu</span>
           </Button>
@@ -75,11 +75,11 @@ export function UserProfile() {
       <div className="flex items-center gap-2 overflow-hidden">
         <Avatar className="h-8 w-8">
           {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
-          <AvatarFallback>LU</AvatarFallback>
+          <AvatarFallback>J</AvatarFallback>
         </Avatar>
         <div className="flex flex-col truncate">
-          <span className="text-sm font-semibold truncate">Lingo User</span>
-          <span className="text-xs text-muted-foreground truncate">user@lingolink.com</span>
+          <span className="text-sm font-semibold truncate">Jacob</span>
+          <span className="text-xs text-muted-foreground truncate">jacob@lingolink.com</span>
         </div>
       </div>
       <DropdownMenu>
