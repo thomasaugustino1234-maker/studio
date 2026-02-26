@@ -27,33 +27,30 @@ export default function Home() {
 
   return (
     <div className="flex flex-col h-full bg-background text-foreground">
-      <header className="flex items-center justify-between p-4 sm:p-6">
+      <header className="flex items-center justify-between p-4 sm:p-6 border-b">
         <div className="flex items-center gap-4">
-          <Avatar className="h-12 w-12">
-            {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
-            <AvatarFallback>J</AvatarFallback>
-          </Avatar>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold">Hello, Jacob!</h1>
-            <p className="text-sm text-muted-foreground">Let's learn something new today!</p>
+          <div className="md:hidden">
+            <SidebarTrigger />
           </div>
+          <h1 className="text-2xl font-bold">Hello, Jacob!</h1>
         </div>
         <div className="flex items-center gap-4">
-          <div className="relative hidden sm:block">
+          <div className="relative hidden md:block">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search..." className="w-64 pl-10 bg-card border-border" />
+            <Input placeholder="Search..." className="w-64 pl-10 bg-card" />
           </div>
           <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-6 w-6" />
           </Button>
-          <div className="lg:hidden">
-            <SidebarTrigger />
-          </div>
+          <Avatar className="h-10 w-10">
+            {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
+            <AvatarFallback>J</AvatarFallback>
+          </Avatar>
         </div>
       </header>
 
       <main className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6">
-        <Card className="shadow-lg rounded-3xl bg-card overflow-hidden">
+        <Card className="rounded-lg bg-card overflow-hidden">
           <CardContent className="p-0 flex flex-col md:flex-row items-center">
             {spainFlag && (
                 <div className="w-full md:w-1/3">
@@ -69,15 +66,15 @@ export default function Home() {
             )}
             <div className="p-6 w-full md:w-2/3">
               <p className="text-sm font-semibold text-primary">CONTINUE LEARNING</p>
-              <CardTitle className="text-2xl font-bold mt-2">Spanish B2</CardTitle>
-              <CardDescription className="text-muted-foreground mt-2">
+              <CardTitle className="text-xl font-bold mt-1">Spanish B2</CardTitle>
+              <CardDescription className="text-muted-foreground mt-1">
                 You have completed 6 out of 10 lessons.
               </CardDescription>
               <div className="flex items-center gap-4 mt-4">
                 <Progress value={60} className="w-full h-2" />
                 <span className="text-sm font-semibold">60%</span>
               </div>
-              <Button className="mt-6 bg-primary text-primary-foreground hover:bg-primary/90">
+              <Button className="mt-6">
                 <PlayCircle className="w-5 h-5 mr-2" />
                 Continue lesson
               </Button>
@@ -88,39 +85,37 @@ export default function Home() {
         <div>
             <h2 className="text-xl font-bold mb-4">Weekly Activity</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="shadow-lg rounded-3xl bg-card">
+              <Card className="rounded-lg bg-card">
                 <CardContent className="p-6 flex items-center gap-6">
-                    <div className="bg-primary/10 p-4 rounded-xl">
-                        <Star className="w-8 h-8 text-primary" />
+                    <div className="bg-primary/10 p-3 rounded-lg">
+                        <Star className="w-6 h-6 text-primary" />
                     </div>
                     <div>
                         <p className="text-sm text-muted-foreground">Points</p>
-                        <p className="text-3xl font-bold">1,200</p>
+                        <p className="text-2xl font-bold">1,200</p>
                     </div>
                 </CardContent>
               </Card>
-              <Card className="shadow-lg rounded-3xl bg-card">
+              <Card className="rounded-lg bg-card">
                 <CardContent className="p-6 flex items-center gap-6">
-                    <div className="bg-accent/10 p-4 rounded-xl">
-                        <Crown className="w-8 h-8 text-accent" />
+                    <div className="bg-accent/10 p-3 rounded-lg">
+                        <Crown className="w-6 h-6 text-accent" />
                     </div>
                     <div>
                         <p className="text-sm text-muted-foreground">Leaderboard</p>
-                        <p className="text-3xl font-bold">#5</p>
+                        <p className="text-2xl font-bold">#5</p>
                     </div>
                 </CardContent>
               </Card>
             </div>
         </div>
 
-        <Card className="shadow-lg rounded-3xl bg-card">
+        <Card className="rounded-lg bg-card">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle className="text-xl font-bold">Monthly Progress</CardTitle>
-            <Button variant="ghost" size="icon">
-              <MoreHorizontal className="w-5 h-5" />
-            </Button>
+            <MoreHorizontal className="w-5 h-5 text-muted-foreground" />
           </CardHeader>
-          <CardContent>
+          <CardContent className="pt-0">
             <div className="h-60">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={progressData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
@@ -128,7 +123,7 @@ export default function Home() {
                   <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
                   <YAxis tickLine={false} axisLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
                   <Tooltip
-                    cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 2 }}
+                    cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1 }}
                     contentStyle={{
                       background: 'hsl(var(--card))',
                       borderRadius: 'var(--radius)',
@@ -136,8 +131,7 @@ export default function Home() {
                     }}
                     labelStyle={{ color: 'hsl(var(--foreground))' }}
                   />
-                  <Legend />
-                  <Line type="monotone" dataKey="progress" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ r: 5, fill: 'hsl(var(--primary))' }} activeDot={{ r: 8 }} name="Progress" />
+                  <Line type="monotone" dataKey="progress" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: 'hsl(var(--primary))' }} activeDot={{ r: 6 }} name="Progress" />
                 </LineChart>
               </ResponsiveContainer>
             </div>
