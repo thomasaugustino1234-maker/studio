@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Image as ImageIcon, MessageCircle, Heart, Share2, MoreHorizontal, Bookmark, AlertCircle, EyeOff, UserX, Send } from "lucide-react";
 import Image from 'next/image';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
-import { communityPosts, CommunityPost, Comment } from '@/lib/community-data';
+import { communityPosts as initialCommunityPosts, CommunityPost, Comment } from '@/lib/community-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
@@ -17,7 +17,38 @@ import { useToast } from '@/hooks/use-toast';
 
 const currentUserAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
-const CreatePostForm = () => {
+const CreatePostForm = ({ onCreatePost }: { onCreatePost: (content: string, imageId?: string) => void }) => {
+    const [content, setContent] = useState('');
+    const [includeImage, setIncludeImage] = useState(false);
+    const { toast } = useToast();
+
+    const handleSubmit = () => {
+        if (!content.trim() && !includeImage) {
+            toast({
+                variant: 'destructive',
+                title: 'Cannot create empty post',
+                description: 'Please write something or add an image before posting.',
+            });
+            return;
+        }
+
+        let imageId: string | undefined;
+        if (includeImage) {
+            const availableImages = PlaceHolderImages.filter(img => img.id.includes('community-post-image') || img.id.includes('shop-'));
+            if (availableImages.length > 0) {
+                 imageId = availableImages[Math.floor(Math.random() * availableImages.length)].id;
+            }
+            toast({
+                title: "Image Added",
+                description: "A placeholder image has been attached to your post.",
+            });
+        }
+        
+        onCreatePost(content, imageId);
+        setContent('');
+        setIncludeImage(false);
+    };
+
     return (
         <Card className="rounded-3xl shadow-sm">
             <CardContent className="p-4">
@@ -27,12 +58,25 @@ const CreatePostForm = () => {
                         <AvatarFallback>J</AvatarFallback>
                     </Avatar>
                     <div className="w-full">
-                        <Textarea placeholder="What's on your mind, Jacob?" className="bg-secondary border-none text-base h-24"/>
+                        <Textarea 
+                            placeholder="What's on your mind, Jacob?" 
+                            className="bg-secondary border-none text-base h-24"
+                            value={content}
+                            onChange={(e) => setContent(e.target.value)}
+                        />
                         <div className="flex justify-between items-center mt-2">
                              <div className="flex gap-2">
-                                <Button variant="ghost" size="icon" className="text-muted-foreground"><ImageIcon className="w-5 h-5"/></Button>
+                                <Button 
+                                    variant="ghost" 
+                                    size="icon" 
+                                    className={cn("text-muted-foreground", includeImage && "text-primary bg-accent")}
+                                    onClick={() => setIncludeImage(!includeImage)}
+                                    aria-label="Add image"
+                                >
+                                    <ImageIcon className="w-5 h-5"/>
+                                </Button>
                              </div>
-                             <Button className="rounded-full font-bold">Post</Button>
+                             <Button className="rounded-full font-bold" onClick={handleSubmit}>Post</Button>
                         </div>
                     </div>
                 </div>
@@ -79,18 +123,41 @@ const PostComment = ({ comment }: { comment: Comment }) => {
     );
 };
 
-const PostCard = ({ post }: { post: CommunityPost }) => {
-    const { toast } = useToast();
+
+const PostCard = ({ 
+    post,
+    onLike,
+    onAddComment,
+    onShare,
+    onMenuAction,
+    onDeletePost
+}: { 
+    post: CommunityPost;
+    onLike: (postId: string, liked: boolean) => void;
+    onAddComment: (postId: string, commentText: string) => void;
+    onShare: () => void;
+    onMenuAction: (action: string) => void;
+    onDeletePost: (postId: string) => void;
+}) => {
+    const [isLiked, setIsLiked] = useState(false);
+    const [newComment, setNewComment] = useState('');
     const authorAvatar = PlaceHolderImages.find(img => img.id === post.authorAvatarId);
     const postImage = post.imageId ? PlaceHolderImages.find(img => img.id === post.imageId) : null;
     const isOwnPost = post.author === 'Jacob';
 
-    const handleMenuClick = (action: string) => {
-        toast({ title: "Action", description: `${action} clicked!` });
+    const handleLikeClick = () => {
+        onLike(post.id, !isLiked);
+        setIsLiked(!isLiked);
+    };
+    
+    const handleCommentSubmit = () => {
+        if (!newComment.trim()) return;
+        onAddComment(post.id, newComment);
+        setNewComment('');
     };
 
     return (
-        <Card className="rounded-3xl shadow-sm overflow-hidden">
+        <Card className="rounded-3xl shadow-sm overflow-hidden animate-in fade-in-50">
             <CardHeader className="flex flex-row items-center gap-3 p-4">
                 <Avatar>
                     {authorAvatar && <AvatarImage src={authorAvatar.imageUrl} alt={post.author} />}
@@ -107,27 +174,27 @@ const PostCard = ({ post }: { post: CommunityPost }) => {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => handleMenuClick('Save to Library')}>
+                        <DropdownMenuItem onClick={() => onMenuAction('Save post to Library')}>
                             <Bookmark className="mr-2 h-4 w-4" />
                             <span>Save post to Library</span>
                         </DropdownMenuItem>
                         {isOwnPost ? (
                             <>
-                                <DropdownMenuItem onClick={() => handleMenuClick('Edit post')}><span>Edit Post</span></DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => handleMenuClick('Delete post')} className="text-destructive"><span>Delete Post</span></DropdownMenuItem>
+                                <DropdownMenuItem disabled onClick={() => onMenuAction('Edit post')}><span>Edit Post</span></DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => onDeletePost(post.id)} className="text-destructive focus:bg-destructive/10 focus:text-destructive"><span>Delete Post</span></DropdownMenuItem>
                             </>
                         ) : (
                             <>
                                 <DropdownMenuSeparator />
-                                <DropdownMenuItem onClick={() => handleMenuClick('Not interested')}>
+                                <DropdownMenuItem onClick={() => onMenuAction('Not interested')}>
                                     <EyeOff className="mr-2 h-4 w-4" />
                                     <span>Not interested</span>
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => handleMenuClick(`Don't recommend ${post.author}`)}>
+                                <DropdownMenuItem onClick={() => onMenuAction(`Don't recommend ${post.author}`)}>
                                     <UserX className="mr-2 h-4 w-4" />
                                     <span>Don't recommend {post.author}</span>
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => handleMenuClick('Report post')} className="text-destructive">
+                                <DropdownMenuItem onClick={() => onMenuAction('Report post')} className="text-destructive focus:text-destructive">
                                     <AlertCircle className="mr-2 h-4 w-4" />
                                     <span>Report post</span>
                                 </DropdownMenuItem>
@@ -149,16 +216,18 @@ const PostCard = ({ post }: { post: CommunityPost }) => {
             <CardFooter className="p-4 flex flex-col items-start gap-4">
                  <div className="flex justify-between w-full text-muted-foreground">
                     <div className="flex items-center gap-1 text-sm">
-                       <Heart className="w-4 h-4 text-red-500 fill-current"/>
+                       <Heart className={cn("w-4 h-4 transition-colors", isLiked ? "text-red-500 fill-current" : "")}/>
                        <span>{post.likes}</span>
                     </div>
                     <span className="text-sm">{post.comments.length} comments</span>
                  </div>
                  <Separator />
                  <div className="grid grid-cols-3 w-full gap-2">
-                    <Button variant="ghost" className="font-bold text-muted-foreground"><Heart className="mr-2 w-5 h-5"/> Like</Button>
+                    <Button variant="ghost" className="font-bold text-muted-foreground" onClick={handleLikeClick}>
+                        <Heart className={cn("mr-2 w-5 h-5 transition-colors", isLiked && "text-red-500 fill-current")} /> Like
+                    </Button>
                     <Button variant="ghost" className="font-bold text-muted-foreground"><MessageCircle className="mr-2 w-5 h-5"/> Comment</Button>
-                    <Button variant="ghost" className="font-bold text-muted-foreground"><Share2 className="mr-2 w-5 h-5"/> Share</Button>
+                    <Button variant="ghost" className="font-bold text-muted-foreground" onClick={onShare}><Share2 className="mr-2 w-5 h-5"/> Share</Button>
                  </div>
                  <Separator />
                  <div className="w-full space-y-4">
@@ -168,12 +237,17 @@ const PostCard = ({ post }: { post: CommunityPost }) => {
                              {currentUserAvatar && <AvatarImage src={currentUserAvatar.imageUrl} alt="Jacob" />}
                              <AvatarFallback>J</AvatarFallback>
                         </Avatar>
-                        <div className="relative flex-1">
-                             <Input placeholder="Write a comment..." className="rounded-full bg-secondary pr-12"/>
-                             <Button size="icon" variant="ghost" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full text-muted-foreground">
+                        <form onSubmit={(e) => { e.preventDefault(); handleCommentSubmit(); }} className="relative flex-1">
+                             <Input 
+                                placeholder="Write a comment..." 
+                                className="rounded-full bg-secondary pr-12"
+                                value={newComment}
+                                onChange={(e) => setNewComment(e.target.value)}
+                             />
+                             <Button type="submit" size="icon" variant="ghost" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full text-muted-foreground">
                                 <Send className="w-5 h-5"/>
                              </Button>
-                        </div>
+                        </form>
                      </div>
                  </div>
             </CardFooter>
@@ -199,6 +273,70 @@ const CommunityRules = () => (
 );
 
 export default function CommunityPage() {
+  const [posts, setPosts] = useState<CommunityPost[]>(initialCommunityPosts);
+  const { toast } = useToast();
+
+  const handleCreatePost = (content: string, imageId?: string) => {
+    const newPost: CommunityPost = {
+      id: `post${Date.now()}`,
+      author: 'Jacob',
+      authorAvatarId: 'user-avatar',
+      timestamp: 'Just now',
+      content: content,
+      imageId: imageId,
+      likes: 0,
+      comments: [],
+    };
+    setPosts([newPost, ...posts]);
+    toast({ title: "Post created!", description: "Your post is now live." });
+  };
+
+  const handleLike = (postId: string, liked: boolean) => {
+    setPosts(currentPosts => currentPosts.map(p => 
+      p.id === postId 
+        ? { ...p, likes: liked ? p.likes + 1 : Math.max(0, p.likes - 1) }
+        : p
+    ));
+    if (liked) {
+      toast({ title: "Liked post!" });
+    }
+  };
+
+  const handleAddComment = (postId: string, commentText: string) => {
+    const newComment: Comment = {
+      id: `c${Date.now()}`,
+      author: 'Jacob',
+      authorAvatarId: 'user-avatar',
+      content: commentText,
+      timestamp: 'Just now',
+      replies: [],
+    };
+    setPosts(currentPosts => currentPosts.map(p => 
+      p.id === postId 
+        ? { ...p, comments: [...p.comments, newComment] } 
+        : p
+    ));
+    toast({ title: "Comment posted!" });
+  };
+  
+  const handleShare = () => {
+    toast({ title: "Shared!", description: "A link to the post has been copied to your clipboard." });
+    navigator.clipboard.writeText(window.location.href);
+  };
+  
+  const handleMenuAction = (action: string) => {
+    toast({ title: "Action", description: `${action} clicked!` });
+  };
+    
+  const handleDeletePost = (postId: string) => {
+    setPosts(currentPosts => currentPosts.filter(p => p.id !== postId));
+    toast({
+        variant: "destructive",
+        title: "Post Deleted",
+        description: "Your post has been permanently removed.",
+    });
+  };
+
   return (
     <div className="flex flex-col h-full bg-secondary text-foreground">
        <header className="flex items-center justify-between p-4 sm:p-6 border-b bg-background sticky top-0 z-10">
@@ -212,8 +350,18 @@ export default function CommunityPage() {
          <div className="max-w-4xl mx-auto p-4 sm:p-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-6">
-                     <CreatePostForm />
-                     {communityPosts.map(post => <PostCard key={post.id} post={post} />)}
+                     <CreatePostForm onCreatePost={handleCreatePost} />
+                     {posts.map(post => 
+                        <PostCard 
+                            key={post.id} 
+                            post={post}
+                            onLike={handleLike}
+                            onAddComment={handleAddComment}
+                            onShare={handleShare}
+                            onMenuAction={handleMenuAction}
+                            onDeletePost={handleDeletePost}
+                        />
+                    )}
                 </div>
                 <div className="hidden lg:block space-y-6">
                     <CommunityRules />
