@@ -27,56 +27,56 @@
     {
       "id": "shop-double-xp",
       "description": "Icon for a double XP boost.",
-      "imageUrl": "https://picsum.photos/seed/shop-xp/600/400",
-      "imageHint": "2D boost"
+      "imageUrl": "https://images.unsplash.com/photo-1643449689391-f798261a16ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHwyRCUyMGJvb3N0JTIwaWNvbnxlbnwwfHx8fDE3NzIxMDI4NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D boost icon"
     },
     {
       "id": "shop-streak-freeze",
       "description": "Icon for a streak freeze.",
-      "imageUrl": "https://picsum.photos/seed/shop-freeze/600/400",
-      "imageHint": "2D shield"
+      "imageUrl": "https://images.unsplash.com/photo-1701009711394-abd8ff7e8b6c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHwyRCUyMHNoaWVsZCUyMGljb258ZW58MHx8fHwxNzcyMTAyODQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D shield icon"
     },
     {
       "id": "shop-extra-hearts",
       "description": "Icon for extra hearts.",
-      "imageUrl": "https://images.unsplash.com/photo-1715111965952-12f4cd5e66f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHwyRCUyMGhlYXJ0fGVufDB8fHx8MTc3MjEwMjY1MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "2D heart"
+      "imageUrl": "https://images.unsplash.com/photo-1723401697770-d69c9955dfff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHwyRCUyMGhlYXJ0JTIwaWNvbnxlbnwwfHx8fDE3NzIxMDI4NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D heart icon"
     },
     {
       "id": "shop-timed-challenge",
       "description": "Icon for a timed challenge.",
-      "imageUrl": "https://images.unsplash.com/photo-1652081204253-0d3e597ff8bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHwyRCUyMHN0b3B3YXRjaHxlbnwwfHx8fDE3NzIxMDI2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "2D stopwatch"
+      "imageUrl": "https://images.unsplash.com/photo-1754181545097-e6cedb74e9cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHwyRCUyMGNsb2NrJTIwaWNvbnxlbnwwfHx8fDE3NzIxMDI4NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D clock icon"
     },
     {
       "id": "shop-golden-parrot",
       "description": "A golden outfit for a parrot.",
-      "imageUrl": "https://images.unsplash.com/photo-1755428939253-87f1b07e0934?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHwyRCUyMGdvbGQlMjBwYXJyb3R8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1718128018787-a1bf62f48460?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHwyRCUyMGdvbGQlMjBwYXJyb3R8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "2D gold parrot"
     },
     {
       "id": "shop-pirate-hat",
       "description": "A pirate hat.",
-      "imageUrl": "https://picsum.photos/seed/shop-hat/600/400",
+      "imageUrl": "https://picsum.photos/seed/cartoon-pirate-hat-2/600/400",
       "imageHint": "2D pirate hat"
     },
     {
       "id": "shop-sunglasses",
       "description": "A pair of cool sunglasses.",
-      "imageUrl": "https://images.unsplash.com/photo-1722842529792-abe6d32f18b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHwyRCUyMHN1bmdsYXNzZXN8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "2D sunglasses"
+      "imageUrl": "https://images.unsplash.com/photo-1664138304202-89287d0b730b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHwyRCUyMHN1bmdsYXNzZXMlMjBpY29ufGVufDB8fHx8MTc3MjEwMjg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D sunglasses icon"
     },
     {
       "id": "shop-french-pack",
       "description": "Icon for French lessons pack.",
-      "imageUrl": "https://images.unsplash.com/photo-1660412394132-d52b4edc0c32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHwyRCUyMGZyYW5jZXxlbnwwfHx8fDE3NzIxMDI2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "2D france"
+      "imageUrl": "https://images.unsplash.com/photo-1569153775462-4acce221badc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHwyRCUyMGVpZmZlbCUyMHRvd2VyfGVufDB8fHx8MTc3MjEwMjg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D eiffel tower"
     },
     {
       "id": "shop-japanese-pack",
       "description": "Icon for Japanese lessons pack.",
-      "imageUrl": "https://images.unsplash.com/photo-1764344516636-5fc5cc68c094?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8MkQlMjBqYXBhbnxlbnwwfHx8fDE3NzIxMDI2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "2D japan"
+      "imageUrl": "https://images.unsplash.com/photo-1764112407865-45f4b9d612ec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHwyRCUyMHRvcmlpJTIwZ2F0ZXxlbnwwfHx8fDE3NzIxMDI4NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D torii gate"
     },
     {
       "id": "shop-mystery-box",
@@ -87,14 +87,14 @@
     {
       "id": "shop-pro-badge",
       "description": "A pro badge.",
-      "imageUrl": "https://picsum.photos/seed/shop-badge/600/400",
-      "imageHint": "2D badge"
+      "imageUrl": "https://images.unsplash.com/photo-1763634706820-5e06b516d297?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHwyRCUyMG1lZGFsJTIwaWNvbnxlbnwwfHx8fDE3NzIxMDI4NDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D medal icon"
     },
     {
       "id": "shop-custom-theme",
       "description": "Icon for a custom theme.",
-      "imageUrl": "https://images.unsplash.com/photo-1664584072375-5f1546698227?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHwyRCUyMHBhbGV0dGV8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "2D palette"
+      "imageUrl": "https://images.unsplash.com/photo-1579547621309-5e57ab324182?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHwyRCUyMHBhbGV0dGUlMjBpY29ufGVufDB8fHx8MTc3MjEwMjg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D palette icon"
     }
   ]
 }
