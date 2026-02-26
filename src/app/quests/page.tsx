@@ -7,6 +7,14 @@ import { questsData, Unit, Topic } from '@/lib/quests-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles, X } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogDescription,
+} from "@/components/ui/dialog"
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -144,10 +152,30 @@ const UnitSection = ({ unit, isLastUnit }: { unit: Unit, isLastUnit: boolean }) 
               <CardDescription className="text-primary-foreground/80 font-bold">Unit {unit.unitNumber}</CardDescription>
               <CardTitle>{unit.title}</CardTitle>
             </div>
-            <Button variant="secondary" className="bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/30 rounded-xl">
-              <BookOpen className="mr-2 h-5 w-5" />
-              <span className="font-bold">Guidebook</span>
-            </Button>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="secondary" className="bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/30 rounded-xl">
+                  <BookOpen className="mr-2 h-5 w-5" />
+                  <span className="font-bold">Guidebook</span>
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-md bg-card">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold mb-2">{unit.guidebook.title}</DialogTitle>
+                  <DialogDescription as="div" className="text-base text-muted-foreground">
+                    {unit.guidebook.summary}
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="py-4">
+                  <h3 className="font-bold text-lg mb-3 text-card-foreground">Key Concepts:</h3>
+                  <ul className="list-disc list-inside space-y-2 text-card-foreground/90">
+                    {unit.guidebook.keyConcepts.map((concept, index) => (
+                      <li key={index}>{concept}</li>
+                    ))}
+                  </ul>
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
         </CardHeader>
       </Card>
