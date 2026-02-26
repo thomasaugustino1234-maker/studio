@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { LayoutGrid, Target, Signal, BookOpen, Users } from 'lucide-react';
+import { LayoutGrid, Target, Signal, BookOpen, Users, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const menuItems = [
@@ -11,6 +11,7 @@ const menuItems = [
   { href: "/progress", icon: Signal, label: "Progress" },
   { href: "/library", icon: BookOpen, label: "Library" },
   { href: "/community", icon: Users, label: "Community" },
+  { href: "/profile", icon: User, label: "Profile" },
 ];
 
 export function BottomNav() {
