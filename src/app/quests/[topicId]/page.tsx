@@ -29,7 +29,7 @@ export default function TopicPage() {
         break;
       }
     }
-    return { topic: topic, unit: foundUnit };
+    return { topic: foundTopic, unit: foundUnit };
   }, [topicId]);
 
   const topicQuestions = useMemo(
