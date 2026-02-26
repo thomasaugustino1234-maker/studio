@@ -61,7 +61,7 @@ export const questsData: Unit[] = [
     title: 'Talk about time',
     topics: [
         { id: 'topic-5-1', title: 'Past Tense', iconName: 'ClockRewind', status: 'locked' },
-        { id: 'topic-5-2', title: 'Future Tense', iconName: 'ClockForward', status: 'locked' },
+        { id: 'topic-5-2', title: 'Future Tense', iconName: 'FastForward', status: 'locked' },
         { id: 'topic-5-3', title: 'Making Plans', iconName: 'Calendar', status: 'locked' },
     ],
   },
