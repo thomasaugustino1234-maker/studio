@@ -30,6 +30,7 @@ export default function ResultsPage() {
     const [topic, setTopic] = useState<Topic | null>(null);
     const [unit, setUnit] = useState<Unit | null>(null);
     const [performance, setPerformance] = useState<'green' | 'yellow' | 'red' | null>(null);
+    const [xpEarned, setXpEarned] = useState(0);
 
     useEffect(() => {
         const storedResults = sessionStorage.getItem('quizResults');
@@ -42,8 +43,10 @@ export default function ResultsPage() {
             }
 
             setResults(parsedResults);
+            const calculatedXp = parsedResults.correctAnswers * 10;
+            setXpEarned(calculatedXp);
 
-            const accuracy = Math.round((parsedResults.correctAnswers / parsedResults.totalQuestions) * 100);
+            const accuracy = parsedResults.totalQuestions > 0 ? Math.round((parsedResults.correctAnswers / parsedResults.totalQuestions) * 100) : 0;
             const performanceColor = accuracy >= 80 ? 'green' : accuracy >= 60 ? 'yellow' : 'red';
             setPerformance(performanceColor);
 
@@ -62,12 +65,28 @@ export default function ResultsPage() {
                 setTopic(foundTopic);
                 setUnit(foundUnit);
 
+                // Update localStorage progress
                 const savedProgressString = localStorage.getItem('lingolink-progress');
-                const savedProgress = savedProgressString ? JSON.parse(savedProgressString) : {};
+                const savedProgress = savedProgressString ? JSON.parse(savedProgressString) : { topics: {}, activity: [] };
+                
+                if (!savedProgress.topics) savedProgress.topics = {};
+                if (!savedProgress.activity) savedProgress.activity = [];
 
+                // 1. Update topic status
                 const performanceStatus = `completed-${performanceColor}`;
-                savedProgress[topicId as string] = { status: performanceStatus };
+                savedProgress.topics[topicId as string] = { status: performanceStatus };
 
+                // 2. Update activity log with XP
+                const todayISO = new Date().toISOString().split('T')[0];
+                const activityToday = savedProgress.activity.find(a => a.date === todayISO);
+                
+                if (activityToday) {
+                    activityToday.xp += calculatedXp;
+                } else {
+                    savedProgress.activity.push({ date: todayISO, xp: calculatedXp });
+                }
+
+                // 3. Unlock next topic if performance is not 'red'
                 if (performanceColor !== 'red') {
                     const currentUnitIndex = questsData.findIndex(u => u.id === foundUnit!.id);
                     const currentTopicIndex = foundUnit!.topics.findIndex(t => t.id === topicId);
@@ -76,15 +95,15 @@ export default function ResultsPage() {
                          const currentUnit = questsData[currentUnitIndex];
                         if (currentTopicIndex + 1 < currentUnit.topics.length) {
                             const nextTopic = currentUnit.topics[currentTopicIndex + 1];
-                            if (savedProgress[nextTopic.id]?.status !== 'completed-green' && savedProgress[nextTopic.id]?.status !== 'completed-yellow' && savedProgress[nextTopic.id]?.status !== 'completed-red') {
-                                savedProgress[nextTopic.id] = { status: 'active' };
+                            if (!savedProgress.topics[nextTopic.id] || savedProgress.topics[nextTopic.id]?.status === 'locked') {
+                                savedProgress.topics[nextTopic.id] = { status: 'active' };
                             }
                         } else if (currentUnitIndex + 1 < questsData.length) {
                             const nextUnit = questsData[currentUnitIndex + 1];
                             if (nextUnit.topics.length > 0) {
                                 const nextTopic = nextUnit.topics[0];
-                                if (savedProgress[nextTopic.id]?.status !== 'completed-green' && savedProgress[nextTopic.id]?.status !== 'completed-yellow' && savedProgress[nextTopic.id]?.status !== 'completed-red') {
-                                    savedProgress[nextTopic.id] = { status: 'active' };
+                                if (!savedProgress.topics[nextTopic.id] || savedProgress.topics[nextTopic.id]?.status === 'locked') {
+                                    savedProgress.topics[nextTopic.id] = { status: 'active' };
                                 }
                             }
                         }
@@ -112,8 +131,7 @@ export default function ResultsPage() {
     }
 
     const { totalQuestions, correctAnswers, incorrectAnswers } = results;
-    const accuracy = Math.round((correctAnswers / totalQuestions) * 100);
-    const xpEarned = correctAnswers * 10;
+    const accuracy = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
 
     const getPerformanceInfo = () => {
         switch (performance) {
