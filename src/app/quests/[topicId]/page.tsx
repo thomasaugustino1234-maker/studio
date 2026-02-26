@@ -98,21 +98,28 @@ export default function TopicPage() {
         <div className="w-full max-w-2xl mx-auto">
             <h2 className="text-2xl font-bold text-center mb-8">{currentQuestion.question}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {currentQuestion.options.map((option) => (
-                    <Button
-                        key={option}
-                        onClick={() => handleAnswerSelect(option)}
-                        className={cn(
-                            "h-auto text-lg py-4 whitespace-normal justify-start text-left",
-                            "border-b-4 border-gray-300 bg-card hover:bg-muted",
-                            selectedAnswer && option === currentQuestion.correctAnswer && "bg-green-500 hover:bg-green-500 border-green-700 text-white",
-                            selectedAnswer && option !== currentQuestion.correctAnswer && option === selectedAnswer && "bg-red-500 hover:bg-red-500 border-red-700 text-white"
-                        )}
-                        disabled={!!selectedAnswer}
-                    >
-                        {option}
-                    </Button>
-                ))}
+                {currentQuestion.options.map((option) => {
+                    const isSelected = selectedAnswer === option;
+                    const isCorrectAnswer = option === currentQuestion.correctAnswer;
+                    
+                    return (
+                        <Button
+                            key={option}
+                            onClick={() => handleAnswerSelect(option)}
+                            className={cn(
+                                "h-auto text-lg py-4 whitespace-normal justify-start text-left",
+                                "border-b-4 text-card-foreground",
+                                !selectedAnswer && "border-gray-300 bg-card hover:bg-muted",
+                                selectedAnswer && isCorrectAnswer && "bg-green-500 border-green-700 text-white hover:bg-green-500",
+                                selectedAnswer && isSelected && !isCorrectAnswer && "bg-red-500 border-red-700 text-white hover:bg-red-500",
+                                selectedAnswer && !isSelected && !isCorrectAnswer && "bg-card border-gray-300 text-muted-foreground opacity-50"
+                            )}
+                            disabled={!!selectedAnswer}
+                        >
+                            {option}
+                        </Button>
+                    );
+                })}
             </div>
         </div>
       </main>
