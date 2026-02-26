@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 @layer base {
@@ -43,35 +43,35 @@ body {
     --sidebar-ring: 260 70% 65%;
   }
   .dark {
-    --background: 240 10% 3.9%;
+    --background: 220 40% 5%;
     --foreground: 0 0% 98%;
-    --card: 240 5% 10%;
+    --card: 220 30% 10%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 5% 10%;
+    --popover: 220 30% 10%;
     --popover-foreground: 0 0% 98%;
-    --primary: 260 70% 65%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 4% 16%;
+    --primary: 145 70% 45%;
+    --primary-foreground: 220 40% 5%;
+    --secondary: 220 20% 20%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 4% 16%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 30 90% 70%;
-    --accent-foreground: 24 9.8% 10%;
+    --muted: 220 20% 20%;
+    --muted-foreground: 220 5% 65%;
+    --accent: 140 80% 60%;
+    --accent-foreground: 220 40% 5%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 4% 16%;
-    --input: 240 4% 16%;
-    --ring: 260 70% 65%;
-    --chart-1: 260 70% 65%;
-    --chart-2: 30 90% 70%;
-    --sidebar-background: 240 10% 3.9%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 145 70% 45%;
+    --chart-1: 145 70% 45%;
+    --chart-2: 140 80% 60%;
+    --sidebar-background: 220 30% 8%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 260 70% 65%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 4% 16%;
+    --sidebar-primary: 145 70% 45%;
+    --sidebar-primary-foreground: 220 40% 5%;
+    --sidebar-accent: 220 20% 15%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 240 4% 16%;
-    --sidebar-ring: 260 70% 65%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 145 70% 45%;
   }
 }
 
