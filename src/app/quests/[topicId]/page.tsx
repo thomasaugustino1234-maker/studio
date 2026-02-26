@@ -45,7 +45,7 @@ export default function TopicPage() {
   const correctSoundRef = useRef<HTMLAudioElement | null>(null);
   const incorrectSoundRef = useRef<HTMLAudioElement | null>(null);
 
-  // Initialize audio on the client side to prevent hydration errors
+  // Initialize and preload audio on the client side to prevent hydration errors
   useEffect(() => {
     correctSoundRef.current = new Audio(CORRECT_SOUND_URL);
     incorrectSoundRef.current = new Audio(INCORRECT_SOUND_URL);
