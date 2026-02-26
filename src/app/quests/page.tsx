@@ -3,7 +3,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { questsData, Unit, Topic } from '@/lib/quests-data';
+import { getQuestsData, Unit, Topic } from '@/lib/quests-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles, X, Bookmark, Trophy } from 'lucide-react';
@@ -244,15 +244,16 @@ const UnitSection = ({ unit, isLastUnit }: { unit: Unit, isLastUnit: boolean }) 
 function QuestsPageContent() {
     const [currentCourse, setCurrentCourse] = useState({ id: 'es', name: 'Spanish', flagId: 'spain-flag' });
     const courseFlag = PlaceHolderImages.find(img => img.id === currentCourse.flagId);
-    const [dynamicQuestsData, setDynamicQuestsData] = useState<Unit[]>(questsData);
+    const [dynamicQuestsData, setDynamicQuestsData] = useState<Unit[]>([]);
     const [hasTrophy, setHasTrophy] = useState(false);
     const [streak, setStreak] = useState(0);
 
     useEffect(() => {
         const storedCourse = localStorage.getItem('lingolink-course');
-        if (storedCourse) {
-            setCurrentCourse(JSON.parse(storedCourse));
-        }
+        const course = storedCourse ? JSON.parse(storedCourse) : { id: 'es', name: 'Spanish', flagId: 'spain-flag' };
+        setCurrentCourse(course);
+
+        const courseQuests = getQuestsData(course.id);
 
         const savedProgressString = localStorage.getItem('lingolink-progress');
         if (savedProgressString) {
@@ -297,7 +298,7 @@ function QuestsPageContent() {
                 }
             }
 
-            const newQuestsData = questsData.map(unit => ({
+            const newQuestsData = courseQuests.map(unit => ({
                 ...unit,
                 topics: unit.topics.map(topic => {
                     const progressStatus = savedProgress.topics?.[topic.id]?.status;
@@ -308,6 +309,8 @@ function QuestsPageContent() {
                 })
             }));
             setDynamicQuestsData(newQuestsData);
+        } else {
+            setDynamicQuestsData(courseQuests);
         }
     }, []);
 

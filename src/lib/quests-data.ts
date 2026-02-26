@@ -17,7 +17,7 @@ export type Unit = {
   topics: Topic[];
 };
 
-export const questsData: Unit[] = [
+const questsDataEs: Unit[] = [
   {
     id: 'unit-1',
     unitNumber: 1,
@@ -34,10 +34,10 @@ export const questsData: Unit[] = [
       ]
     },
     topics: [
-      { id: 'topic-1-1', title: 'Greetings', iconName: 'Hand', status: 'active' },
-      { id: 'topic-1-2', title: 'The Alphabet', iconName: 'CaseSensitive', status: 'locked' },
-      { id: 'topic-1-3', title: 'Common Phrases', iconName: 'MessageSquare', status: 'locked' },
-      { id: 'topic-1-4', title: 'Basic Verbs', iconName: 'Languages', status: 'locked' },
+      { id: 'topic-1-1-es', title: 'Greetings', iconName: 'Hand', status: 'active' },
+      { id: 'topic-1-2-es', title: 'The Alphabet', iconName: 'CaseSensitive', status: 'locked' },
+      { id: 'topic-1-3-es', title: 'Common Phrases', iconName: 'MessageSquare', status: 'locked' },
+      { id: 'topic-1-4-es', title: 'Basic Verbs', iconName: 'Languages', status: 'locked' },
     ],
   },
   {
@@ -56,9 +56,9 @@ export const questsData: Unit[] = [
         ]
     },
     topics: [
-      { id: 'topic-2-1', title: 'Family', iconName: 'Users', status: 'locked' },
-      { id: 'topic-2-2', title: 'Descriptions', iconName: 'Pen', status: 'locked' },
-      { id: 'topic-2-3', title: 'Professions', iconName: 'Briefcase', status: 'locked' },
+      { id: 'topic-2-1-es', title: 'Family', iconName: 'Users', status: 'locked' },
+      { id: 'topic-2-2-es', title: 'Descriptions', iconName: 'Pen', status: 'locked' },
+      { id: 'topic-2-3-es', title: 'Professions', iconName: 'Briefcase', status: 'locked' },
     ],
   },
     {
@@ -77,10 +77,10 @@ export const questsData: Unit[] = [
         ]
     },
     topics: [
-        { id: 'topic-3-1', title: 'Restaurant', iconName: 'UtensilsCrossed', status: 'locked' },
-        { id: 'topic-3-2', title: 'Fruits & Veg', iconName: 'Apple', status: 'locked' },
-        { id: 'topic-3-3', title: 'Drinks', iconName: 'GlassWater', status: 'locked' },
-        { id: 'topic-3-4', title: 'At the Market', iconName: 'ShoppingBasket', status: 'locked' },
+        { id: 'topic-3-1-es', title: 'Restaurant', iconName: 'UtensilsCrossed', status: 'locked' },
+        { id: 'topic-3-2-es', title: 'Fruits & Veg', iconName: 'Apple', status: 'locked' },
+        { id: 'topic-3-3-es', title: 'Drinks', iconName: 'GlassWater', status: 'locked' },
+        { id: 'topic-3-4-es', title: 'At the Market', iconName: 'ShoppingBasket', status: 'locked' },
     ],
   },
   {
@@ -99,9 +99,9 @@ export const questsData: Unit[] = [
         ]
     },
     topics: [
-        { id: 'topic-4-1', title: 'Directions', iconName: 'Map', status: 'locked' },
-        { id: 'topic-4-2', title: 'Transport', iconName: 'Bus', status: 'locked' },
-        { id: 'topic-4-3', title: 'Airport', iconName: 'Plane', status: 'locked' },
+        { id: 'topic-4-1-es', title: 'Directions', iconName: 'Map', status: 'locked' },
+        { id: 'topic-4-2-es', title: 'Transport', iconName: 'Bus', status: 'locked' },
+        { id: 'topic-4-3-es', title: 'Airport', iconName: 'Plane', status: 'locked' },
     ],
   },
     {
@@ -121,9 +121,107 @@ export const questsData: Unit[] = [
         ]
     },
     topics: [
-        { id: 'topic-5-1', title: 'Past Tense', iconName: 'History', status: 'locked' },
-        { id: 'topic-5-2', title: 'Future Tense', iconName: 'FastForward', status: 'locked' },
-        { id: 'topic-5-3', title: 'Making Plans', iconName: 'Calendar', status: 'locked' },
+        { id: 'topic-5-1-es', title: 'Past Tense', iconName: 'History', status: 'locked' },
+        { id: 'topic-5-2-es', title: 'Future Tense', iconName: 'FastForward', status: 'locked' },
+        { id: 'topic-5-3-es', title: 'Making Plans', iconName: 'Calendar', status: 'locked' },
     ],
   },
 ];
+
+
+const questsDataFr: Unit[] = [
+  {
+    id: 'unit-1-fr',
+    unitNumber: 1,
+    title: 'Formuler des phrases de base',
+    guidebook: {
+      title: "Guide de l'unité 1 : Les bases",
+      summary: "Cette unité couvre les bases essentielles du français. Vous apprendrez à saluer les gens, à vous présenter et à comprendre l'alphabet français.",
+      keyConcepts: [
+          "Salutations comme 'Bonjour' et 'Salut'.",
+          "Dire au revoir avec 'Au revoir' et 'À plus tard'.",
+          "L'alphabet français.",
+      ]
+    },
+    topics: [
+      { id: 'topic-1-1-fr', title: 'Salutations', iconName: 'Hand', status: 'active' },
+      { id: 'topic-1-2-fr', title: 'La famille', iconName: 'Users', status: 'locked' },
+    ],
+  },
+];
+
+const questsDataAr: Unit[] = [
+  {
+    id: 'unit-1-ar',
+    unitNumber: 1,
+    title: 'تكوين جمل أساسية',
+    guidebook: {
+      title: "دليل الوحدة 1: الأساسيات",
+      summary: "تغطي هذه الوحدة أساسيات اللغة العربية. سوف تتعلم كيف تحيي الناس ، وتقدم نفسك ، وتفهم الأبجدية العربية.",
+      keyConcepts: [
+          "تحيات مثل 'مرحباً' و 'أهلاً'.",
+          "الوداع مع 'مع السلامة' و 'إلى اللقاء'.",
+          "الأبجدية العربية.",
+      ]
+    },
+    topics: [
+      { id: 'topic-1-1-ar', title: 'التحيات', iconName: 'Hand', status: 'active' },
+      { id: 'topic-1-2-ar', title: 'العائلة', iconName: 'Users', status: 'locked' },
+    ],
+  },
+];
+
+const questsDataEn: Unit[] = [
+  {
+    id: 'unit-1-en',
+    unitNumber: 1,
+    title: 'Form basic sentences',
+    guidebook: {
+      title: "Unit 1 Guidebook: The Basics",
+      summary: "This unit covers the absolute essentials of English. You'll learn how to greet people, introduce yourself, and understand the English alphabet.",
+      keyConcepts: [
+          "Greetings like 'Hello' and 'Hi'.",
+          "Saying goodbye with 'Goodbye' and 'See you later'.",
+          "The English alphabet.",
+      ]
+    },
+    topics: [
+      { id: 'topic-1-1-en', title: 'Greetings', iconName: 'Hand', status: 'active' },
+      { id: 'topic-1-2-en', title: 'Family', iconName: 'Users', status: 'locked' },
+    ],
+  },
+];
+
+const questsDataSw: Unit[] = [
+  {
+    id: 'unit-1-sw',
+    unitNumber: 1,
+    title: 'Unda sentensi za msingi',
+    guidebook: {
+      title: "Mwongozo wa Sehemu ya 1: Misingi",
+      summary: "Sehemu hii inashughulikia misingi muhimu ya Kiswahili. Utajifunza jinsi ya kusalimu watu, kujitambulisha, na kuelewa alfabeti ya Kiswahili.",
+      keyConcepts: [
+          "Salamu kama 'Jambo' na 'Habari'.",
+          "Kusema kwaheri na 'Kwaheri' na 'Tutaonana'.",
+          "Alfabeti ya Kiswahili.",
+      ]
+    },
+    topics: [
+      { id: 'topic-1-1-sw', title: 'Salamu', iconName: 'Hand', status: 'active' },
+      { id: 'topic-1-2-sw', title: 'Familia', iconName: 'Users', status: 'locked' },
+    ],
+  },
+];
+
+
+const allQuestsData = {
+  es: questsDataEs,
+  fr: questsDataFr,
+  ar: questsDataAr,
+  en: questsDataEn,
+  sw: questsDataSw,
+};
+
+export function getQuestsData(lang: string = 'es'): Unit[] {
+  return allQuestsData[lang as keyof typeof allQuestsData] || allQuestsData.es;
+}

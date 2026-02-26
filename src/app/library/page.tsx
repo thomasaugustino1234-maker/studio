@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Trash2, BookOpen, ShoppingBag, Info, Bookmark } from 'lucide-react';
-import { questsData, Topic } from '@/lib/quests-data';
+import { getQuestsData, Topic } from '@/lib/quests-data';
 import { shopItems, ShopItem } from '@/lib/shop-items';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -29,6 +29,7 @@ export default function LibraryPage() {
   const router = useRouter();
   const [libraryData, setLibraryData] = useState<LibraryData>({ savedTopics: [], purchasedItems: [] });
   const [isClient, setIsClient] = useState(false);
+  const [allTopics, setAllTopics] = useState<(Topic & { unitTitle: string })[]>([]);
 
   useEffect(() => {
     setIsClient(true);
@@ -36,11 +37,17 @@ export default function LibraryPage() {
     if (storedData) {
       setLibraryData(JSON.parse(storedData));
     }
-  }, []);
+    
+    const storedCourse = localStorage.getItem('lingolink-course');
+    const course = storedCourse ? JSON.parse(storedCourse) : { id: 'es' };
+    const questsData = getQuestsData(course.id);
+    
+    const topicsWithUnits = questsData.flatMap(unit => 
+        unit.topics.map(topic => ({...topic, unitTitle: `Unit ${unit.unitNumber}: ${unit.title}`}))
+    );
+    setAllTopics(topicsWithUnits);
 
-  const allTopics = questsData.flatMap(unit => 
-      unit.topics.map(topic => ({...topic, unitTitle: `Unit ${unit.unitNumber}: ${unit.title}`}))
-  );
+  }, []);
 
   const savedTopicDetails = libraryData.savedTopics
       .map(topicId => allTopics.find(t => t.id === topicId))

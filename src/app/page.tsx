@@ -9,7 +9,7 @@ import { Bell, ArrowRight, BookOpen, Flame, Star, MoreHorizontal, Activity, Trop
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
-import { questsData, Topic } from '@/lib/quests-data';
+import { getQuestsData, Topic } from '@/lib/quests-data';
 import { subDays, format, parseISO, eachDayOfInterval } from 'date-fns';
 import { cn } from '@/lib/utils';
 
@@ -91,13 +91,19 @@ export default function Home() {
         const parsedProfile = JSON.parse(storedProfile);
         setProfile({ name: parsedProfile.name, avatarId: parsedProfile.avatarId });
     }
+    
+    const storedCourse = localStorage.getItem('lingolink-course');
+    const course = storedCourse ? JSON.parse(storedCourse) : { id: 'es' };
+    const questsData = getQuestsData(course.id);
 
     const savedProgressString = localStorage.getItem('lingolink-progress');
     if (!savedProgressString) {
         // Set next topic to the first one if no progress
         const firstUnit = questsData[0];
-        const firstTopic = firstUnit.topics[0];
-        setNextTopic({ ...firstTopic, unitTitle: `Unit ${firstUnit.unitNumber}: ${firstUnit.title}` });
+        if (firstUnit && firstUnit.topics.length > 0) {
+            const firstTopic = firstUnit.topics[0];
+            setNextTopic({ ...firstTopic, unitTitle: `Unit ${firstUnit.unitNumber}: ${firstUnit.title}` });
+        }
         return;
     };
 

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { questsData, Topic, Unit } from '@/lib/quests-data';
+import { getQuestsData, Topic, Unit } from '@/lib/quests-data';
 import { Question, ListeningQuestion } from '@/lib/questions-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -63,6 +63,10 @@ export default function ResultsPage() {
                 setIsPerfect(true);
                 trophySoundRef.current?.play();
             }
+            
+            const storedCourse = localStorage.getItem('lingolink-course');
+            const course = storedCourse ? JSON.parse(storedCourse) : { id: 'es' };
+            const questsData = getQuestsData(course.id);
 
             let foundTopic: Topic | undefined;
             let foundUnit: Unit | undefined;

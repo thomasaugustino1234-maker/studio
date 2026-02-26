@@ -6,7 +6,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Button } from '@/components/ui/button';
 import { Flame, Star, BookOpenCheck, ShieldAlert, Repeat, Trophy, Award, Medal, ChevronLeft, ChevronRight, PieChart as PieChartIcon, Activity } from 'lucide-react';
 import { LineChart, Line, PieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend, CartesianGrid } from 'recharts';
-import { questsData, Topic } from '@/lib/quests-data';
+import { getQuestsData, Topic } from '@/lib/quests-data';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { subDays, format, parseISO } from 'date-fns';
@@ -45,6 +45,10 @@ export default function ProgressPage() {
 
     useEffect(() => {
         setIsClient(true);
+        const storedCourse = localStorage.getItem('lingolink-course');
+        const course = storedCourse ? JSON.parse(storedCourse) : { id: 'es' };
+        const questsData = getQuestsData(course.id);
+
         const savedProgressString = localStorage.getItem('lingolink-progress');
         if (savedProgressString) {
             const savedProgress = JSON.parse(savedProgressString);

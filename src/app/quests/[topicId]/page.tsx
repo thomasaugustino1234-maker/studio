@@ -2,8 +2,8 @@
 
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { questsData, Unit, Topic } from '@/lib/quests-data';
-import { questionsByTopic, Question, MultipleChoiceQuestion, FillInTheBlankQuestion, SpeechQuestion, WordBankQuestion, ListeningQuestion } from '@/lib/questions-data';
+import { getQuestsData, Unit, Topic } from '@/lib/quests-data';
+import { getQuestionsByTopic, Question, MultipleChoiceQuestion, FillInTheBlankQuestion, SpeechQuestion, WordBankQuestion, ListeningQuestion } from '@/lib/questions-data';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
@@ -27,26 +27,12 @@ export default function TopicPage() {
   const router = useRouter();
   const params = useParams();
   const { topicId } = params;
-
-  const { topic, unit } = useMemo(() => {
-    let foundTopic: Topic | undefined;
-    let foundUnit: Unit | undefined;
-
-    for (const u of questsData) {
-      const t = u.topics.find((t) => t.id === topicId);
-      if (t) {
-        foundTopic = t;
-        foundUnit = u;
-        break;
-      }
-    }
-    return { topic: foundTopic, unit: foundUnit };
-  }, [topicId]);
-
-  const topicQuestions = useMemo(
-    () => questionsByTopic.find((tq) => tq.topicId === topicId)?.questions || [],
-    [topicId]
-  );
+  
+  const [currentCourse, setCurrentCourse] = useState({ id: 'es' });
+  const [topic, setTopic] = useState<Topic | null>(null);
+  const [unit, setUnit] = useState<Unit | null>(null);
+  const [topicQuestions, setTopicQuestions] = useState<Question[]>([]);
+  const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selection, setSelection] = useState<string | null>(null);
@@ -65,7 +51,34 @@ export default function TopicPage() {
   const incorrectSoundRef = useRef<HTMLAudioElement | null>(null);
   const listeningAudioRef = useRef<HTMLAudioElement | null>(null);
 
-  const currentQuestion: Question | undefined = useMemo(() => topicQuestions[currentQuestionIndex], [topicQuestions, currentQuestionIndex]);
+
+  useEffect(() => {
+    const storedCourse = localStorage.getItem('lingolink-course');
+    const course = storedCourse ? JSON.parse(storedCourse) : { id: 'es' };
+    setCurrentCourse(course);
+
+    const quests = getQuestsData(course.id);
+    let foundTopic: Topic | undefined;
+    let foundUnit: Unit | undefined;
+
+    for (const u of quests) {
+        const t = u.topics.find((t) => t.id === topicId);
+        if (t) {
+            foundTopic = t;
+            foundUnit = u;
+            break;
+        }
+    }
+    setTopic(foundTopic || null);
+    setUnit(foundUnit || null);
+
+    if (foundTopic) {
+        const questionsData = getQuestionsByTopic(course.id);
+        const questionsForTopic = questionsData.find((tq) => tq.topicId === foundTopic!.id)?.questions || [];
+        setTopicQuestions(questionsForTopic);
+        setCurrentQuestion(questionsForTopic[0] || null);
+    }
+  }, [topicId]);
 
   useEffect(() => {
     correctSoundRef.current = new Audio(CORRECT_SOUND_URL);
@@ -105,6 +118,10 @@ export default function TopicPage() {
 
   }, []);
   
+  useEffect(() => {
+    setCurrentQuestion(topicQuestions[currentQuestionIndex] || null);
+  }, [currentQuestionIndex, topicQuestions]);
+
   useEffect(() => {
     if (currentQuestion) {
         if (currentQuestion.type === 'word-bank') {
