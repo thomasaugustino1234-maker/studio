@@ -27,74 +27,74 @@
     {
       "id": "shop-double-xp",
       "description": "Icon for a double XP boost.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=2X+XP",
-      "imageHint": "double xp"
+      "imageUrl": "https://picsum.photos/seed/shop-xp/600/400",
+      "imageHint": "2D boost"
     },
     {
       "id": "shop-streak-freeze",
       "description": "Icon for a streak freeze.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Streak+Freeze",
-      "imageHint": "streak freeze"
+      "imageUrl": "https://picsum.photos/seed/shop-freeze/600/400",
+      "imageHint": "2D shield"
     },
     {
       "id": "shop-extra-hearts",
       "description": "Icon for extra hearts.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Extra+Hearts",
-      "imageHint": "extra hearts"
+      "imageUrl": "https://images.unsplash.com/photo-1715111965952-12f4cd5e66f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHwyRCUyMGhlYXJ0fGVufDB8fHx8MTc3MjEwMjY1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D heart"
     },
     {
       "id": "shop-timed-challenge",
       "description": "Icon for a timed challenge.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Timed+Challenge",
-      "imageHint": "timed challenge"
+      "imageUrl": "https://images.unsplash.com/photo-1652081204253-0d3e597ff8bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHwyRCUyMHN0b3B3YXRjaHxlbnwwfHx8fDE3NzIxMDI2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D stopwatch"
     },
     {
       "id": "shop-golden-parrot",
       "description": "A golden outfit for a parrot.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Golden+Parrot",
-      "imageHint": "golden parrot"
+      "imageUrl": "https://images.unsplash.com/photo-1755428939253-87f1b07e0934?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHwyRCUyMGdvbGQlMjBwYXJyb3R8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D gold parrot"
     },
     {
       "id": "shop-pirate-hat",
       "description": "A pirate hat.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Pirate+Hat",
-      "imageHint": "pirate hat"
+      "imageUrl": "https://picsum.photos/seed/shop-hat/600/400",
+      "imageHint": "2D pirate hat"
     },
     {
       "id": "shop-sunglasses",
       "description": "A pair of cool sunglasses.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Sunglasses",
-      "imageHint": "sunglasses icon"
+      "imageUrl": "https://images.unsplash.com/photo-1722842529792-abe6d32f18b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHwyRCUyMHN1bmdsYXNzZXN8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D sunglasses"
     },
     {
       "id": "shop-french-pack",
       "description": "Icon for French lessons pack.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=French+Pack",
-      "imageHint": "french pack"
+      "imageUrl": "https://images.unsplash.com/photo-1660412394132-d52b4edc0c32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHwyRCUyMGZyYW5jZXxlbnwwfHx8fDE3NzIxMDI2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D france"
     },
     {
       "id": "shop-japanese-pack",
       "description": "Icon for Japanese lessons pack.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Japanese+Pack",
-      "imageHint": "japanese pack"
+      "imageUrl": "https://images.unsplash.com/photo-1764344516636-5fc5cc68c094?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8MkQlMjBqYXBhbnxlbnwwfHx8fDE3NzIxMDI2NTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D japan"
     },
     {
       "id": "shop-mystery-box",
       "description": "A mystery box.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Mystery+Box",
-      "imageHint": "mystery box"
+      "imageUrl": "https://images.unsplash.com/photo-1720572775446-bf2a3f8660fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHwyRCUyMG15c3RlcnklMjBib3h8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D mystery box"
     },
     {
       "id": "shop-pro-badge",
       "description": "A pro badge.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Pro+Badge",
-      "imageHint": "pro badge"
+      "imageUrl": "https://picsum.photos/seed/shop-badge/600/400",
+      "imageHint": "2D badge"
     },
     {
       "id": "shop-custom-theme",
       "description": "Icon for a custom theme.",
-      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Custom+Theme",
-      "imageHint": "custom theme"
+      "imageUrl": "https://images.unsplash.com/photo-1664584072375-5f1546698227?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHwyRCUyMHBhbGV0dGV8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "2D palette"
     }
   ]
 }
