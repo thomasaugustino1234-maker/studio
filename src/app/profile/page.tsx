@@ -1,10 +1,217 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Flame, Star, BookOpenCheck, Medal, Trophy, Award, Pen, PlusCircle } from 'lucide-react';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+import { parseISO } from 'date-fns';
+
+const StatCard = ({ icon: Icon, title, value, color }: { icon: React.ElementType, title: string, value: string | number, color: string }) => (
+    <Card className="bg-card">
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
+            <Icon className={cn("h-5 w-5", color)} />
+        </CardHeader>
+        <CardContent>
+            <div className="text-2xl font-bold">{value}</div>
+        </CardContent>
+    </Card>
+);
+
+const achievements = [
+    { name: 'Streak Starter', icon: Flame, description: 'Complete a 3-day streak.', unlocked: true },
+    { name: 'Scholar', icon: BookOpenCheck, description: 'Complete 10 lessons.', unlocked: true },
+    { name: 'Perfect Score', icon: Trophy, description: 'Get 100% in a lesson.', unlocked: true },
+    { name: 'Weekend Warrior', icon: Award, description: 'Complete a lesson on a weekend.', unlocked: true },
+    { name: 'Unit 1 Master', icon: Medal, description: 'Complete all topics in Unit 1.', unlocked: false },
+    { name: 'XP Hoarder', icon: Star, description: 'Earn 5,000 XP.', unlocked: false },
+];
+
+const availableCourses = [
+    { id: 'es', name: 'Spanish', flagId: 'spain-flag', current: true },
+    { id: 'fr', name: 'French', flagId: 'france-flag', current: false },
+    { id: 'ar', name: 'Arabic', flagId: 'arabic-flag', current: false },
+];
+
 export default function ProfilePage() {
+    const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+    const { toast } = useToast();
+    
+    const [totalXp, setTotalXp] = useState(0);
+    const [lessonsCompleted, setLessonsCompleted] = useState(0);
+    const [streak, setStreak] = useState(0);
+
+    useEffect(() => {
+        const savedProgressString = localStorage.getItem('lingolink-progress');
+        if (savedProgressString) {
+            const savedProgress = JSON.parse(savedProgressString);
+            
+            if (savedProgress.activity && Array.isArray(savedProgress.activity)) {
+                const activityDates = savedProgress.activity.map(a => parseISO(a.date));
+                setTotalXp(savedProgress.activity.reduce((acc, curr) => acc + curr.xp, 0));
+
+                if (activityDates.length > 0) {
+                    const sortedDays = activityDates.map(d => d.getTime()).sort((a, b) => b - a);
+                    let currentStreak = 0;
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    const yesterday = new Date(today);
+                    yesterday.setDate(today.getDate() - 1);
+
+                    const firstDay = new Date(sortedDays[0]);
+                    firstDay.setHours(0,0,0,0);
+
+                    if (firstDay.getTime() === today.getTime() || firstDay.getTime() === yesterday.getTime()) {
+                        currentStreak = 1;
+                        for (let i = 0; i < sortedDays.length - 1; i++) {
+                            const current = new Date(sortedDays[i]);
+                            const next = new Date(sortedDays[i+1]);
+                            current.setHours(0,0,0,0);
+                            next.setHours(0,0,0,0);
+                            const diffTime = current.getTime() - next.getTime();
+                            const diffDays = diffTime / (1000 * 3600 * 24);
+                            if (diffDays === 1) currentStreak++;
+                            else if (diffDays > 1) break;
+                        }
+                    }
+                    setStreak(currentStreak);
+                }
+            }
+
+            if (savedProgress.topics) {
+                setLessonsCompleted(Object.keys(savedProgress.topics).length);
+            }
+        }
+    }, []);
+
+    const handleEditProfile = () => {
+        toast({
+            title: "Coming Soon!",
+            description: "Profile editing functionality is under construction.",
+        });
+    };
+    
+    const handleAddCourse = (courseName: string) => {
+        toast({
+            title: "Course Selected!",
+            description: `You've selected ${courseName}. Language switching will be implemented soon.`,
+        });
+    };
+
   return (
-    <div className="flex h-screen items-center justify-center p-6">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold">Profile</h1>
-        <p className="text-muted-foreground">This page is under construction.</p>
-      </div>
+    <div className="flex flex-col h-full bg-secondary text-foreground">
+        <header className="flex items-center justify-between p-4 sm:p-6 border-b bg-background">
+            <div className="flex items-center gap-4">
+                <h1 className="text-2xl font-bold">Profile</h1>
+            </div>
+            <Button variant="outline" onClick={handleEditProfile}>
+                <Pen className="mr-2 h-4 w-4" />
+                Edit Profile
+            </Button>
+        </header>
+
+        <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
+            <div className="grid gap-6">
+                <Card className="bg-card rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6">
+                    <Avatar className="h-24 w-24 border-4 border-primary">
+                        {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="Jacob" />}
+                        <AvatarFallback>J</AvatarFallback>
+                    </Avatar>
+                    <div className="text-center sm:text-left">
+                        <h2 className="text-2xl font-bold">Jacob</h2>
+                        <p className="text-muted-foreground">@jacob_lingo</p>
+                        <p className="text-sm text-muted-foreground mt-1">Joined June 2024</p>
+                    </div>
+                </Card>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                   <StatCard icon={Flame} title="Current Streak" value={`${streak} days`} color="text-orange-500" />
+                   <StatCard icon={Star} title="Total XP" value={totalXp.toLocaleString()} color="text-yellow-500" />
+                   <StatCard icon={BookOpenCheck} title="Lessons Done" value={lessonsCompleted} color="text-primary" />
+                </div>
+                
+                 <Card className="bg-card rounded-3xl">
+                    <CardHeader>
+                        <CardTitle>My Courses</CardTitle>
+                        <CardDescription>Your language learning journeys.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        {availableCourses.filter(c => c.current).map(course => {
+                            const flagImage = PlaceHolderImages.find(f => f.id === course.flagId);
+                            return (
+                                <div key={course.id} className="flex items-center justify-between p-4 rounded-xl bg-secondary">
+                                    <div className="flex items-center gap-4">
+                                        {flagImage && <Image src={flagImage.imageUrl} alt={`${course.name} flag`} width={40} height={30} className="rounded-md" />}
+                                        <p className="font-bold text-lg">{course.name}</p>
+                                    </div>
+                                    <span className="text-sm font-semibold text-primary">Current</span>
+                                </div>
+                            );
+                        })}
+                         <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" className="w-full h-14 rounded-xl border-dashed border-2">
+                                    <PlusCircle className="mr-2 h-5 w-5" />
+                                    Add a new course
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <SheetHeader>
+                                    <SheetTitle>Choose a new course</SheetTitle>
+                                </SheetHeader>
+                                <div className="py-4 space-y-3">
+                                    {availableCourses.map(course => {
+                                        const flagImage = PlaceHolderImages.find(f => f.id === course.flagId);
+                                        return (
+                                            <Button
+                                                key={course.id}
+                                                variant="outline"
+                                                className="w-full h-16 justify-start p-4 text-lg"
+                                                onClick={() => handleAddCourse(course.name)}
+                                                disabled={course.current}
+                                            >
+                                                {flagImage && <Image src={flagImage.imageUrl} alt={`${course.name} flag`} width={40} height={30} className="rounded-md mr-4" />}
+                                                <span>{course.name}</span>
+                                            </Button>
+                                        )
+                                    })}
+                                </div>
+                            </SheetContent>
+                        </Sheet>
+                    </CardContent>
+                </Card>
+
+                 <Card className="bg-card rounded-3xl">
+                    <CardHeader>
+                        <CardTitle>Achievements</CardTitle>
+                        <CardDescription>Milestones you've unlocked on your journey.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 text-center">
+                        {achievements.map(ach => {
+                            const Icon = ach.icon;
+                            return (
+                                <div key={ach.name} className={cn("flex flex-col items-center gap-2", !ach.unlocked && "opacity-40")}>
+                                     <div className={cn(
+                                         "w-20 h-20 rounded-full flex items-center justify-center",
+                                         ach.unlocked ? "bg-yellow-400" : "bg-muted"
+                                     )}>
+                                        <Icon className={cn("w-10 h-10", ach.unlocked ? "text-white" : "text-muted-foreground")} />
+                                    </div>
+                                    <p className="font-bold text-sm">{ach.name}</p>
+                                    <p className="text-xs text-muted-foreground">{ach.description}</p>
+                                </div>
+                            )
+                        })}
+                    </CardContent>
+                 </Card>
+            </div>
+        </main>
     </div>
   );
 }

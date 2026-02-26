@@ -137,6 +137,18 @@
       "description": "A photo of a person traveling in Spain.",
       "imageUrl": "https://images.unsplash.com/photo-1517404409-5553be3a45c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0cmF2ZWwlMjBzcGFpbnxlbnwwfHx8fDE3NzMyNzY4MDV8MA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "travel spain"
+    },
+    {
+      "id": "france-flag",
+      "description": "An illustration of the flag of France.",
+      "imageUrl": "https://images.unsplash.com/photo-1562217316-9c48b1a82a7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmbGFnJTIwb2YlMjBmcmFuY2V8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "france flag"
+    },
+    {
+      "id": "arabic-flag",
+      "description": "An illustration of the flag of Saudi Arabia, representing the Arabic language.",
+      "imageUrl": "https://images.unsplash.com/photo-1569360855421-3968c2813274?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYXVkaSUyMGFyYWJpYSUyMGZsYWd8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "saudi arabia flag"
     }
   ]
 }
