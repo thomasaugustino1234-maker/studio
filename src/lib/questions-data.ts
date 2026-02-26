@@ -1,6 +1,6 @@
 export interface QuestionBase {
   id: string;
-  type: 'multiple-choice' | 'fill-in-the-blank' | 'speech';
+  type: 'multiple-choice' | 'fill-in-the-blank' | 'speech' | 'word-bank';
   prompt: string;
 }
 
@@ -21,7 +21,15 @@ export interface SpeechQuestion extends QuestionBase {
     sentence: string;
 }
 
-export type Question = MultipleChoiceQuestion | FillInTheBlankQuestion | SpeechQuestion;
+export interface WordBankQuestion extends QuestionBase {
+  type: 'word-bank';
+  sentenceToTranslate: string;
+  wordBank: string[];
+  correctAnswer: string;
+}
+
+
+export type Question = MultipleChoiceQuestion | FillInTheBlankQuestion | SpeechQuestion | WordBankQuestion;
 
 
 export interface TopicQuestions {
@@ -34,12 +42,12 @@ export const questionsByTopic: TopicQuestions[] = [
   {
     topicId: 'topic-1-1', // Greetings
     questions: [
-      { id: 'q1', type: 'multiple-choice', prompt: 'How do you say "Hello" in Spanish?', options: ['Adiós', 'Hola', 'Gracias', 'Por favor'], correctAnswer: 'Hola' },
+      { id: 'q1', type: 'word-bank', prompt: 'Translate this sentence:', sentenceToTranslate: 'Hello, how are you?', wordBank: ['Adiós', 'Hola', 'estás', 'Gracias', 'cómo', 'tú', '¿', '?', 'yo'], correctAnswer: '¿Hola, cómo estás?' },
       { id: 'q2', type: 'speech', prompt: 'Speak the following phrase:', sentence: 'Buenos días' },
       { id: 'q3', type: 'multiple-choice', prompt: 'How do you ask "How are you?" (informal)?', options: ['¿Qué pasa?', '¿Cómo estás?', '¿Qué tal?', '¿Cómo está usted?'], correctAnswer: '¿Cómo estás?' },
       { id: 'q4', type: 'fill-in-the-blank', prompt: "Complete the phrase for 'Nice to meet you':", sentenceParts: ["Mucho ", ""], correctAnswer: "gusto"},
       { id: 'q5', type: 'multiple-choice', prompt: 'How do you say "Goodbye" in Spanish?', options: ['Hola', 'Adiós', 'Hasta luego', 'Nos vemos'], correctAnswer: 'Adiós' },
-      { id: 'q6', type: 'fill-in-the-blank', prompt: 'Complete the phrase for "Thank you very much":', sentenceParts: ["Muchas ", ""], correctAnswer: "gracias"},
+      { id: 'q6', type: 'word-bank', prompt: 'Translate this sentence:', sentenceToTranslate: 'Thank you very much.', wordBank: ["gracias", "De", "nada", "Muchas", "Por", "favor", "."], correctAnswer: "Muchas gracias."},
       { id: 'q7', type: 'multiple-choice', prompt: 'How do you respond to "Gracias"?', options: ['De nada', 'Lo siento', 'Salud', 'Adiós'], correctAnswer: 'De nada' },
       { id: 'q8', type: 'speech', prompt: 'Speak the following phrase:', sentence: 'Por favor' },
       { id: 'q9', type: 'multiple-choice', prompt: 'How do you say "I am sorry"?', options: ['Con permiso', 'Salud', 'Lo siento', 'De nada'], correctAnswer: 'Lo siento' },
@@ -65,7 +73,7 @@ export const questionsByTopic: TopicQuestions[] = [
     topicId: 'topic-1-3', // Common Phrases
     questions: [
       { id: 'q1', type: 'speech', prompt: 'Ask "What is your name?":', sentence: '¿Cómo te llamas?' },
-      { id: 'q2', type: 'multiple-choice', prompt: 'To say "I don\'t understand", you would say...', options: ['No sé', 'No entiendo', 'No quiero', 'No puedo'], correctAnswer: 'No entiendo' },
+      { id: 'q2', type: 'word-bank', prompt: 'Translate this sentence:', sentenceToTranslate: 'I don\'t understand.', options: ['No sé', 'No entiendo', 'No quiero', 'No puedo'], correctAnswer: 'No entiendo' },
       { id: 'q3', type: 'fill-in-the-blank', prompt: 'Ask "Where is the bathroom?":', sentenceParts: ["¿Dónde está el ", "?"], correctAnswer: "baño" },
       { id: 'q4', type: 'multiple-choice', prompt: 'What does "Tengo hambre" mean?', options: ['I am tired', 'I am thirsty', 'I am hungry', 'I am cold'], correctAnswer: 'I am hungry' },
       { id: 'q5', type: 'multiple-choice', prompt: 'How do you ask "How much does it cost?"', options: ['¿Cuánto es?', '¿Qué es esto?', '¿Cuándo es?', '¿Por qué?'], correctAnswer: '¿Cuánto es?' },
@@ -85,7 +93,7 @@ export const questionsByTopic: TopicQuestions[] = [
       { id: 'q4', type: 'multiple-choice', prompt: 'How do you say "I eat"?', options: ['Yo como', 'Yo bebo', 'Yo vivo', 'Yo hablo'], correctAnswer: 'Yo como' },
       { id: 'q5', type: 'multiple-choice', prompt: 'The verb "querer" means...', options: ['to be able to', 'to know', 'to put', 'to want'], correctAnswer: 'to want' },
       { id: 'q6', type: 'speech', prompt: 'Say "I do my homework":', sentence: 'Hago mis deberes' },
-      { id: 'q7', type: 'multiple-choice', prompt: 'Translate "She speaks"', options: ['Ella habla', 'Ella come', 'Ella vive', 'Ella va'], correctAnswer: 'Ella habla' },
+      { id: 'q7', type: 'word-bank', prompt: 'Translate "She speaks"', options: ['Ella habla', 'Ella come', 'Ella vive', 'Ella va'], wordBank: ['Ella', 'habla', 'El', 'hablo', 'come', 'viven'], correctAnswer: 'Ella habla' },
       { id: 'q8', type: 'multiple-choice', prompt: 'The verb "poder" means...', options: ['to see', 'to say', 'to be able to', 'to bring'], correctAnswer: 'to be able to' },
       { id: 'q9', type: 'multiple-choice', prompt: 'What is the "tú" form of the verb "vivir" (to live)?', options: ['Vivo', 'Vives', 'Vive', 'Vivimos'], correctAnswer: 'Vives' },
       { id: 'q10', type: 'multiple-choice', prompt: 'How do you say "We drink"?', options: ['Bebemos', 'Comemos', 'Vivimos', 'Hablamos'], correctAnswer: 'Bebemos' },
@@ -98,7 +106,7 @@ export const questionsByTopic: TopicQuestions[] = [
     questions: [
       { id: 'q1', type: 'multiple-choice', prompt: 'What is the word for "mother" in Spanish?', options: ['Padre', 'Hermana', 'Madre', 'Hijo'], correctAnswer: 'Madre' },
       { id: 'q2', type: 'multiple-choice', prompt: 'How do you say "brother"?', options: ['Hermano', 'Hermana', 'Primo', 'Tío'], correctAnswer: 'Hermano' },
-      { id: 'q3', type: 'multiple-choice', prompt: 'The word "abuelos" refers to...', options: ['Uncles', 'Parents', 'Grandparents', 'Cousins'], correctAnswer: 'Grandparents' },
+      { id: 'q3', type: 'word-bank', prompt: 'Translate: "my family"', sentenceToTranslate: 'My family', wordBank: ['Mi', 'familia', 'Tu', 'amigo', 'La', 'su'], correctAnswer: 'Mi familia' },
       { id: 'q4', type: 'multiple-choice', prompt: 'What does "hija" mean?', options: ['Son', 'Niece', 'Daughter', 'Aunt'], correctAnswer: 'Daughter' },
       { id: 'q5', type: 'multiple-choice', prompt: 'How do you say "my family"?', options: ['Tu familia', 'Su familia', 'Mi familia', 'Nuestra familia'], correctAnswer: 'Mi familia' },
       { id: 'q6', type: 'multiple-choice', prompt: 'What is an "esposo"?', options: ['Husband', 'Wife', 'Father', 'Son'], correctAnswer: 'Husband' },
@@ -114,7 +122,7 @@ export const questionsByTopic: TopicQuestions[] = [
       { id: 'q1', type: 'multiple-choice', prompt: 'How do you say "tall" for a male?', options: ['Alta', 'Alto', 'Bajo', 'Baja'], correctAnswer: 'Alto' },
       { id: 'q2', type: 'multiple-choice', prompt: 'The opposite of "joven" (young) is...', options: ['Viejo', 'Nuevo', 'Bueno', 'Grande'], correctAnswer: 'Viejo' },
       { id: 'q3', type: 'multiple-choice', prompt: 'What does "pelo rubio" mean?', options: ['Brown hair', 'Black hair', 'Red hair', 'Blond hair'], correctAnswer: 'Blond hair' },
-      { id: 'q4', type: 'multiple-choice', prompt: 'How would you describe someone who is "friendly"?', options: ['Antipático', 'Serio', 'Simpático', 'Tímido'], correctAnswer: 'Simpático' },
+      { id: 'q4', type: 'word-bank', prompt: 'Translate: "He has green eyes"', sentenceToTranslate: 'He has green eyes', wordBank: ['Él', 'tiene', 'ojos', 'verdes', 'azules', 'Ella', 'pelo'], correctAnswer: 'Él tiene ojos verdes' },
       { id: 'q5', type: 'multiple-choice', prompt: 'Translate "He has green eyes"', options: ['Tiene ojos azules', 'Tiene ojos verdes', 'Tiene ojos marrones', 'Tiene ojos negros'], correctAnswer: 'Tiene ojos verdes' },
       { id: 'q6', type: 'multiple-choice', prompt: 'The word "delgado" means...', options: ['Strong', 'Fat', 'Thin', 'Short'], correctAnswer: 'Thin' },
       { id: 'q7', type: 'multiple-choice', prompt: 'What is the feminine form of "trabajador" (hard-working)?', options: ['Trabajadora', 'Trabajador', 'Trabajadores', 'Trabajadoras'], correctAnswer: 'Trabajadora' },
@@ -142,7 +150,7 @@ export const questionsByTopic: TopicQuestions[] = [
   {
     topicId: 'topic-3-1', // Restaurant
     questions: [
-      { id: 'q1', type: 'multiple-choice', prompt: 'How do you ask for the menu?', options: ['La cuenta, por favor', 'El menú, por favor', 'Un café, por favor', 'La mesa, por favor'], correctAnswer: 'El menú, por favor' },
+      { id: 'q1', type: 'word-bank', prompt: 'Translate:', sentenceToTranslate: 'The menu, please.', wordBank: ['El', 'menú', ',', 'por', 'favor', '.', 'La', 'cuenta'], correctAnswer: 'El menú, por favor.' },
       { id: 'q2', type: 'multiple-choice', prompt: 'To order a water, you say...', options: ['Un vino', 'Un refresco', 'Una cerveza', 'Una agua'], correctAnswer: 'Una agua' },
       { id: 'q3', type: 'multiple-choice', prompt: 'What is "la cuenta"?', options: ['The food', 'The drink', 'The bill', 'The table'], correctAnswer: 'The bill' },
       { id: 'q4', type: 'multiple-choice', prompt: '"El plato principal" is the...', options: ['Appetizer', 'Dessert', 'Main course', 'Drink'], correctAnswer: 'Main course' },
@@ -286,7 +294,7 @@ export const questionsByTopic: TopicQuestions[] = [
       { id: 'q5', type: 'multiple-choice', prompt: 'To decline an invitation, you could say...', options: ['Claro que sí.', 'Lo siento, no puedo.', '¡Qué buena idea!', 'Perfecto.'], correctAnswer: 'Lo siento, no puedo.' },
       { id: 'q6', type: 'multiple-choice', prompt: 'What does "Quedamos en el café" mean?', options: ["Let's meet at the café.", 'We are in the café.', 'We were at the café.', 'We will be at the café.'], correctAnswer: "Let's meet at the café." },
       { id: 'q7', type: 'multiple-choice', prompt: 'How do you suggest "Let\'s go to the beach"?', options: ['¿Fuimos a la playa?', '¿Vamos a la playa?', '¿Íbamos a la playa?', '¿Iremos a la playa?'], correctAnswer: '¿Vamos a la playa?' },
-      { id: 'q8', type: 'multiple-choice', prompt: '"Tengo un compromiso" is a way to say...', options: ['I have a question', 'I have a suggestion', 'I have a commitment/previous plan', 'I have a problem'], correctAnswer: 'I have a commitment/previous plan' },
+      { id: 'q8', type: 'multiple-choice', prompt: 'The phrase "Tengo un compromiso" is a way to say...', options: ['I have a question', 'I have a suggestion', 'I have a commitment/previous plan', 'I have a problem'], correctAnswer: 'I have a commitment/previous plan' },
       { id: 'q9', type: 'multiple-choice', prompt: 'How would you ask "Are you free this evening?"', options: ['¿Estás ocupado esta noche?', '¿Estás libre esta noche?', '¿Estuviste libre anoche?', '¿Estarás libre mañana?'], correctAnswer: '¿Estás libre esta noche?' },
       { id: 'q10', type: 'multiple-choice', prompt: 'What is a good response to "Nos vemos a las 8"? (See you at 8)', options: ['Adiós', 'Vale', 'Lo siento', 'No sé'], correctAnswer: 'Vale' },
     ]

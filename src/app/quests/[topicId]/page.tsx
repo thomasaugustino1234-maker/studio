@@ -3,11 +3,11 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
-import { questionsByTopic, Question, MultipleChoiceQuestion, FillInTheBlankQuestion, SpeechQuestion } from '@/lib/questions-data';
+import { questionsByTopic, Question, MultipleChoiceQuestion, FillInTheBlankQuestion, SpeechQuestion, WordBankQuestion } from '@/lib/questions-data';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
-import { CheckCircle, XCircle, X, Mic } from 'lucide-react';
+import { CheckCircle, XCircle, X, Mic, RotateCcw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const CORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_289689a740.mp3';
@@ -17,6 +17,10 @@ interface IncorrectAnswer {
     question: Question;
     selectedAnswer: string;
 }
+
+const shuffleArray = <T,>(array: T[]): T[] => {
+    return [...array].sort(() => Math.random() - 0.5);
+};
 
 export default function TopicPage() {
   const router = useRouter();
@@ -52,8 +56,13 @@ export default function TopicPage() {
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
 
+  const [builtSentence, setBuiltSentence] = useState<{ word: string; index: number }[]>([]);
+  const [shuffledWordBank, setShuffledWordBank] = useState<{ word: string; index: number }[]>([]);
+
   const correctSoundRef = useRef<HTMLAudioElement | null>(null);
   const incorrectSoundRef = useRef<HTMLAudioElement | null>(null);
+
+  const currentQuestion: Question | undefined = useMemo(() => topicQuestions[currentQuestionIndex], [topicQuestions, currentQuestionIndex]);
 
   useEffect(() => {
     correctSoundRef.current = new Audio(CORRECT_SOUND_URL);
@@ -88,6 +97,24 @@ export default function TopicPage() {
     }
 
   }, []);
+  
+  useEffect(() => {
+    if (currentQuestion) {
+        if (currentQuestion.type === 'word-bank') {
+            const q = currentQuestion as WordBankQuestion;
+            const indexedBank = q.wordBank.map((word, index) => ({ word, index }));
+            setShuffledWordBank(shuffleArray(indexedBank));
+            setBuiltSentence([]);
+        }
+    }
+  }, [currentQuestion]);
+  
+  useEffect(() => {
+    if (currentQuestion?.type === 'word-bank') {
+        const sentence = builtSentence.map(item => item.word).join(' ');
+        setSelection(sentence.length > 0 ? sentence : null);
+    }
+  }, [builtSentence, currentQuestion]);
 
   if (!topic || !unit) {
     return (
@@ -101,7 +128,7 @@ export default function TopicPage() {
     );
   }
   
-  if (topicQuestions.length === 0) {
+  if (topicQuestions.length === 0 || !currentQuestion) {
       return (
       <div className="flex h-screen items-center justify-center p-6">
         <div className="text-center">
@@ -113,7 +140,6 @@ export default function TopicPage() {
     );
   }
 
-  const currentQuestion: Question = topicQuestions[currentQuestionIndex];
   const progress = ((currentQuestionIndex) / topicQuestions.length) * 100;
 
   const handleCheck = () => {
@@ -121,6 +147,7 @@ export default function TopicPage() {
         setHasChecked(false);
         setSelection(null);
         setIsCorrect(null);
+        setBuiltSentence([]);
         if (currentQuestionIndex < topicQuestions.length - 1) {
           setCurrentQuestionIndex(currentQuestionIndex + 1);
         } else {
@@ -137,20 +164,21 @@ export default function TopicPage() {
         return;
     }
     
-    // "Check" button was clicked
     if (!selection) return;
 
     let correct = false;
     let answer = '';
     if (currentQuestion.type === 'speech') {
         answer = (currentQuestion as SpeechQuestion).sentence;
+    } else if (currentQuestion.type === 'word-bank') {
+        answer = (currentQuestion as WordBankQuestion).correctAnswer;
     } else {
         answer = (currentQuestion as MultipleChoiceQuestion | FillInTheBlankQuestion).correctAnswer;
     }
 
-    const normalizedSelection = selection.trim().toLowerCase().replace(/[.?!,]/g, '');
-    const normalizedAnswer = answer.trim().toLowerCase().replace(/[.?!,]/g, '');
-
+    const normalizedSelection = selection.trim().toLowerCase().replace(/[.?!,¿]/g, '').replace(/\s\s+/g, ' ');
+    const normalizedAnswer = answer.trim().toLowerCase().replace(/[.?!,¿]/g, '').replace(/\s\s+/g, ' ');
+    
     if (normalizedSelection === normalizedAnswer) {
         correct = true;
     }
@@ -164,6 +192,21 @@ export default function TopicPage() {
         incorrectSoundRef.current?.play();
         setIncorrectAnswers(prev => [...prev, { question: currentQuestion, selectedAnswer: selection }]);
     }
+  };
+  
+  const handleSelectFromBank = (item: { word: string; index: number }) => {
+    if (hasChecked) return;
+    setBuiltSentence(prev => [...prev, item]);
+  };
+
+  const handleDeselectFromSentence = (item: { word: string; index: number }) => {
+    if (hasChecked) return;
+    setBuiltSentence(prev => prev.filter(w => w.index !== item.index));
+  };
+  
+  const handleReset = () => {
+    if (hasChecked || currentQuestion.type !== 'word-bank') return;
+    setBuiltSentence([]);
   };
   
   const renderQuestion = () => {
@@ -235,6 +278,51 @@ export default function TopicPage() {
                 </div>
             )
         }
+        case 'word-bank': {
+            const q = currentQuestion as WordBankQuestion;
+            return (
+                <div className="flex flex-col items-center space-y-6 text-center">
+                    <p className="text-xl text-muted-foreground">{q.sentenceToTranslate}</p>
+                    
+                    <div className="min-h-[60px] w-full max-w-lg border-b-2 border-dashed flex flex-wrap items-center justify-center gap-2 p-2">
+                      {builtSentence.map((item) => (
+                        <Button 
+                            key={`selected-${item.index}`} 
+                            onClick={() => handleDeselectFromSentence(item)} 
+                            variant="outline" 
+                            className={cn(
+                                "text-lg bg-card shadow-sm",
+                                hasChecked && "cursor-not-allowed"
+                            )}
+                            disabled={hasChecked}
+                         >
+                          {item.word}
+                        </Button>
+                      ))}
+                    </div>
+
+                    <div className="w-full max-w-lg flex flex-wrap items-center justify-center gap-2">
+                      {shuffledWordBank.map((item) => {
+                        const isSelected = builtSentence.some(i => i.index === item.index);
+                         return (
+                            <Button 
+                                key={`bank-${item.index}`} 
+                                onClick={() => handleSelectFromBank(item)} 
+                                variant="outline" 
+                                className={cn(
+                                    "text-lg bg-card shadow-sm transition-all", 
+                                    isSelected && "opacity-0 invisible scale-50"
+                                )}
+                                disabled={hasChecked || isSelected}
+                            >
+                                {item.word}
+                            </Button>
+                         )
+                      })}
+                    </div>
+                </div>
+            );
+        }
         default:
             return <p>Unsupported question type</p>;
     }
@@ -274,14 +362,23 @@ export default function TopicPage() {
                                 {isCorrect ? "Correct!" : "Incorrect!"}
                             </span>
                             {!isCorrect && currentQuestion.type !== 'speech' && (
-                                <p className="text-sm font-medium text-muted-foreground">Correct answer: <span className="font-bold text-foreground">{(currentQuestion as (MultipleChoiceQuestion | FillInTheBlankQuestion)).correctAnswer}</span></p>
+                                <p className="text-sm font-medium text-muted-foreground">Correct answer: <span className="font-bold text-foreground">{(currentQuestion as (MultipleChoiceQuestion | FillInTheBlankQuestion | WordBankQuestion)).correctAnswer}</span></p>
                             )}
                              {!isCorrect && currentQuestion.type === 'speech' && (
                                 <p className="text-sm font-medium text-muted-foreground">You said: <span className="font-bold text-foreground">{selection}</span></p>
                             )}
                         </div>
                     </div>
-                ) : <div className="h-10 w-10"></div> }
+                ) : (
+                    currentQuestion.type === 'word-bank' ? (
+                       <Button variant="ghost" onClick={handleReset} className="text-muted-foreground hover:text-foreground">
+                            <RotateCcw className="mr-2 h-4 w-4" />
+                            Reset
+                        </Button>
+                    ) : (
+                       <div className="w-24"></div> // placeholder
+                    )
+                )}
                 <Button 
                     onClick={handleCheck} 
                     disabled={!selection && !hasChecked}
