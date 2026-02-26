@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { BottomNav } from '@/components/layout/bottom-nav';
+import { AppSidebar } from '@/components/layout/app-sidebar';
+import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 
 export const metadata: Metadata = {
   title: 'LingoLink',
@@ -24,9 +26,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased bg-background">
-        <main className="pb-28">
-            {children}
-        </main>
+        <SidebarProvider>
+          <AppSidebar />
+          <SidebarInset className="pb-28 md:pb-0">
+             {children}
+          </SidebarInset>
+        </SidebarProvider>
         <BottomNav />
         <Toaster />
       </body>

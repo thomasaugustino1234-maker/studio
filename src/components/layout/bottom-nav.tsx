@@ -2,16 +2,15 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { LayoutGrid, Target, Signal, Link as LinkIcon, Gamepad2, User } from 'lucide-react';
+import { LayoutGrid, Target, Signal, BookOpen, Store } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const menuItems = [
   { href: "/", icon: LayoutGrid, label: "Home" },
   { href: "/quests", icon: Target, label: "Quests" },
   { href: "/progress", icon: Signal, label: "Progress" },
-  { href: "/library", icon: LinkIcon, label: "Library" },
-  { href: "/shop", icon: Gamepad2, label: "Shop" },
-  { href: "/profile", icon: User, label: "Profile" },
+  { href: "/library", icon: BookOpen, label: "Library" },
+  { href: "/shop", icon: Store, label: "Shop" },
 ];
 
 export function BottomNav() {
@@ -19,7 +18,7 @@ export function BottomNav() {
 
   return (
     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-auto z-50 md:hidden">
-      <div className="bg-gray-900 rounded-full flex items-center p-2 shadow-lg">
+      <div className="bg-background/80 backdrop-blur-sm rounded-full flex items-center p-2 shadow-lg border">
         <nav className="flex items-center gap-1">
           {menuItems.map((item) => {
             const isActive = pathname === item.href;
@@ -28,8 +27,8 @@ export function BottomNav() {
                 href={item.href}
                 key={item.href}
                 className={cn(
-                  "flex items-center justify-center rounded-full h-12 w-12 text-gray-400 transition-all duration-300",
-                  isActive ? "bg-primary text-primary-foreground" : "hover:text-white"
+                  "flex items-center justify-center rounded-full h-12 w-12 text-muted-foreground transition-all duration-300",
+                  isActive ? "bg-primary text-primary-foreground" : "hover:text-primary"
                 )}
                 aria-label={item.label}
               >
