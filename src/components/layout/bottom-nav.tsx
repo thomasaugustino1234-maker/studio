@@ -17,7 +17,7 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-auto z-50 md:hidden">
+    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-auto z-50 lg:hidden">
       <div className="bg-background/80 backdrop-blur-sm rounded-full flex items-center p-2 shadow-lg border">
         <nav className="flex items-center gap-1">
           {menuItems.map((item) => {
