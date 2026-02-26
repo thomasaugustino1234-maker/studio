@@ -37,6 +37,8 @@ const availableCourses = [
     { id: 'es', name: 'Spanish', flagId: 'spain-flag', current: true },
     { id: 'fr', name: 'French', flagId: 'france-flag', current: false },
     { id: 'ar', name: 'Arabic', flagId: 'arabic-flag', current: false },
+    { id: 'en', name: 'English', flagId: 'english-flag', current: false },
+    { id: 'sw', name: 'Swahili', flagId: 'swahili-flag', current: false },
 ];
 
 export default function ProfilePage() {

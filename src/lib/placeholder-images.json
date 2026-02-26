@@ -149,6 +149,18 @@
       "description": "An illustration of the flag of Saudi Arabia, representing the Arabic language.",
       "imageUrl": "https://images.unsplash.com/photo-1569360855421-3968c2813274?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzYXVkaSUyMGFyYWJpYSUyMGZsYWd8ZW58MHx8fHwxNzcyMTAyNjUwfDA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "saudi arabia flag"
+    },
+    {
+      "id": "english-flag",
+      "description": "An illustration of the flag of the United Kingdom, representing the English language.",
+      "imageUrl": "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxVSyUyMGZsYWd8ZW58MHx8fHwxNzc0MzE4MjU5fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "uk flag"
+    },
+    {
+      "id": "swahili-flag",
+      "description": "An illustration of the flag of Tanzania, representing the Swahili language.",
+      "imageUrl": "https://images.unsplash.com/photo-1583525282937-ea5c49305e91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0YW56YW5pYSUyMGZsYWd8ZW58MHx8fHwxNzc0MzE4MzA3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "tanzania flag"
     }
   ]
 }
