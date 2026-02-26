@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
 import { questionsByTopic, Question } from '@/lib/questions-data';
@@ -8,6 +8,10 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle, XCircle, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+
+// URLs for the sound effects
+const CORRECT_SOUND_URL = 'https://actions.google.com/sounds/v1/alarms/dinner_bell_triangle.ogg';
+const INCORRECT_SOUND_URL = 'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg';
 
 export default function TopicPage() {
   const router = useRouter();
@@ -37,6 +41,17 @@ export default function TopicPage() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [correctAnswers, setCorrectAnswers] = useState(0);
+
+  const correctSoundRef = useRef<HTMLAudioElement | null>(null);
+  const incorrectSoundRef = useRef<HTMLAudioElement | null>(null);
+
+  // Initialize audio on the client side to prevent hydration errors
+  useEffect(() => {
+    correctSoundRef.current = new Audio(CORRECT_SOUND_URL);
+    incorrectSoundRef.current = new Audio(INCORRECT_SOUND_URL);
+    correctSoundRef.current.load();
+    incorrectSoundRef.current.load();
+  }, []);
 
   if (!topic || !unit) {
     return (
@@ -72,6 +87,9 @@ export default function TopicPage() {
     setIsCorrect(correct);
     if(correct) {
         setCorrectAnswers(c => c + 1);
+        correctSoundRef.current?.play();
+    } else {
+        incorrectSoundRef.current?.play();
     }
   };
 
