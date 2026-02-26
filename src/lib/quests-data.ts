@@ -173,6 +173,67 @@ const questsDataFr: Unit[] = [
       { id: 'topic-2-3-fr', title: 'Professions', iconName: 'Briefcase', status: 'locked' },
     ],
   },
+  {
+    id: 'unit-3-fr',
+    unitNumber: 3,
+    title: 'Commander à manger et à boire',
+    guidebook: {
+        title: "Guide de l'unité 3 : La nourriture et les boissons",
+        summary: "Préparez-vous à manger ! Cette unité se concentre sur le vocabulaire pour commander de la nourriture et des boissons dans un restaurant ou faire des achats au marché. Vous apprendrez les noms des aliments courants et comment interagir avec les serveurs et les vendeurs.",
+        keyConcepts: [
+            "Vocabulaire du restaurant : menu, addition, serveur.",
+            "Comment commander en utilisant 'Je voudrais' ou 'J'aimerais'.",
+            "Noms de fruits, légumes et boissons courants.",
+            "Vocabulaire pour les achats au marché, comme 'kilo', 'douzaine' et 'C'est combien ?'.",
+        ]
+    },
+    topics: [
+        { id: 'topic-3-1-fr', title: 'Au restaurant', iconName: 'UtensilsCrossed', status: 'locked' },
+        { id: 'topic-3-2-fr', title: 'Fruits et légumes', iconName: 'Apple', status: 'locked' },
+        { id: 'topic-3-3-fr', title: 'Boissons', iconName: 'GlassWater', status: 'locked' },
+        { id: 'topic-3-4-fr', title: 'Au marché', iconName: 'ShoppingBasket', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-4-fr',
+    unitNumber: 4,
+    title: 'Se déplacer en ville',
+    guidebook: {
+        title: "Guide de l'unité 4 : Se déplacer",
+        summary: "Cette unité vous aidera à vous orienter dans une ville francophone. Vous apprendrez à demander et à comprendre des directions, ainsi que le vocabulaire lié aux différents modes de transport.",
+        keyConcepts: [
+            "Phrases directionnelles : à droite, à gauche, tout droit.",
+            "Prépositions de lieu : près de, loin de, à côté de.",
+            "Vocabulaire des transports : bus, train, avion, voiture.",
+            "Demander son chemin en utilisant 'Où est...?'."
+        ]
+    },
+    topics: [
+        { id: 'topic-4-1-fr', title: 'Directions', iconName: 'Map', status: 'locked' },
+        { id: 'topic-4-2-fr', title: 'Transports', iconName: 'Bus', status: 'locked' },
+        { id: 'topic-4-3-fr', title: 'À l\'aéroport', iconName: 'Plane', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-5-fr',
+    unitNumber: 5,
+    title: 'Parler du temps',
+    guidebook: {
+        title: "Guide de l'unité 5 : Parler du temps",
+        summary: "Parlons du temps ! Cette unité vous présente les temps du passé et du futur, qui sont cruciaux pour raconter des histoires et faire des projets. Vous apprendrez la différence entre le passé composé et l'imparfait, et comment parler d'événements futurs.",
+        keyConcepts: [
+            "Passé composé pour les actions passées terminées.",
+            "Imparfait pour les descriptions, les habitudes et les actions en cours dans le passé.",
+            "Futur simple pour les promesses et les prédictions.",
+            "Futur proche utilisant 'aller + infinitif' pour les projets.",
+        ]
+    },
+    topics: [
+        { id: 'topic-5-1-fr', title: 'Le passé', iconName: 'History', status: 'locked' },
+        { id: 'topic-5-2-fr', title: 'Le futur', iconName: 'FastForward', status: 'locked' },
+        { id: 'topic-5-3-fr', title: 'Faire des projets', iconName: 'Calendar', status: 'locked' },
+    ],
+  },
 ];
 
 const questsDataAr: Unit[] = [
@@ -217,6 +278,67 @@ const questsDataAr: Unit[] = [
       { id: 'topic-2-1-ar', title: 'العائلة', iconName: 'Users', status: 'locked' },
       { id: 'topic-2-2-ar', title: 'الأوصاف', iconName: 'Pen', status: 'locked' },
       { id: 'topic-2-3-ar', title: 'المهن', iconName: 'Briefcase', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-3-ar',
+    unitNumber: 3,
+    title: 'طلب الطعام والشراب',
+    guidebook: {
+        title: "دليل الوحدة 3: الطعام والشراب",
+        summary: "استعد لتناول الطعام! تركز هذه الوحدة على المفردات الخاصة بطلب الطعام والمشروبات في مطعم أو التسوق في السوق. ستتعلم أسماء الأطعمة الشائعة وكيفية التفاعل مع النوادل والبائعين.",
+        keyConcepts: [
+            "مفردات المطعم: قائمة الطعام ، الحساب ، النادل.",
+            "كيفية طلب الطعام والشراب باستخدام 'أريد'.",
+            "أسماء الفواكه والخضروات والمشروبات الشائعة.",
+            "مفردات التسوق في السوق ، مثل 'كيلو' و 'دزينة' و 'بكم هذا؟'.",
+        ]
+    },
+    topics: [
+        { id: 'topic-3-1-ar', title: 'في المطعم', iconName: 'UtensilsCrossed', status: 'locked' },
+        { id: 'topic-3-2-ar', title: 'الفواكه والخضروات', iconName: 'Apple', status: 'locked' },
+        { id: 'topic-3-3-ar', title: 'المشروبات', iconName: 'GlassWater', status: 'locked' },
+        { id: 'topic-3-4-ar', title: 'في السوق', iconName: 'ShoppingBasket', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-4-ar',
+    unitNumber: 4,
+    title: 'التجول في المدينة',
+    guidebook: {
+        title: "دليل الوحدة 4: التجول",
+        summary: "ستساعدك هذه الوحدة على التنقل في مدينة ناطقة باللغة العربية. ستتعلم كيفية طلب وفهم الاتجاهات ، بالإضافة إلى المفردات المتعلقة بوسائل النقل المختلفة.",
+        keyConcepts: [
+            "عبارات الاتجاهات: على اليمين ، على اليسار ، مباشرة.",
+            "حروف الجر المكانية: بالقرب من ، بعيدًا عن ، بجانب.",
+            "مفردات النقل: حافلة ، قطار ، طائرة ، سيارة.",
+            "طلب الاتجاهات باستخدام 'أين...؟'."
+        ]
+    },
+    topics: [
+        { id: 'topic-4-1-ar', title: 'الاتجاهات', iconName: 'Map', status: 'locked' },
+        { id: 'topic-4-2-ar', title: 'وسائل النقل', iconName: 'Bus', status: 'locked' },
+        { id: 'topic-4-3-ar', title: 'في المطار', iconName: 'Plane', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-5-ar',
+    unitNumber: 5,
+    title: 'الحديث عن الوقت',
+    guidebook: {
+        title: "دليل الوحدة 5: الحديث عن الوقت",
+        summary: "دعنا نتحدث عن الوقت! تقدم لك هذه الوحدة أزمنة الماضي والمستقبل ، وهي ضرورية لرواية القصص ووضع الخطط. سوف تتعلم زمن الماضي البسيط وكيفية الحديث عن الأحداث المستقبلية.",
+        keyConcepts: [
+            "زمن الماضي البسيط للأحداث الماضية المكتملة.",
+            "صيغة الفعل المضارع لوصف الأحداث الحالية.",
+            "زمن المستقبل البسيط للوعود والتنبؤات.",
+            "استخدام 'سوف + فعل' للخطط.",
+        ]
+    },
+    topics: [
+        { id: 'topic-5-1-ar', title: 'الماضي', iconName: 'History', status: 'locked' },
+        { id: 'topic-5-2-ar', title: 'المستقبل', iconName: 'FastForward', status: 'locked' },
+        { id: 'topic-5-3-ar', title: 'وضع الخطط', iconName: 'Calendar', status: 'locked' },
     ],
   },
 ];
@@ -264,6 +386,68 @@ const questsDataEn: Unit[] = [
       { id: 'topic-2-3-en', title: 'Professions', iconName: 'Briefcase', status: 'locked' },
     ],
   },
+  {
+    id: 'unit-3-en',
+    unitNumber: 3,
+    title: 'Order food and drink',
+    guidebook: {
+        title: "Unit 3 Guidebook: Food & Drink",
+        summary: "Get ready to eat! This unit focuses on vocabulary for ordering food and drinks at a restaurant or shopping at a market. You'll learn the names of common foods and how to interact with waiters and vendors.",
+        keyConcepts: [
+            "Restaurant vocabulary: menu, bill, waiter.",
+            "How to order food and drinks using 'I would like...'.",
+            "Names of common fruits, vegetables, and drinks.",
+            "Vocabulary for shopping at the market, like 'pound', 'dozen', and 'How much is it?'.",
+        ]
+    },
+    topics: [
+        { id: 'topic-3-1-en', title: 'Restaurant', iconName: 'UtensilsCrossed', status: 'locked' },
+        { id: 'topic-3-2-en', title: 'Fruits & Veg', iconName: 'Apple', status: 'locked' },
+        { id: 'topic-3-3-en', title: 'Drinks', iconName: 'GlassWater', status: 'locked' },
+        { id: 'topic-3-4-en', title: 'At the Market', iconName: 'ShoppingBasket', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-4-en',
+    unitNumber: 4,
+    title: 'Get around town',
+    guidebook: {
+        title: "Unit 4 Guidebook: Getting Around",
+        summary: "This unit will help you navigate an English-speaking city. You'll learn how to ask for and understand directions, as well as vocabulary related to different modes of transportation.",
+        keyConcepts: [
+            "Directional phrases: turn right, turn left, go straight.",
+            "Prepositions of place: near, far from, next to.",
+            "Transportation vocabulary: bus, train, airplane, car.",
+            "Asking for directions using 'Where is...?'."
+        ]
+    },
+    topics: [
+        { id: 'topic-4-1-en', title: 'Directions', iconName: 'Map', status: 'locked' },
+        { id: 'topic-4-2-en', title: 'Transport', iconName: 'Bus', status: 'locked' },
+        { id: 'topic-4-3-en', title: 'Airport', iconName: 'Plane', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-5-en',
+    unitNumber: 5,
+    title: 'Talk about time',
+    guidebook: {
+        title: "Unit 5 Guidebook: Talking About Time",
+        summary: "Let's talk about time! This unit introduces you to past and future tenses, which are crucial for telling stories and making plans. You will learn the simple past tense and how to talk about future events.",
+        keyConcepts: [
+            "Simple past tense for completed past actions (regular and irregular verbs).",
+            "Keywords for the past tense like 'yesterday' and 'last week'.",
+            "Simple future tense using 'will'.",
+            "Informal future using 'going to + verb' for plans.",
+            "Vocabulary for making plans like 'Would you like to...?' and 'Let's meet at...'"
+        ]
+    },
+    topics: [
+        { id: 'topic-5-1-en', title: 'Past Tense', iconName: 'History', status: 'locked' },
+        { id: 'topic-5-2-en', title: 'Future Tense', iconName: 'FastForward', status: 'locked' },
+        { id: 'topic-5-3-en', title: 'Making Plans', iconName: 'Calendar', status: 'locked' },
+    ],
+  },
 ];
 
 const questsDataSw: Unit[] = [
@@ -307,6 +491,67 @@ const questsDataSw: Unit[] = [
       { id: 'topic-2-1-sw', title: 'Familia', iconName: 'Users', status: 'locked' },
       { id: 'topic-2-2-sw', title: 'Maelezo', iconName: 'Pen', status: 'locked' },
       { id: 'topic-2-3-sw', title: 'Taaluma', iconName: 'Briefcase', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-3-sw',
+    unitNumber: 3,
+    title: 'Kuagiza chakula na vinywaji',
+    guidebook: {
+        title: "Mwongozo wa Sehemu ya 3: Chakula na Vinywaji",
+        summary: "Jitayarishe kula! Sehemu hii inalenga msamiati wa kuagiza chakula na vinywaji katika mkahawa au ununuzi sokoni. Utajifunza majina ya vyakula vya kawaida na jinsi ya kuwasiliana na wahudumu na wachuuzi.",
+        keyConcepts: [
+            "Msamiati wa mkahawa: menyu, bili, mhudumu.",
+            "Jinsi ya kuagiza chakula na vinywaji ukitumia 'Naomba' au 'Ningependa'.",
+            "Majina ya matunda, mboga, na vinywaji vya kawaida.",
+            "Msamiati wa ununuzi sokoni, kama 'kilo', na 'bei gani?'.",
+        ]
+    },
+    topics: [
+        { id: 'topic-3-1-sw', title: 'Mkahawani', iconName: 'UtensilsCrossed', status: 'locked' },
+        { id: 'topic-3-2-sw', title: 'Matunda na Mboga', iconName: 'Apple', status: 'locked' },
+        { id: 'topic-3-3-sw', title: 'Vinywaji', iconName: 'GlassWater', status: 'locked' },
+        { id: 'topic-3-4-sw', title: 'Sokoni', iconName: 'ShoppingBasket', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-4-sw',
+    unitNumber: 4,
+    title: 'Kutembea mjini',
+    guidebook: {
+        title: "Mwongozo wa Sehemu ya 4: Kutembea",
+        summary: "Sehemu hii itakusaidia kutembea katika mji unaozungumza Kiswahili. Utajifunza jinsi ya kuuliza na kuelewa maelekezo, pamoja na msamiati unaohusiana na njia tofauti za usafiri.",
+        keyConcepts: [
+            "Misemo ya maelekezo: kulia, kushoto, moja kwa moja.",
+            "Viambishi vya mahali: karibu na, mbali na, kando ya.",
+            "Msamiati wa usafiri: basi, treni, ndege, gari.",
+            "Kuuliza maelekezo ukitumia '...iko wapi?'."
+        ]
+    },
+    topics: [
+        { id: 'topic-4-1-sw', title: 'Maelekezo', iconName: 'Map', status: 'locked' },
+        { id: 'topic-4-2-sw', title: 'Usafiri', iconName: 'Bus', status: 'locked' },
+        { id: 'topic-4-3-sw', title: 'Uwanja wa Ndege', iconName: 'Plane', status: 'locked' },
+    ],
+  },
+  {
+    id: 'unit-5-sw',
+    unitNumber: 5,
+    title: 'Kuzungumzia wakati',
+    guidebook: {
+        title: "Mwongozo wa Sehemu ya 5: Kuzungumzia Wakati",
+        summary: "Hebu tuzungumzie wakati! Sehemu hii inakuletea wakati uliopita (li) na wakati ujao (ta), ambayo ni muhimu kwa kusimulia hadithi na kupanga mipango.",
+        keyConcepts: [
+            "Wakati uliopita (-li-) kwa vitendo vilivyokamilika.",
+            "Wakati uliopo (-na-) kwa vitendo vinavyoendelea.",
+            "Wakati ujao (-ta-) kwa ahadi na utabiri.",
+            "Kupanga mipango kwa kutumia 'Ungependa...?' na 'Tukutane saa...'"
+        ]
+    },
+    topics: [
+        { id: 'topic-5-1-sw', title: 'Wakati Uliopita', iconName: 'History', status: 'locked' },
+        { id: 'topic-5-2-sw', title: 'Wakati Ujao', iconName: 'FastForward', status: 'locked' },
+        { id: 'topic-5-3-sw', title: 'Kupanga Mipango', iconName: 'Calendar', status: 'locked' },
     ],
   },
 ];

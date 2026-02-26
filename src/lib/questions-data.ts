@@ -118,6 +118,20 @@ const questionsByTopicFr: TopicQuestions[] = [
           { id: 'q5-fr-verb', type: 'speech', prompt: 'Speak the following sentence:', sentence: 'Nous allons au cinéma' },
       ]
   },
+  {
+      topicId: 'topic-2-1-fr',
+      questions: [
+          { id: 'q1-fr-fam', type: 'multiple-choice', prompt: 'How do you say "mother" in French?', options: ['Père', 'Mère', 'Frère', 'Sœur'], correctAnswer: 'Mère' },
+          { id: 'q2-fr-fam', type: 'word-bank', prompt: 'Translate:', sentenceToTranslate: 'He is my brother.', wordBank: ['mon', 'frère', 'est', 'C\''], correctAnswer: 'C\'est mon frère' },
+      ]
+  },
+  {
+    topicId: 'topic-3-1-fr',
+    questions: [
+        { id: 'q1-fr-food', type: 'multiple-choice', prompt: 'How do you ask for the bill?', options: ["L'addition, s'il vous plaît.", "Je voudrais un café.", "Où sont les toilettes?", "C'est délicieux."], correctAnswer: "L'addition, s'il vous plaît." },
+        { id: 'q2-fr-food', type: 'speech', prompt: 'Say: "I would like a croissant."', sentence: "Je voudrais un croissant" },
+    ]
+  },
 ];
 const questionsByTopicAr: TopicQuestions[] = [
   {
@@ -162,7 +176,21 @@ const questionsByTopicAr: TopicQuestions[] = [
           { id: 'q4-ar-verb', type: 'multiple-choice', prompt: 'Which verb means "to eat"?', options: ["شرب", "أكل", "نام", "كتب"], correctAnswer: "أكل" },
           { id: 'q5-ar-verb', type: 'speech', prompt: 'Speak the following sentence:', sentence: 'نحن نأكل التفاح' },
       ]
-  }
+  },
+    {
+      topicId: 'topic-2-1-ar',
+      questions: [
+          { id: 'q1-ar-fam', type: 'multiple-choice', prompt: 'كيف تقول "father" بالعربية؟', options: ['أم', 'أخ', 'أخت', 'أب'], correctAnswer: 'أب' },
+          { id: 'q2-ar-fam', type: 'word-bank', prompt: 'Translate:', sentenceToTranslate: 'This is my sister.', wordBank: ['أختي', 'هذه'], correctAnswer: 'هذه أختي' },
+      ]
+  },
+  {
+    topicId: 'topic-3-1-ar',
+    questions: [
+        { id: 'q1-ar-food', type: 'multiple-choice', prompt: 'How do you ask for the bill?', options: ["أريد قهوة", "الحساب، من فضلك", "لذيذ جداً", "أين الحمام؟"], correctAnswer: "الحساب، من فضلك" },
+        { id: 'q2-ar-food', type: 'speech', prompt: 'Say: "I want falafel."', sentence: "أريد فلافل" },
+    ]
+  },
 ];
 const questionsByTopicEn: TopicQuestions[] = [
   {
@@ -207,7 +235,21 @@ const questionsByTopicEn: TopicQuestions[] = [
           { id: 'q4-en-verb', type: 'multiple-choice', prompt: 'Which verb means "to see"?', options: ["Look", "Watch", "See", "Hear"], correctAnswer: "See" },
           { id: 'q5-en-verb', type: 'speech', prompt: 'Speak the following sentence:', sentence: 'She reads a book' },
       ]
-  }
+  },
+  {
+      topicId: 'topic-2-1-en',
+      questions: [
+          { id: 'q1-en-fam', type: 'multiple-choice', prompt: 'How do you say "hermano" in English?', options: ['Sister', 'Father', 'Brother', 'Mother'], correctAnswer: 'Brother' },
+          { id: 'q2-en-fam', type: 'word-bank', prompt: 'Translate:', sentenceToTranslate: 'She is my mother.', wordBank: ['my', 'is', 'She', 'mother'], correctAnswer: 'She is my mother' },
+      ]
+  },
+  {
+    topicId: 'topic-3-1-en',
+    questions: [
+        { id: 'q1-en-food', type: 'multiple-choice', prompt: 'How do you ask for the bill?', options: ["I would like a coffee.", "The bill, please.", "This is delicious.", "Where is the restroom?"], correctAnswer: "The bill, please." },
+        { id: 'q2-en-food', type: 'speech', prompt: 'Say: "I would like a pizza."', sentence: "I would like a pizza" },
+    ]
+  },
 ];
 const questionsByTopicSw: TopicQuestions[] = [
   {
@@ -252,7 +294,21 @@ const questionsByTopicSw: TopicQuestions[] = [
           { id: 'q4-sw-verb', type: 'multiple-choice', prompt: 'Which verb means "to eat"?', options: ["Kunywa", "Kula", "Kulala", "Kuandika"], correctAnswer: "Kula" },
           { id: 'q5-sw-verb', type: 'speech', prompt: 'Sema sentensi ifuatayo:', sentence: 'Sisi tunakula ugali' },
       ]
-  }
+  },
+    {
+      topicId: 'topic-2-1-sw',
+      questions: [
+          { id: 'q1-sw-fam', type: 'multiple-choice', prompt: 'How do you say "mother" in Swahili?', options: ['Baba', 'Kaka', 'Dada', 'Mama'], correctAnswer: 'Mama' },
+          { id: 'q2-sw-fam', type: 'word-bank', prompt: 'Translate:', sentenceToTranslate: 'He is my father.', wordBank: ['wangu', 'baba', 'ni', 'Huyu'], correctAnswer: 'Huyu ni baba wangu' },
+      ]
+  },
+  {
+    topicId: 'topic-3-1-sw',
+    questions: [
+        { id: 'q1-sw-food', type: 'multiple-choice', prompt: 'How do you ask for the bill?', options: ["Naomba kahawa.", "Chakula kitamu.", "Choo kiko wapi?", "Naomba bili."], correctAnswer: "Naomba bili." },
+        { id: 'q2-sw-food', type: 'speech', prompt: 'Say: "I would like some rice."', sentence: "Naomba wali kidogo" },
+    ]
+  },
 ];
 
 const allQuestions = {
