@@ -18,10 +18,10 @@ export const questsData: Unit[] = [
     unitNumber: 1,
     title: 'Form basic sentences',
     topics: [
-      { id: 'topic-1-1', title: 'Greetings', iconName: 'Hand', status: 'completed' },
-      { id: 'topic-1-2', title: 'The Alphabet', iconName: 'CaseSensitive', status: 'completed' },
-      { id: 'topic-1-3', title: 'Common Phrases', iconName: 'MessageSquare', status: 'completed' },
-      { id: 'topic-1-4', title: 'Basic Verbs', iconName: 'Languages', status: 'active' },
+      { id: 'topic-1-1', title: 'Greetings', iconName: 'Hand', status: 'active' },
+      { id: 'topic-1-2', title: 'The Alphabet', iconName: 'CaseSensitive', status: 'locked' },
+      { id: 'topic-1-3', title: 'Common Phrases', iconName: 'MessageSquare', status: 'locked' },
+      { id: 'topic-1-4', title: 'Basic Verbs', iconName: 'Languages', status: 'locked' },
     ],
   },
   {

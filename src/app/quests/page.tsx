@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
 import { Button } from '@/components/ui/button';
@@ -58,9 +58,14 @@ const TopicNode = ({ topic, index }: { topic: Topic, index: number }) => {
         aria-label={topic.title}
       >
         <TopicIcon name={topic.iconName} className={cn('h-10 w-10', statusInfo[topic.status].iconClasses)} />
-        {topic.status !== 'locked' && (
+        {topic.status === 'active' && (
           <div className="absolute -bottom-3">
-            <currentStatus.icon className="h-8 w-8 text-white bg-inherit rounded-full p-1 border-4 border-secondary" style={{backgroundColor: 'inherit'}}/>
+            <Star className="h-8 w-8 text-white bg-primary rounded-full p-1 border-4 border-secondary" />
+          </div>
+        )}
+        {topic.status === 'completed' && (
+          <div className="absolute -bottom-3">
+            <Check className="h-8 w-8 text-white bg-green-500 rounded-full p-1 border-4 border-secondary" />
           </div>
         )}
       </Button>
@@ -128,6 +133,26 @@ const UnitSection = ({ unit, isLastUnit }: { unit: Unit, isLastUnit: boolean }) 
 
 export default function QuestsPage() {
     const spainFlag = PlaceHolderImages.find(img => img.id === 'spain-flag');
+    const [dynamicQuestsData, setDynamicQuestsData] = useState<Unit[]>(questsData);
+
+    useEffect(() => {
+        const savedProgressString = localStorage.getItem('lingolink-progress');
+        if (savedProgressString) {
+            const savedProgress = JSON.parse(savedProgressString);
+            
+            const newQuestsData = questsData.map(unit => ({
+                ...unit,
+                topics: unit.topics.map(topic => {
+                    const progressStatus = savedProgress[topic.id]?.status;
+                    if (progressStatus) {
+                        return { ...topic, status: progressStatus };
+                    }
+                    return topic;
+                })
+            }));
+            setDynamicQuestsData(newQuestsData);
+        }
+    }, []);
 
   return (
     <div className="flex flex-col h-full bg-secondary">
@@ -149,8 +174,8 @@ export default function QuestsPage() {
       </header>
       <main className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-xl p-6 pt-8">
-          {questsData.map((unit, index) => (
-            <UnitSection key={unit.id} unit={unit} isLastUnit={index === questsData.length - 1} />
+          {dynamicQuestsData.map((unit, index) => (
+            <UnitSection key={unit.id} unit={unit} isLastUnit={index === dynamicQuestsData.length - 1} />
           ))}
         </div>
       </main>

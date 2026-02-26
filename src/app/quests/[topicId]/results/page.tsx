@@ -34,20 +34,72 @@ export default function ResultsPage() {
         if (storedResults) {
             const parsedResults: QuizResults = JSON.parse(storedResults);
 
-            if(parsedResults.topicId === topicId){
-                setResults(parsedResults);
-            } else {
-                 router.replace(`/quests`);
+            if (parsedResults.topicId !== topicId) {
+                router.replace(`/quests`);
+                return;
             }
-            
+
+            setResults(parsedResults);
+
+            let foundTopic: Topic | undefined;
+            let foundUnit: Unit | undefined;
             for (const u of questsData) {
                 const t = u.topics.find((t) => t.id === parsedResults.topicId);
                 if (t) {
-                    setTopic(t);
-                    setUnit(u);
+                    foundTopic = t;
+                    foundUnit = u;
                     break;
                 }
             }
+
+            if (foundTopic && foundUnit) {
+                setTopic(foundTopic);
+                setUnit(foundUnit);
+
+                // Update progress in localStorage
+                const savedProgressString = localStorage.getItem('lingolink-progress');
+                const savedProgress = savedProgressString ? JSON.parse(savedProgressString) : {};
+
+                let currentUnitIndex = -1;
+                let currentTopicIndex = -1;
+
+                questsData.forEach((unit, uIndex) => {
+                    const tIndex = unit.topics.findIndex(t => t.id === topicId);
+                    if (tIndex !== -1) {
+                        currentUnitIndex = uIndex;
+                        currentTopicIndex = tIndex;
+                    }
+                });
+
+                if (currentUnitIndex !== -1 && currentTopicIndex !== -1) {
+                    // Update current topic to completed
+                    savedProgress[topicId as string] = { status: 'completed' };
+
+                    // Find and unlock next topic
+                    const currentUnit = questsData[currentUnitIndex];
+                    if (currentTopicIndex + 1 < currentUnit.topics.length) {
+                        // Next topic is in the same unit
+                        const nextTopic = currentUnit.topics[currentTopicIndex + 1];
+                        if (savedProgress[nextTopic.id]?.status !== 'completed') {
+                            savedProgress[nextTopic.id] = { status: 'active' };
+                        }
+                    } else if (currentUnitIndex + 1 < questsData.length) {
+                        // Next topic is in the next unit
+                        const nextUnit = questsData[currentUnitIndex + 1];
+                        if (nextUnit.topics.length > 0) {
+                            const nextTopic = nextUnit.topics[0];
+                            if (savedProgress[nextTopic.id]?.status !== 'completed') {
+                                savedProgress[nextTopic.id] = { status: 'active' };
+                            }
+                        }
+                    }
+                    localStorage.setItem('lingolink-progress', JSON.stringify(savedProgress));
+                }
+
+            } else {
+                router.replace(`/quests`);
+            }
+
         } else {
             // No results in storage, redirect
             router.replace(`/quests`);
@@ -63,7 +115,7 @@ export default function ResultsPage() {
             </div>
         );
     }
-    
+
     const { totalQuestions, correctAnswers, incorrectAnswers } = results;
     const accuracy = Math.round((correctAnswers / totalQuestions) * 100);
     const xpEarned = correctAnswers * 10; // 10 XP per correct answer
