@@ -1,0 +1,143 @@
+'use client';
+
+import React, { useState, useMemo } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { questsData, Unit, Topic } from '@/lib/quests-data';
+import { questionsByTopic, Question } from '@/lib/questions-data';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { CheckCircle, XCircle, X } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+export default function TopicPage() {
+  const router = useRouter();
+  const params = useParams();
+  const { topicId } = params;
+
+  const { topic, unit } = useMemo(() => {
+    let foundTopic: Topic | undefined;
+    let foundUnit: Unit | undefined;
+
+    for (const unit of questsData) {
+      foundTopic = unit.topics.find((t) => t.id === topicId);
+      if (foundTopic) {
+        foundUnit = unit;
+        break;
+      }
+    }
+    return { topic: foundTopic, unit: foundUnit };
+  }, [topicId]);
+
+  const topicQuestions = useMemo(
+    () => questionsByTopic.find((tq) => tq.topicId === topicId)?.questions || [],
+    [topicId]
+  );
+
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+  const [correctAnswers, setCorrectAnswers] = useState(0);
+
+  if (!topic || !unit) {
+    return (
+      <div className="flex h-screen items-center justify-center p-6">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold">Topic not found</h1>
+          <p className="text-muted-foreground">This learning topic could not be found.</p>
+          <Button onClick={() => router.push('/quests')} className="mt-4">Go back to Quests</Button>
+        </div>
+      </div>
+    );
+  }
+  
+  if (topicQuestions.length === 0) {
+      return (
+      <div className="flex h-screen items-center justify-center p-6">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold">Coming Soon!</h1>
+          <p className="text-muted-foreground">Questions for "{topic.title}" are being prepared.</p>
+          <Button onClick={() => router.push('/quests')} className="mt-4">Back to Quests</Button>
+        </div>
+      </div>
+    );
+  }
+
+  const currentQuestion: Question = topicQuestions[currentQuestionIndex];
+  const progress = ((currentQuestionIndex) / topicQuestions.length) * 100;
+
+  const handleAnswerSelect = (answer: string) => {
+    if (selectedAnswer) return; // Already answered
+    setSelectedAnswer(answer);
+    const correct = answer === currentQuestion.correctAnswer;
+    setIsCorrect(correct);
+    if(correct) {
+        setCorrectAnswers(c => c + 1);
+    }
+  };
+
+  const handleContinue = () => {
+    setSelectedAnswer(null);
+    setIsCorrect(null);
+    if (currentQuestionIndex < topicQuestions.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    } else {
+      // Lesson finished - you can show a results screen here
+      router.push('/quests'); 
+    }
+  };
+
+  return (
+    <div className="flex flex-col h-screen bg-secondary">
+      <header className="p-4 flex items-center gap-4 border-b">
+        <Button variant="ghost" size="icon" onClick={() => router.push('/quests')}>
+          <X className="h-6 w-6 text-muted-foreground" />
+        </Button>
+        <Progress value={progress} className="h-3" />
+      </header>
+      <main className="flex-1 flex items-center justify-center p-4">
+        <div className="w-full max-w-2xl mx-auto">
+            <h2 className="text-2xl font-bold text-center mb-8">{currentQuestion.question}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {currentQuestion.options.map((option) => (
+                    <Button
+                        key={option}
+                        onClick={() => handleAnswerSelect(option)}
+                        className={cn(
+                            "h-auto text-lg py-4 whitespace-normal justify-start text-left",
+                            "border-b-4 border-gray-300 bg-card hover:bg-muted",
+                            selectedAnswer && option === currentQuestion.correctAnswer && "bg-green-500 hover:bg-green-500 border-green-700 text-white",
+                            selectedAnswer && option !== currentQuestion.correctAnswer && option === selectedAnswer && "bg-red-500 hover:bg-red-500 border-red-700 text-white"
+                        )}
+                        disabled={!!selectedAnswer}
+                    >
+                        {option}
+                    </Button>
+                ))}
+            </div>
+        </div>
+      </main>
+      {selectedAnswer !== null && (
+        <div className={cn(
+            "p-4 border-t-2",
+            isCorrect ? "bg-green-100 border-green-500" : "bg-red-100 border-red-500"
+        )}>
+            <div className="max-w-2xl mx-auto flex items-center justify-between">
+                <div className="flex items-center gap-4 font-bold">
+                    {isCorrect ? (
+                        <CheckCircle className="h-10 w-10 text-green-500" />
+                    ) : (
+                        <XCircle className="h-10 w-10 text-red-500" />
+                    )}
+                    <span className={cn("text-xl", isCorrect ? "text-green-500" : "text-red-500")}>
+                        {isCorrect ? "Correct!" : "Incorrect!"}
+                    </span>
+                </div>
+                <Button onClick={handleContinue} className={cn(isCorrect ? "bg-green-500 hover:bg-green-600" : "bg-red-500 hover:bg-red-600", "text-white text-lg font-bold px-8 py-6 rounded-2xl border-b-4", isCorrect ? "border-green-700" : "border-red-700")}>
+                    Continue
+                </Button>
+            </div>
+        </div>
+      )}
+    </div>
+  );
+}

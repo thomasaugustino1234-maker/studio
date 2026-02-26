@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -46,37 +47,47 @@ const TopicNode = ({ topic, index }: { topic: Topic, index: number }) => {
   const isLeft = index % 4 === 1;
   const isRight = index % 4 === 3;
   
+  const nodeContent = (
+    <div className="relative group">
+      <Button
+        className={cn(
+          'relative h-24 w-24 rounded-full p-0 flex items-center justify-center shadow-lg',
+          currentStatus.buttonClasses
+        )}
+        disabled={topic.status === 'locked'}
+        aria-label={topic.title}
+      >
+        <TopicIcon name={topic.iconName} className={cn('h-10 w-10', statusInfo[topic.status].iconClasses)} />
+        {topic.status !== 'locked' && (
+          <div className="absolute -bottom-3">
+            <currentStatus.icon className="h-8 w-8 text-white bg-inherit rounded-full p-1 border-4 border-secondary" style={{backgroundColor: 'inherit'}}/>
+          </div>
+        )}
+      </Button>
+
+      <div className={cn(
+        "absolute w-44 rounded-xl bg-card p-3 shadow-lg -top-32 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border-2",
+         currentStatus.popoverBorder
+      )}>
+        <p className="font-bold text-card-foreground text-center">{topic.title}</p>
+        <p className="text-sm text-muted-foreground text-center">{topic.status.charAt(0).toUpperCase() + topic.status.slice(1)}</p>
+        <div className={cn(
+            "absolute left-1/2 -bottom-2 -translate-x-1/2 w-4 h-4 bg-card rotate-45 border-b-2 border-r-2",
+            currentStatus.popoverBorder
+         )} />
+      </div>
+    </div>
+  );
+
   return (
     <div className={cn("flex justify-center", isLeft && "justify-start ml-24", isRight && "justify-end mr-24")}>
-      <div className="relative group">
-        <Button
-          className={cn(
-            'relative h-24 w-24 rounded-full p-0 flex items-center justify-center shadow-lg',
-            currentStatus.buttonClasses
-          )}
-          disabled={topic.status === 'locked'}
-          aria-label={topic.title}
-        >
-          <TopicIcon name={topic.iconName} className={cn('h-10 w-10', statusInfo[topic.status].iconClasses)} />
-          {topic.status !== 'locked' && (
-            <div className="absolute -bottom-3">
-              <currentStatus.icon className="h-8 w-8 text-white bg-inherit rounded-full p-1 border-4 border-secondary" style={{backgroundColor: 'inherit'}}/>
-            </div>
-          )}
-        </Button>
-
-        <div className={cn(
-          "absolute w-44 rounded-xl bg-card p-3 shadow-lg -top-32 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border-2",
-           currentStatus.popoverBorder
-        )}>
-          <p className="font-bold text-card-foreground text-center">{topic.title}</p>
-          <p className="text-sm text-muted-foreground text-center">{topic.status.charAt(0).toUpperCase() + topic.status.slice(1)}</p>
-          <div className={cn(
-              "absolute left-1/2 -bottom-2 -translate-x-1/2 w-4 h-4 bg-card rotate-45 border-b-2 border-r-2",
-              currentStatus.popoverBorder
-           )} />
-        </div>
-      </div>
+      {topic.status !== 'locked' ? (
+        <Link href={`/quests/${topic.id}`} aria-disabled={topic.status === 'locked'} className={cn(topic.status === 'locked' && 'pointer-events-none')}>
+          {nodeContent}
+        </Link>
+      ) : (
+        nodeContent
+      )}
     </div>
   );
 };
