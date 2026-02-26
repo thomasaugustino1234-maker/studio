@@ -10,8 +10,8 @@ import { CheckCircle, XCircle, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // URLs for the sound effects
-const CORRECT_SOUND_URL = 'https://actions.google.com/sounds/v1/alarms/dinner_bell_triangle.ogg';
-const INCORRECT_SOUND_URL = 'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg';
+const CORRECT_SOUND_URL = 'https://d35aaqx5ub95lt.cloudfront.net/sounds/f0b830d2a842793b5a4529c2d1e2d466.mp3';
+const INCORRECT_SOUND_URL = 'https://d35aaqx5ub95lt.cloudfront.net/sounds/f248a3954f89d134839b3699564f2683.mp3';
 
 export default function TopicPage() {
   const router = useRouter();
