@@ -1,17 +1,40 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { ShoppingCart, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { shopItems, ShopItem } from '@/lib/shop-items';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const ShopItemSkeleton = () => (
+  <Card className="flex flex-col overflow-hidden bg-card rounded-3xl shadow-sm">
+    <CardHeader className="p-0">
+      <div className="aspect-video relative bg-muted" />
+    </CardHeader>
+    <CardContent className="flex-1 p-4 space-y-2">
+      <Skeleton className="h-5 w-3/4" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-5/6" />
+    </CardContent>
+    <CardFooter className="p-4 flex justify-between items-center bg-secondary/50">
+      <Skeleton className="h-6 w-1/4" />
+      <Skeleton className="h-9 w-[76px] rounded-full" />
+    </CardFooter>
+  </Card>
+);
 
 export default function ShopPage() {
   const [userXp, setUserXp] = useState(2500);
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handlePurchase = (item: ShopItem) => {
     if (userXp >= item.price) {
@@ -43,47 +66,49 @@ export default function ShopPage() {
 
       <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {shopItems.map((item) => {
-            const placeholderImage = PlaceHolderImages.find(img => img.id === item.imageId);
-            const canAfford = userXp >= item.price;
-            return (
-              <Card key={item.id} className="flex flex-col overflow-hidden bg-card rounded-3xl shadow-sm">
-                <CardHeader className="p-0">
-                  {placeholderImage && (
-                    <div className="aspect-video relative">
-                       <Image
-                        src={placeholderImage.imageUrl}
-                        alt={item.name}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={placeholderImage.imageHint}
-                      />
-                    </div>
-                  )}
-                </CardHeader>
-                <CardContent className="flex-1 p-4">
-                  <h3 className="text-lg font-bold mb-2">{item.name}</h3>
-                  <p className="text-sm text-muted-foreground h-10">{item.description}</p>
-                </CardContent>
-                <CardFooter className="p-4 flex justify-between items-center bg-secondary/50">
-                  <div className="flex items-center gap-2 font-bold text-primary">
-                    <Sparkles className="w-5 h-5 text-yellow-500" />
-                    <span>{item.price.toLocaleString()}</span>
-                  </div>
-                  <Button
-                    onClick={() => handlePurchase(item)}
-                    disabled={!canAfford}
-                    aria-label={`Buy ${item.name} for ${item.price} XP`}
-                    size="sm"
-                    className="rounded-full"
-                  >
-                    <ShoppingCart className="w-4 h-4 mr-2" />
-                    Buy
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
+          {!isClient
+            ? Array.from({ length: 12 }).map((_, index) => <ShopItemSkeleton key={index} />)
+            : shopItems.map((item) => {
+                const placeholderImage = PlaceHolderImages.find(img => img.id === item.imageId);
+                const canAfford = userXp >= item.price;
+                return (
+                  <Card key={item.id} className="flex flex-col overflow-hidden bg-card rounded-3xl shadow-sm">
+                    <CardHeader className="p-0">
+                      {placeholderImage && (
+                        <div className="aspect-video relative">
+                           <Image
+                            src={placeholderImage.imageUrl}
+                            alt={item.name}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={placeholderImage.imageHint}
+                          />
+                        </div>
+                      )}
+                    </CardHeader>
+                    <CardContent className="flex-1 p-4">
+                      <h3 className="text-lg font-bold mb-2">{item.name}</h3>
+                      <p className="text-sm text-muted-foreground h-10">{item.description}</p>
+                    </CardContent>
+                    <CardFooter className="p-4 flex justify-between items-center bg-secondary/50">
+                      <div className="flex items-center gap-2 font-bold text-primary">
+                        <Sparkles className="w-5 h-5 text-yellow-500" />
+                        <span>{item.price.toLocaleString()}</span>
+                      </div>
+                      <Button
+                        onClick={() => handlePurchase(item)}
+                        disabled={!canAfford}
+                        aria-label={`Buy ${item.name} for ${item.price} XP`}
+                        size="sm"
+                        className="rounded-full"
+                      >
+                        <ShoppingCart className="w-4 h-4 mr-2" />
+                        Buy
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                );
+              })}
         </div>
         <div className="text-center text-muted-foreground mt-8">
             <p>More items coming soon!</p>
