@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles } from 'lucide-react';
+import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -22,6 +23,12 @@ const TopicIcon = ({ name, className }: { name: string; className?: string }) =>
 
 
 const TopicNode = ({ topic, index }: { topic: Topic, index: number }) => {
+  const searchParams = useSearchParams();
+  const justCompletedId = searchParams.get('completed');
+  const performance = searchParams.get('performance');
+
+  const isJustCompleted = topic.id === justCompletedId;
+
   const statusInfo = {
     locked: {
       buttonClasses: 'bg-muted text-muted-foreground border-gray-300 border-b-4 cursor-not-allowed',
@@ -35,15 +42,28 @@ const TopicNode = ({ topic, index }: { topic: Topic, index: number }) => {
       iconClasses: 'text-white',
       popoverBorder: 'border-primary'
     },
-    completed: {
+    'completed-green': {
       buttonClasses: 'bg-green-500 text-white border-green-700 border-b-4',
       icon: Check,
       iconClasses: 'text-white',
-      popoverBorder: 'border-green-500'
+      popoverBorder: 'border-green-500',
     },
+    'completed-yellow': {
+      buttonClasses: 'bg-yellow-400 text-white border-yellow-600 border-b-4',
+      icon: Check,
+      iconClasses: 'text-white',
+      popoverBorder: 'border-yellow-500',
+    },
+    'completed-red': {
+      buttonClasses: 'bg-red-500 text-white border-red-700 border-b-4',
+      icon: X,
+      iconClasses: 'text-white',
+      popoverBorder: 'border-red-500',
+    }
   };
 
-  const currentStatus = statusInfo[topic.status];
+  const statusKey = topic.status as keyof typeof statusInfo;
+  const currentStatus = statusInfo[statusKey] || statusInfo.locked;
   const isLeft = index % 4 === 1;
   const isRight = index % 4 === 3;
   
@@ -51,21 +71,37 @@ const TopicNode = ({ topic, index }: { topic: Topic, index: number }) => {
     <div className="relative group">
       <Button
         className={cn(
-          'relative h-24 w-24 rounded-full p-0 flex items-center justify-center shadow-lg',
+          'relative h-24 w-24 rounded-full p-0 flex items-center justify-center shadow-lg overflow-hidden',
           currentStatus.buttonClasses
         )}
         disabled={topic.status === 'locked'}
         aria-label={topic.title}
       >
-        <TopicIcon name={topic.iconName} className={cn('h-10 w-10', statusInfo[topic.status].iconClasses)} />
+        {isJustCompleted && (
+          <div
+            className={cn(
+              'absolute bottom-0 left-0 w-full h-full animate-liquid-fill z-0',
+              performance === 'green' && 'bg-green-400/70',
+              performance === 'yellow' && 'bg-yellow-300/70',
+              performance === 'red' && 'bg-red-400/70'
+            )}
+          />
+        )}
+        <TopicIcon name={topic.iconName} className={cn('h-10 w-10 relative z-10', currentStatus.iconClasses)} />
+        
         {topic.status === 'active' && (
-          <div className="absolute -bottom-3">
+          <div className="absolute -bottom-3 z-20">
             <Star className="h-8 w-8 text-white bg-primary rounded-full p-1 border-4 border-secondary" />
           </div>
         )}
-        {topic.status === 'completed' && (
-          <div className="absolute -bottom-3">
-            <Check className="h-8 w-8 text-white bg-green-500 rounded-full p-1 border-4 border-secondary" />
+        {topic.status.startsWith('completed') && (
+          <div className="absolute -bottom-3 z-20">
+            <currentStatus.icon className={cn(
+              "h-8 w-8 text-white rounded-full p-1 border-4 border-secondary",
+              topic.status === 'completed-green' && 'bg-green-500',
+              topic.status === 'completed-yellow' && 'bg-yellow-400',
+              topic.status === 'completed-red' && 'bg-red-500'
+            )} />
           </div>
         )}
       </Button>
@@ -75,7 +111,7 @@ const TopicNode = ({ topic, index }: { topic: Topic, index: number }) => {
          currentStatus.popoverBorder
       )}>
         <p className="font-bold text-card-foreground text-center">{topic.title}</p>
-        <p className="text-sm text-muted-foreground text-center">{topic.status.charAt(0).toUpperCase() + topic.status.slice(1)}</p>
+        <p className="text-sm text-muted-foreground text-center">{topic.status.split('-')[0]}</p>
         <div className={cn(
             "absolute left-1/2 -bottom-2 -translate-x-1/2 w-4 h-4 bg-card rotate-45 border-b-2 border-r-2",
             currentStatus.popoverBorder
@@ -131,7 +167,7 @@ const UnitSection = ({ unit, isLastUnit }: { unit: Unit, isLastUnit: boolean }) 
   );
 };
 
-export default function QuestsPage() {
+function QuestsPageContent() {
     const spainFlag = PlaceHolderImages.find(img => img.id === 'spain-flag');
     const [dynamicQuestsData, setDynamicQuestsData] = useState<Unit[]>(questsData);
 
@@ -181,4 +217,12 @@ export default function QuestsPage() {
       </main>
     </div>
   );
+}
+
+export default function QuestsPage() {
+    return (
+        <Suspense fallback={<div className="flex h-screen w-full items-center justify-center"><p>Loading Quests...</p></div>}>
+            <QuestsPageContent />
+        </Suspense>
+    )
 }

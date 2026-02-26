@@ -90,10 +90,15 @@ export default {
             height: '0',
           },
         },
+        'liquid-fill': {
+            from: { transform: 'translateY(100%)' },
+            to: { transform: 'translateY(0%)' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'liquid-fill': 'liquid-fill 1.2s ease-in-out forwards',
       },
     },
   },

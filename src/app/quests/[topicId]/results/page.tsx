@@ -6,7 +6,8 @@ import { questsData, Topic, Unit } from '@/lib/quests-data';
 import { Question } from '@/lib/questions-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, XCircle, Target, Repeat, Star } from 'lucide-react';
+import { CheckCircle, XCircle, Target, Repeat, Star, ShieldAlert, Award, Trophy } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface IncorrectAnswer {
     question: Question;
@@ -28,6 +29,7 @@ export default function ResultsPage() {
     const [results, setResults] = useState<QuizResults | null>(null);
     const [topic, setTopic] = useState<Topic | null>(null);
     const [unit, setUnit] = useState<Unit | null>(null);
+    const [performance, setPerformance] = useState<'green' | 'yellow' | 'red' | null>(null);
 
     useEffect(() => {
         const storedResults = sessionStorage.getItem('quizResults');
@@ -40,6 +42,10 @@ export default function ResultsPage() {
             }
 
             setResults(parsedResults);
+
+            const accuracy = Math.round((parsedResults.correctAnswers / parsedResults.totalQuestions) * 100);
+            const performanceColor = accuracy >= 80 ? 'green' : accuracy >= 60 ? 'yellow' : 'red';
+            setPerformance(performanceColor);
 
             let foundTopic: Topic | undefined;
             let foundUnit: Unit | undefined;
@@ -56,57 +62,46 @@ export default function ResultsPage() {
                 setTopic(foundTopic);
                 setUnit(foundUnit);
 
-                // Update progress in localStorage
                 const savedProgressString = localStorage.getItem('lingolink-progress');
                 const savedProgress = savedProgressString ? JSON.parse(savedProgressString) : {};
 
-                let currentUnitIndex = -1;
-                let currentTopicIndex = -1;
+                const performanceStatus = `completed-${performanceColor}`;
+                savedProgress[topicId as string] = { status: performanceStatus };
 
-                questsData.forEach((unit, uIndex) => {
-                    const tIndex = unit.topics.findIndex(t => t.id === topicId);
-                    if (tIndex !== -1) {
-                        currentUnitIndex = uIndex;
-                        currentTopicIndex = tIndex;
-                    }
-                });
-
-                if (currentUnitIndex !== -1 && currentTopicIndex !== -1) {
-                    // Update current topic to completed
-                    savedProgress[topicId as string] = { status: 'completed' };
-
-                    // Find and unlock next topic
-                    const currentUnit = questsData[currentUnitIndex];
-                    if (currentTopicIndex + 1 < currentUnit.topics.length) {
-                        // Next topic is in the same unit
-                        const nextTopic = currentUnit.topics[currentTopicIndex + 1];
-                        if (savedProgress[nextTopic.id]?.status !== 'completed') {
-                            savedProgress[nextTopic.id] = { status: 'active' };
-                        }
-                    } else if (currentUnitIndex + 1 < questsData.length) {
-                        // Next topic is in the next unit
-                        const nextUnit = questsData[currentUnitIndex + 1];
-                        if (nextUnit.topics.length > 0) {
-                            const nextTopic = nextUnit.topics[0];
-                            if (savedProgress[nextTopic.id]?.status !== 'completed') {
+                if (performanceColor !== 'red') {
+                    const currentUnitIndex = questsData.findIndex(u => u.id === foundUnit!.id);
+                    const currentTopicIndex = foundUnit!.topics.findIndex(t => t.id === topicId);
+                    
+                    if (currentUnitIndex !== -1 && currentTopicIndex !== -1) {
+                         const currentUnit = questsData[currentUnitIndex];
+                        if (currentTopicIndex + 1 < currentUnit.topics.length) {
+                            const nextTopic = currentUnit.topics[currentTopicIndex + 1];
+                            if (savedProgress[nextTopic.id]?.status !== 'completed-green' && savedProgress[nextTopic.id]?.status !== 'completed-yellow' && savedProgress[nextTopic.id]?.status !== 'completed-red') {
                                 savedProgress[nextTopic.id] = { status: 'active' };
+                            }
+                        } else if (currentUnitIndex + 1 < questsData.length) {
+                            const nextUnit = questsData[currentUnitIndex + 1];
+                            if (nextUnit.topics.length > 0) {
+                                const nextTopic = nextUnit.topics[0];
+                                if (savedProgress[nextTopic.id]?.status !== 'completed-green' && savedProgress[nextTopic.id]?.status !== 'completed-yellow' && savedProgress[nextTopic.id]?.status !== 'completed-red') {
+                                    savedProgress[nextTopic.id] = { status: 'active' };
+                                }
                             }
                         }
                     }
-                    localStorage.setItem('lingolink-progress', JSON.stringify(savedProgress));
                 }
+                localStorage.setItem('lingolink-progress', JSON.stringify(savedProgress));
 
             } else {
                 router.replace(`/quests`);
             }
 
         } else {
-            // No results in storage, redirect
             router.replace(`/quests`);
         }
     }, [router, topicId]);
 
-    if (!results || !topic || !unit) {
+    if (!results || !topic || !unit || !performance) {
         return (
             <div className="flex h-screen items-center justify-center bg-secondary">
                 <div className="text-center">
@@ -118,14 +113,36 @@ export default function ResultsPage() {
 
     const { totalQuestions, correctAnswers, incorrectAnswers } = results;
     const accuracy = Math.round((correctAnswers / totalQuestions) * 100);
-    const xpEarned = correctAnswers * 10; // 10 XP per correct answer
+    const xpEarned = correctAnswers * 10;
 
-    const getPerformanceMessage = () => {
-        if (accuracy === 100) return "Perfect!";
-        if (accuracy >= 80) return "Great job!";
-        if (accuracy >= 60) return "Good effort!";
-        return "Keep practicing!";
+    const getPerformanceInfo = () => {
+        switch (performance) {
+            case 'green':
+                return {
+                    message: accuracy === 100 ? "Perfect!" : "Great job!",
+                    icon: Trophy,
+                    iconColor: "text-yellow-400 fill-yellow-400",
+                    cardClass: "bg-green-100 dark:bg-green-900/30 border-green-300 dark:border-green-700",
+                };
+            case 'yellow':
+                return {
+                    message: "Good effort!",
+                    icon: Award,
+                    iconColor: "text-yellow-500",
+                    cardClass: "bg-yellow-100 dark:bg-yellow-900/30 border-yellow-300 dark:border-yellow-700",
+                };
+            case 'red':
+            default:
+                return {
+                    message: "Keep practicing!",
+                    icon: ShieldAlert,
+                    iconColor: "text-red-500",
+                    cardClass: "bg-red-100 dark:bg-red-900/30 border-red-300 dark:border-red-700",
+                };
+        }
     };
+
+    const performanceInfo = getPerformanceInfo();
 
     return (
         <div className="flex flex-col h-screen bg-secondary text-foreground">
@@ -134,13 +151,13 @@ export default function ResultsPage() {
             </header>
             <main className="flex-1 overflow-y-auto p-4 sm:p-6">
                 <div className="max-w-2xl mx-auto">
-                    <Card className="text-center p-6 rounded-3xl mb-6 bg-card">
-                         <Star className="w-16 h-16 text-yellow-400 fill-yellow-400 mx-auto mb-4" />
-                         <h2 className="text-3xl font-bold mb-2">{getPerformanceMessage()}</h2>
+                    <Card className={cn("text-center p-6 rounded-3xl mb-6", performanceInfo.cardClass)}>
+                         <performanceInfo.icon className={cn("w-16 h-16 mx-auto mb-4", performanceInfo.iconColor)} />
+                         <h2 className="text-3xl font-bold mb-2">{performanceInfo.message}</h2>
                          <p className="text-muted-foreground mb-6">You've completed "{topic.title}" from Unit {unit.unitNumber}.</p>
 
                          <div className="grid grid-cols-2 gap-4 text-left">
-                            <Card className="bg-secondary p-4 rounded-2xl">
+                            <Card className="bg-background/50 p-4 rounded-2xl">
                                 <CardHeader className="p-0 mb-2">
                                     <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                                         <Target className="w-4 h-4"/> Accuracy
@@ -150,7 +167,7 @@ export default function ResultsPage() {
                                     <p className="text-3xl font-bold">{accuracy}%</p>
                                 </CardContent>
                             </Card>
-                            <Card className="bg-secondary p-4 rounded-2xl">
+                            <Card className="bg-background/50 p-4 rounded-2xl">
                                 <CardHeader className="p-0 mb-2">
                                     <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
                                         <Star className="w-4 h-4"/> Total XP
@@ -191,7 +208,12 @@ export default function ResultsPage() {
                         <Repeat className="mr-2 h-5 w-5" />
                         Try again
                     </Button>
-                    <Button size="lg" className="h-14 text-lg rounded-2xl" onClick={() => router.push('/quests')}>
+                    <Button 
+                        size="lg" 
+                        className="h-14 text-lg rounded-2xl" 
+                        onClick={() => router.push(`/quests?completed=${topicId}&performance=${performance}`)}
+                        disabled={performance === 'red'}
+                    >
                         Continue
                     </Button>
                 </div>
