@@ -7,7 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Flame, Star, BookOpenCheck, Medal, Trophy, Award, Pen, PlusCircle } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetDescription, SheetFooter, SheetClose } from '@/components/ui/sheet';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { parseISO } from 'date-fns';
@@ -42,14 +44,31 @@ const availableCourses = [
 ];
 
 export default function ProfilePage() {
-    const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
     const { toast } = useToast();
+    
+    const [profile, setProfile] = useState({ name: 'Jacob', username: '@jacob_lingo', avatarId: 'user-avatar' });
+    const [isClient, setIsClient] = useState(false);
     
     const [totalXp, setTotalXp] = useState(0);
     const [lessonsCompleted, setLessonsCompleted] = useState(0);
     const [streak, setStreak] = useState(0);
 
+    const [editName, setEditName] = useState(profile.name);
+    const [editUsername, setEditUsername] = useState(profile.username);
+    const [editAvatarId, setEditAvatarId] = useState(profile.avatarId);
+    const [isSheetOpen, setIsSheetOpen] = useState(false);
+
     useEffect(() => {
+        setIsClient(true);
+        const storedProfile = localStorage.getItem('lingolink-profile');
+        if (storedProfile) {
+            const parsedProfile = JSON.parse(storedProfile);
+            setProfile(parsedProfile);
+            setEditName(parsedProfile.name);
+            setEditUsername(parsedProfile.username);
+            setEditAvatarId(parsedProfile.avatarId);
+        }
+
         const savedProgressString = localStorage.getItem('lingolink-progress');
         if (savedProgressString) {
             const savedProgress = JSON.parse(savedProgressString);
@@ -92,19 +111,33 @@ export default function ProfilePage() {
         }
     }, []);
 
-    const handleEditProfile = () => {
+    const handleProfileSave = () => {
+        const newProfile = {
+            name: editName,
+            username: editUsername,
+            avatarId: editAvatarId
+        };
+        setProfile(newProfile);
+        localStorage.setItem('lingolink-profile', JSON.stringify(newProfile));
         toast({
-            title: "Coming Soon!",
-            description: "Profile editing functionality is under construction.",
+            title: "Profile Updated!",
+            description: "Your changes have been successfully saved.",
         });
+        setIsSheetOpen(false);
     };
-    
+
     const handleAddCourse = (courseName: string) => {
         toast({
             title: "Course Selected!",
             description: `You've selected ${courseName}. Language switching will be implemented soon.`,
         });
     };
+    
+    const userAvatar = PlaceHolderImages.find(img => img.id === profile.avatarId) || PlaceHolderImages.find(img => img.id === 'user-avatar');
+    
+    const availableAvatars = PlaceHolderImages.filter(img => 
+        img.id.includes('avatar') || img.id === 'parrot-mascot' || img.id === 'shop-tutor-bot'
+    );
 
   return (
     <div className="flex flex-col h-full bg-secondary text-foreground">
@@ -112,22 +145,70 @@ export default function ProfilePage() {
             <div className="flex items-center gap-4">
                 <h1 className="text-2xl font-bold">Profile</h1>
             </div>
-            <Button variant="outline" onClick={handleEditProfile}>
-                <Pen className="mr-2 h-4 w-4" />
-                Edit Profile
-            </Button>
+            <Sheet open={isSheetOpen} onOpenChange={(open) => {
+                 if (open) {
+                    setEditName(profile.name);
+                    setEditUsername(profile.username);
+                    setEditAvatarId(profile.avatarId);
+                }
+                setIsSheetOpen(open);
+            }}>
+                <SheetTrigger asChild>
+                    <Button variant="outline">
+                        <Pen className="mr-2 h-4 w-4" />
+                        Edit Profile
+                    </Button>
+                </SheetTrigger>
+                <SheetContent>
+                    <SheetHeader>
+                        <SheetTitle>Edit Profile</SheetTitle>
+                        <SheetDescription>
+                            Make changes to your profile here. Click save when you're done.
+                        </SheetDescription>
+                    </SheetHeader>
+                    <div className="grid gap-6 py-6">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="name" className="text-right">Name</Label>
+                            <Input id="name" value={editName} onChange={(e) => setEditName(e.target.value)} className="col-span-3" />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="username" className="text-right">Username</Label>
+                            <Input id="username" value={editUsername} onChange={(e) => setEditUsername(e.target.value)} className="col-span-3" />
+                        </div>
+                        <div>
+                            <Label className="text-sm font-medium">Avatar</Label>
+                            <div className="grid grid-cols-4 gap-4 pt-2">
+                                {availableAvatars.map(avatar => (
+                                    <button key={avatar.id} onClick={() => setEditAvatarId(avatar.id)} className={cn("rounded-full border-4 p-0.5", editAvatarId === avatar.id ? "border-primary" : "border-transparent")}>
+                                        <Avatar className="h-16 w-16">
+                                            <AvatarImage src={avatar.imageUrl} alt={avatar.description} />
+                                            <AvatarFallback>{avatar.description.charAt(0)}</AvatarFallback>
+                                        </Avatar>
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                    <SheetFooter>
+                        <SheetClose asChild>
+                            <Button variant="outline">Cancel</Button>
+                        </SheetClose>
+                        <Button onClick={handleProfileSave}>Save Changes</Button>
+                    </SheetFooter>
+                </SheetContent>
+            </Sheet>
         </header>
 
         <main className="flex-1 p-4 sm:p-6 overflow-y-auto">
             <div className="grid gap-6">
                 <Card className="bg-card rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6">
                     <Avatar className="h-24 w-24 border-4 border-primary">
-                        {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="Jacob" />}
-                        <AvatarFallback>J</AvatarFallback>
+                        {isClient && userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={profile.name} />}
+                        <AvatarFallback>{isClient ? profile.name.charAt(0) : 'J'}</AvatarFallback>
                     </Avatar>
                     <div className="text-center sm:text-left">
-                        <h2 className="text-2xl font-bold">Jacob</h2>
-                        <p className="text-muted-foreground">@jacob_lingo</p>
+                        <h2 className="text-2xl font-bold">{isClient ? profile.name : 'Jacob'}</h2>
+                        <p className="text-muted-foreground">{isClient ? profile.username : '@jacob_lingo'}</p>
                         <p className="text-sm text-muted-foreground mt-1">Joined June 2024</p>
                     </div>
                 </Card>

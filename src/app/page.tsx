@@ -74,7 +74,7 @@ const WeeklyActivityChart = ({ data }: { data: { name: string; minutes: number }
 
 
 export default function Home() {
-  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
+  const [profile, setProfile] = useState({ name: 'Jacob', avatarId: 'user-avatar' });
   const [isClient, setIsClient] = useState(false);
   const [nextTopic, setNextTopic] = useState<(Topic & { unitTitle: string }) | null>(null);
   const [totalXp, setTotalXp] = useState(0);
@@ -85,8 +85,21 @@ export default function Home() {
 
   useEffect(() => {
     setIsClient(true);
+    
+    const storedProfile = localStorage.getItem('lingolink-profile');
+    if (storedProfile) {
+        const parsedProfile = JSON.parse(storedProfile);
+        setProfile({ name: parsedProfile.name, avatarId: parsedProfile.avatarId });
+    }
+
     const savedProgressString = localStorage.getItem('lingolink-progress');
-    if (!savedProgressString) return;
+    if (!savedProgressString) {
+        // Set next topic to the first one if no progress
+        const firstUnit = questsData[0];
+        const firstTopic = firstUnit.topics[0];
+        setNextTopic({ ...firstTopic, unitTitle: `Unit ${firstUnit.unitNumber}: ${firstUnit.title}` });
+        return;
+    };
 
     const savedProgress = JSON.parse(savedProgressString);
     
@@ -129,11 +142,11 @@ export default function Home() {
         // Calculate Weekly Activity (assuming XP maps to minutes for now, e.g. 10xp = 1 min)
         const last7Days = eachDayOfInterval({ start: subDays(new Date(), 6), end: new Date() });
         const activityData = last7Days.map(day => {
-            const dayString = format(day, 'yyyy-MM-dd');
-            const activity = savedProgress.activity.find(a => a.date === dayString);
+            const dayString = format(day, 'E');
+            const activityForDay = savedProgress.activity.find(a => format(parseISO(a.date), 'yyyy-MM-dd') === format(day, 'yyyy-MM-dd'));
             return {
-                name: format(day, 'E'), // e.g., 'Mon', 'Tue'
-                minutes: activity ? Math.round(activity.xp / 10) : 0,
+                name: dayString,
+                minutes: activityForDay ? Math.round(activityForDay.xp / 10) : 0,
             };
         });
         setWeeklyActivity(activityData);
@@ -165,6 +178,8 @@ export default function Home() {
     setNextTopic(nextTopicFound);
 
   }, []);
+  
+  const userAvatar = PlaceHolderImages.find(img => img.id === profile.avatarId) || PlaceHolderImages.find(img => img.id === 'user-avatar');
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -172,10 +187,10 @@ export default function Home() {
         <div className="flex items-center gap-4">
           <Avatar className="h-12 w-12 border-2 border-primary/50">
             {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
-            <AvatarFallback>J</AvatarFallback>
+            <AvatarFallback>{profile.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div>
-            <h1 className="text-xl font-bold">Hello, Jacob</h1>
+            <h1 className="text-xl font-bold">Hello, {profile.name}</h1>
             <p className="text-sm text-muted-foreground font-medium flex items-center gap-1.5">
                 <Star className="w-4 h-4 text-yellow-400 fill-yellow-400"/> {isClient ? totalXp.toLocaleString() : '...'} XP
             </p>

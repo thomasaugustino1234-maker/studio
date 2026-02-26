@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardFooter } from "@/components/ui/card";
@@ -15,12 +15,11 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 
-const currentUserAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
-
-const CreatePostForm = ({ onCreatePost }: { onCreatePost: (content: string, imageId?: string) => void }) => {
+const CreatePostForm = ({ currentUser, onCreatePost }: { currentUser: { name: string, avatarId: string }, onCreatePost: (content: string, imageId?: string) => void }) => {
     const [content, setContent] = useState('');
     const [includeImage, setIncludeImage] = useState(false);
     const { toast } = useToast();
+    const currentUserAvatar = PlaceHolderImages.find(img => img.id === currentUser.avatarId);
 
     const handleSubmit = () => {
         if (!content.trim() && !includeImage) {
@@ -54,12 +53,12 @@ const CreatePostForm = ({ onCreatePost }: { onCreatePost: (content: string, imag
             <CardContent className="p-4">
                 <div className="flex items-start gap-4">
                     <Avatar>
-                        {currentUserAvatar && <AvatarImage src={currentUserAvatar.imageUrl} alt="Jacob" />}
-                        <AvatarFallback>J</AvatarFallback>
+                        {currentUserAvatar && <AvatarImage src={currentUserAvatar.imageUrl} alt={currentUser.name} />}
+                        <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div className="w-full">
                         <Textarea 
-                            placeholder="What's on your mind, Jacob?" 
+                            placeholder={`What's on your mind, ${currentUser.name}?`} 
                             className="bg-secondary border-none text-base h-24"
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
@@ -126,6 +125,7 @@ const PostComment = ({ comment }: { comment: Comment }) => {
 
 const PostCard = ({ 
     post,
+    currentUser,
     onLike,
     onAddComment,
     onShare,
@@ -133,6 +133,7 @@ const PostCard = ({
     onDeletePost
 }: { 
     post: CommunityPost;
+    currentUser: { name: string, avatarId: string };
     onLike: (postId: string, liked: boolean) => void;
     onAddComment: (postId: string, commentText: string) => void;
     onShare: () => void;
@@ -143,7 +144,8 @@ const PostCard = ({
     const [newComment, setNewComment] = useState('');
     const authorAvatar = PlaceHolderImages.find(img => img.id === post.authorAvatarId);
     const postImage = post.imageId ? PlaceHolderImages.find(img => img.id === post.imageId) : null;
-    const isOwnPost = post.author === 'Jacob';
+    const isOwnPost = post.author === currentUser.name;
+    const currentUserAvatar = PlaceHolderImages.find(img => img.id === currentUser.avatarId);
 
     const handleLikeClick = () => {
         onLike(post.id, !isLiked);
@@ -234,8 +236,8 @@ const PostCard = ({
                      {post.comments.map(comment => <PostComment key={comment.id} comment={comment}/>)}
                      <div className="flex items-center gap-3 w-full">
                         <Avatar className="w-8 h-8">
-                             {currentUserAvatar && <AvatarImage src={currentUserAvatar.imageUrl} alt="Jacob" />}
-                             <AvatarFallback>J</AvatarFallback>
+                             {currentUserAvatar && <AvatarImage src={currentUserAvatar.imageUrl} alt={currentUser.name} />}
+                             <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
                         </Avatar>
                         <form onSubmit={(e) => { e.preventDefault(); handleCommentSubmit(); }} className="relative flex-1">
                              <Input 
@@ -274,13 +276,22 @@ const CommunityRules = () => (
 
 export default function CommunityPage() {
   const [posts, setPosts] = useState<CommunityPost[]>(initialCommunityPosts);
+  const [currentUser, setCurrentUser] = useState({ name: 'Jacob', avatarId: 'user-avatar' });
   const { toast } = useToast();
+
+  useEffect(() => {
+    const storedProfile = localStorage.getItem('lingolink-profile');
+    if (storedProfile) {
+        const parsedProfile = JSON.parse(storedProfile);
+        setCurrentUser({ name: parsedProfile.name, avatarId: parsedProfile.avatarId });
+    }
+  }, []);
 
   const handleCreatePost = (content: string, imageId?: string) => {
     const newPost: CommunityPost = {
       id: `post${Date.now()}`,
-      author: 'Jacob',
-      authorAvatarId: 'user-avatar',
+      author: currentUser.name,
+      authorAvatarId: currentUser.avatarId,
       timestamp: 'Just now',
       content: content,
       imageId: imageId,
@@ -305,8 +316,8 @@ export default function CommunityPage() {
   const handleAddComment = (postId: string, commentText: string) => {
     const newComment: Comment = {
       id: `c${Date.now()}`,
-      author: 'Jacob',
-      authorAvatarId: 'user-avatar',
+      author: currentUser.name,
+      authorAvatarId: currentUser.avatarId,
       content: commentText,
       timestamp: 'Just now',
       replies: [],
@@ -350,11 +361,12 @@ export default function CommunityPage() {
          <div className="max-w-4xl mx-auto p-4 sm:p-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-6">
-                     <CreatePostForm onCreatePost={handleCreatePost} />
+                     <CreatePostForm currentUser={currentUser} onCreatePost={handleCreatePost} />
                      {posts.map(post => 
                         <PostCard 
                             key={post.id} 
                             post={post}
+                            currentUser={currentUser}
                             onLike={handleLike}
                             onAddComment={handleAddComment}
                             onShare={handleShare}
