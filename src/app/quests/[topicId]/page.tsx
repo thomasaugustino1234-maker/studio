@@ -11,7 +11,12 @@ import { cn } from '@/lib/utils';
 
 // URLs for the sound effects
 const CORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_289689a740.mp3';
-const INCORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf3957a.mp3';
+const INCORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_c3919f3f9e.mp3';
+
+interface IncorrectAnswer {
+    question: Question;
+    selectedAnswer: string;
+}
 
 export default function TopicPage() {
   const router = useRouter();
@@ -22,10 +27,10 @@ export default function TopicPage() {
     let foundTopic: Topic | undefined;
     let foundUnit: Unit | undefined;
 
-    for (const unit of questsData) {
-      foundTopic = unit.topics.find((t) => t.id === topicId);
+    for (const u of questsData) {
+      foundTopic = u.topics.find((t) => t.id === topicId);
       if (foundTopic) {
-        foundUnit = unit;
+        foundUnit = u;
         break;
       }
     }
@@ -41,6 +46,7 @@ export default function TopicPage() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
   const [correctAnswers, setCorrectAnswers] = useState(0);
+  const [incorrectAnswers, setIncorrectAnswers] = useState<IncorrectAnswer[]>([]);
 
   const correctSoundRef = useRef<HTMLAudioElement | null>(null);
   const incorrectSoundRef = useRef<HTMLAudioElement | null>(null);
@@ -90,6 +96,7 @@ export default function TopicPage() {
         correctSoundRef.current?.play();
     } else {
         incorrectSoundRef.current?.play();
+        setIncorrectAnswers(prev => [...prev, { question: currentQuestion, selectedAnswer: answer }]);
     }
   };
 
@@ -99,8 +106,15 @@ export default function TopicPage() {
     if (currentQuestionIndex < topicQuestions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
-      // Lesson finished - you can show a results screen here
-      router.push('/quests'); 
+      // Lesson finished - navigate to results page
+      const results = {
+        totalQuestions: topicQuestions.length,
+        correctAnswers: correctAnswers,
+        incorrectAnswers: incorrectAnswers,
+        topicId: topicId as string,
+      };
+      sessionStorage.setItem('quizResults', JSON.stringify(results));
+      router.push(`/quests/${topicId}/results`); 
     }
   };
 
