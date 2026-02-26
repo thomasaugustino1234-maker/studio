@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles, X } from 'lucide-react';
+import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles, X, Bookmark } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -34,6 +34,36 @@ const TopicNode = ({ topic, index }: { topic: Topic, index: number }) => {
   const searchParams = useSearchParams();
   const justCompletedId = searchParams.get('completed');
   const performance = searchParams.get('performance');
+
+  const [isSaved, setIsSaved] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    const storedLibrary = localStorage.getItem('lingolink-library');
+    if (storedLibrary) {
+      const libraryData = JSON.parse(storedLibrary);
+      setIsSaved(libraryData.savedTopics?.includes(topic.id) || false);
+    }
+  }, [topic.id]);
+
+  const handleSaveToggle = (e: React.MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const newIsSaved = !isSaved;
+      setIsSaved(newIsSaved);
+
+      const storedLibrary = localStorage.getItem('lingolink-library');
+      const libraryData = storedLibrary ? JSON.parse(storedLibrary) : { savedTopics: [], purchasedItems: [] };
+      
+      let newSavedTopics;
+      if (newIsSaved) {
+          newSavedTopics = [...(libraryData.savedTopics || []), topic.id];
+      } else {
+          newSavedTopics = (libraryData.savedTopics || []).filter((id: string) => id !== topic.id);
+      }
+      localStorage.setItem('lingolink-library', JSON.stringify({ ...libraryData, savedTopics: newSavedTopics }));
+  };
 
   const isJustCompleted = topic.id === justCompletedId;
 
@@ -115,11 +145,24 @@ const TopicNode = ({ topic, index }: { topic: Topic, index: number }) => {
       </Button>
 
       <div className={cn(
-        "absolute w-44 rounded-xl bg-card p-3 shadow-lg -top-32 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border-2",
+        "absolute w-48 rounded-xl bg-card p-3 shadow-lg -top-36 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-auto border-2 z-20",
          currentStatus.popoverBorder
       )}>
         <p className="font-bold text-card-foreground text-center">{topic.title}</p>
-        <p className="text-sm text-muted-foreground text-center">{topic.status.split('-')[0]}</p>
+        <p className="text-sm text-muted-foreground text-center capitalize">{topic.status.split('-')[0]}</p>
+        
+        {isClient && topic.status !== 'locked' && (
+            <Button 
+                variant="ghost" 
+                size="icon" 
+                className="absolute top-1 right-1 h-8 w-8 text-muted-foreground hover:text-yellow-500"
+                onClick={handleSaveToggle}
+                aria-label="Save topic"
+            >
+                <Bookmark className={cn("w-5 h-5 transition-colors", isSaved && "fill-yellow-400 text-yellow-500")} />
+            </Button>
+        )}
+        
         <div className={cn(
             "absolute left-1/2 -bottom-2 -translate-x-1/2 w-4 h-4 bg-card rotate-45 border-b-2 border-r-2",
             currentStatus.popoverBorder
