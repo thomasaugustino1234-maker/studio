@@ -4,13 +4,13 @@ import React from 'react';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, ClockRewind, FastForward, Calendar, Globe, Sparkles } from 'lucide-react';
+import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const icons: { [key: string]: React.ElementType } = {
-  Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, ClockRewind, FastForward, Calendar, Globe,
+  Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe,
 };
 
 const TopicIcon = ({ name, className }: { name: string; className?: string }) => {
