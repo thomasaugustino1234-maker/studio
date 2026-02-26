@@ -73,9 +73,6 @@ export default {
         '2xl': 'calc(var(--radius) + 4px)',
         '3xl': 'calc(var(--radius) + 8px)',
       },
-      boxShadow: {
-        'soft-lg': '0 10px 25px -5px rgb(0 0 0 / 0.04), 0 8px 10px -6px rgb(0 0 0 / 0.04)',
-      },
       keyframes: {
         'accordion-down': {
           from: {

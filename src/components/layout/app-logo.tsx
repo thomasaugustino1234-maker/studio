@@ -26,10 +26,10 @@ const ParrotIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export function AppLogo() {
   return (
     <div className="flex items-center gap-3 p-2">
-      <div className={cn("flex items-center justify-center p-2 bg-primary text-primary-foreground rounded-lg")}>
+      <div className={cn("flex items-center justify-center p-2 bg-sidebar-primary text-sidebar-primary-foreground rounded-lg")}>
         <ParrotIcon className="h-6 w-6" />
       </div>
-      <h1 className="text-xl font-bold tracking-tighter text-foreground group-data-[collapsible=icon]/sidebar:hidden font-headline">
+      <h1 className="text-xl font-bold tracking-tighter text-sidebar-foreground group-data-[collapsible=icon]/sidebar:hidden font-headline">
         LingoLink
       </h1>
     </div>

@@ -7,7 +7,7 @@ import { UserProfile } from '@/components/layout/user-profile';
 
 export function AppSidebar() {
   return (
-    <Sidebar variant="sidebar" collapsible="icon">
+    <Sidebar variant="sidebar" collapsible="icon" className="bg-sidebar text-sidebar-foreground">
       <SidebarHeader>
         <AppLogo />
       </SidebarHeader>
