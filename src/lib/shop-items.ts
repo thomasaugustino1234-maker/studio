@@ -79,6 +79,27 @@ export const shopItems: ShopItem[] = [
     price: 300,
     imageId: 'shop-mystery-box',
   },
+  {
+    id: 'wizard-robe',
+    name: 'Wizard Robe',
+    description: 'A magical wizard robe for your avatar.',
+    price: 1800,
+    imageId: 'shop-wizard-robe',
+  },
+  {
+    id: 'superhero-cape',
+    name: 'Superhero Cape',
+    description: 'A heroic cape for your avatar to save the day!',
+    price: 1800,
+    imageId: 'shop-superhero-cape',
+  },
+  {
+    id: 'tutor-bot-access',
+    name: 'AI Tutor Bot',
+    description: 'Unlock 24/7 access to an AI-powered language tutor.',
+    price: 3000,
+    imageId: 'shop-tutor-bot',
+  },
    {
     id: 'pro-badge',
     name: 'Pro Badge',

@@ -95,6 +95,24 @@
       "description": "Icon for a custom theme.",
       "imageUrl": "https://images.unsplash.com/photo-1579547621309-5e57ab324182?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHwyRCUyMHBhbGV0dGUlMjBpY29ufGVufDB8fHx8MTc3MjEwMjg0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "2D palette icon"
+    },
+    {
+      "id": "shop-wizard-robe",
+      "description": "A magical wizard robe for your avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1771148835096-b843d0b539a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aXphcmQlMjByb2JlfGVufDB8fHx8MTc3MjEyMDUyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wizard robe"
+    },
+    {
+      "id": "shop-superhero-cape",
+      "description": "A heroic superhero cape.",
+      "imageUrl": "https://images.unsplash.com/photo-1758874573872-4e08c6fb466e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdXBlcmhlcm8lMjBjYXBlfGVufDB8fHx8MTc3MjEyMDUyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "superhero cape"
+    },
+    {
+      "id": "shop-tutor-bot",
+      "description": "Icon for an AI Tutor Bot.",
+      "imageUrl": "https://images.unsplash.com/photo-1555992336-fb0d29498b13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb2JvdCUyMGF2YXRhcnxlbnwwfHx8fDE3NzMyNTc3MjN8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "robot avatar"
     }
   ]
 }

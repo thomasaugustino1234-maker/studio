@@ -33,6 +33,7 @@ export default function ShopPage() {
   const { toast } = useToast();
   const [isClient, setIsClient] = useState(false);
   const [purchasedItems, setPurchasedItems] = useState<string[]>([]);
+  const [purchaseAnimationId, setPurchaseAnimationId] = useState<string | null>(null);
 
   useEffect(() => {
     setIsClient(true);
@@ -54,6 +55,11 @@ export default function ShopPage() {
         setPurchasedItems(newPurchasedItems);
         localStorage.setItem('lingolink-library', JSON.stringify({ ...libraryData, purchasedItems: newPurchasedItems }));
       }
+
+      setPurchaseAnimationId(item.id);
+      setTimeout(() => {
+        setPurchaseAnimationId(null);
+      }, 1500);
 
       toast({
         title: 'Purchase Successful!',
@@ -90,7 +96,11 @@ export default function ShopPage() {
                 const isPurchased = purchasedItems.includes(item.id);
 
                 return (
-                  <Card key={item.id} className={cn("flex flex-col overflow-hidden bg-card rounded-3xl shadow-sm transition-all", isPurchased && "opacity-70")}>
+                  <Card key={item.id} className={cn(
+                      "flex flex-col overflow-hidden bg-card rounded-3xl shadow-sm transition-all", 
+                      isPurchased && "opacity-70",
+                      purchaseAnimationId === item.id && 'animate-shop-glow'
+                    )}>
                     <CardHeader className="p-0">
                       {placeholderImage && (
                         <div className="aspect-video relative">

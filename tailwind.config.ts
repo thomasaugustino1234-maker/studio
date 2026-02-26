@@ -93,12 +93,27 @@ export default {
         'liquid-fill': {
             from: { transform: 'translateY(100%)' },
             to: { transform: 'translateY(0%)' },
+        },
+        'shop-glow': {
+          '0%': {
+            boxShadow: '0 0 0px 0px hsl(var(--primary) / 0.5)',
+            borderColor: 'hsl(var(--border))',
+          },
+          '50%': {
+            boxShadow: '0 0 20px 5px hsl(var(--primary) / 0.5)',
+            borderColor: 'hsl(var(--primary))',
+          },
+          '100%': {
+            boxShadow: '0 0 0px 0px hsl(var(--primary) / 0.5)',
+            borderColor: 'hsl(var(--border))',
+          },
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'liquid-fill': 'liquid-fill 1.2s ease-in-out forwards',
+        'shop-glow': 'shop-glow 1.5s ease-in-out',
       },
     },
   },
