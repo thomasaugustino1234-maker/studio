@@ -1,31 +1,73 @@
 'use client';
 
+import React, { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Bell, ArrowRight, BookOpen, Clock, MoreHorizontal } from 'lucide-react';
+import { Bell, ArrowRight, BookOpen, Flame, Star, MoreHorizontal, Activity } from 'lucide-react';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { questsData, Topic } from '@/lib/quests-data';
+import { subDays, format, parseISO, eachDayOfInterval } from 'date-fns';
+import { cn } from '@/lib/utils';
 
-const progressData = [
-  { month: 'June', lessons: 23 },
-  { month: 'July', lessons: 43 },
-  { month: 'August', lessons: 12 },
-];
 
-const ProgressChart = () => (
-    <ResponsiveContainer width="100%" height={100}>
-        <BarChart data={progressData} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
+const StatCard = ({ icon: Icon, title, value, color, href }: { icon: React.ElementType, title: string, value: string | number, color: string, href?: string }) => {
+    const content = (
+        <Card className="rounded-3xl bg-secondary h-full">
+            <CardContent className="p-4 space-y-2 flex flex-col justify-between h-full">
+                <div>
+                    <div className={cn("p-2 bg-white rounded-xl w-min mb-2", color)}>
+                        <Icon className="w-5 h-5" />
+                    </div>
+                    <p className="text-sm text-muted-foreground">{title}</p>
+                </div>
+                <p className="text-3xl font-bold">{value}</p>
+            </CardContent>
+        </Card>
+    );
+
+    if (href) {
+        return <Link href={href} className="transition-transform hover:scale-105">{content}</Link>;
+    }
+    return content;
+};
+
+const WeeklyActivityChart = ({ data }: { data: { name: string; minutes: number }[] }) => (
+    <ResponsiveContainer width="100%" height={200}>
+        <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+             <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
             <XAxis
-                dataKey="month"
+                dataKey="name"
                 stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
             />
-            <YAxis hide={true} />
-            <Bar dataKey="lessons" fill="hsl(var(--primary))" radius={[10, 10, 10, 10]} barSize={30} />
+            <YAxis
+                stroke="hsl(var(--muted-foreground))"
+                fontSize={12}
+                tickLine={false}
+                axisLine={false}
+                unit="m"
+            />
+            <Tooltip
+                cursor={{ fill: 'hsl(var(--accent))' }}
+                content={({ active, payload, label }) => {
+                    if (active && payload && payload.length) {
+                        return (
+                            <div className="bg-background p-2 border rounded-lg shadow-sm">
+                                <p className="font-bold">{label}</p>
+                                <p className="text-sm text-primary">{`Time: ${payload[0].value} min`}</p>
+                            </div>
+                        );
+                    }
+                    return null;
+                }}
+            />
+            <Bar dataKey="minutes" fill="hsl(var(--primary))" radius={[10, 10, 0, 0]} barSize={20} />
         </BarChart>
     </ResponsiveContainer>
 );
@@ -33,19 +75,105 @@ const ProgressChart = () => (
 
 export default function Home() {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
-  const olympiadTrophy = PlaceHolderImages.find(img => img.id === 'olympiad-trophy');
+  const [isClient, setIsClient] = useState(false);
+  const [nextTopic, setNextTopic] = useState<(Topic & { unitTitle: string }) | null>(null);
+  const [totalXp, setTotalXp] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [lessonsDone, setLessonsDone] = useState(0);
+  const [weeklyActivity, setWeeklyActivity] = useState<{ name: string; minutes: number }[]>([]);
+
+  useEffect(() => {
+    setIsClient(true);
+    const savedProgressString = localStorage.getItem('lingolink-progress');
+    if (!savedProgressString) return;
+
+    const savedProgress = JSON.parse(savedProgressString);
+    
+    // Calculate Stats
+    if (savedProgress.activity && Array.isArray(savedProgress.activity)) {
+        const activityDates = savedProgress.activity.map(a => parseISO(a.date));
+        setTotalXp(savedProgress.activity.reduce((acc, curr) => acc + curr.xp, 0));
+
+        // Calculate Streak
+        if (activityDates.length > 0) {
+            const sortedDays = activityDates.map(d => d.getTime()).sort((a, b) => b - a);
+            let currentStreak = 0;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const yesterday = new Date(today);
+            yesterday.setDate(today.getDate() - 1);
+            const firstDay = new Date(sortedDays[0]);
+            firstDay.setHours(0,0,0,0);
+
+            if (firstDay.getTime() === today.getTime() || firstDay.getTime() === yesterday.getTime()) {
+                currentStreak = 1;
+                for (let i = 0; i < sortedDays.length - 1; i++) {
+                    const current = new Date(sortedDays[i]);
+                    const next = new Date(sortedDays[i+1]);
+                    current.setHours(0,0,0,0);
+                    next.setHours(0,0,0,0);
+                    const diffTime = current.getTime() - next.getTime();
+                    const diffDays = diffTime / (1000 * 3600 * 24);
+                    if (diffDays === 1) currentStreak++;
+                    else if (diffDays > 1) break;
+                }
+            }
+            setStreak(currentStreak);
+        }
+
+        // Calculate Weekly Activity (assuming XP maps to minutes for now, e.g. 10xp = 1 min)
+        const last7Days = eachDayOfInterval({ start: subDays(new Date(), 6), end: new Date() });
+        const activityData = last7Days.map(day => {
+            const dayString = format(day, 'yyyy-MM-dd');
+            const activity = savedProgress.activity.find(a => a.date === dayString);
+            return {
+                name: format(day, 'E'), // e.g., 'Mon', 'Tue'
+                minutes: activity ? Math.round(activity.xp / 10) : 0,
+            };
+        });
+        setWeeklyActivity(activityData);
+    }
+    
+    if (savedProgress.topics) {
+        setLessonsDone(Object.keys(savedProgress.topics).length);
+    }
+
+    // Find Next Topic
+    let nextTopicFound: (Topic & { unitTitle: string }) | null = null;
+    const dynamicQuestsData = questsData.map(unit => ({
+        ...unit,
+        topics: unit.topics.map(topic => ({
+            ...topic,
+            status: savedProgress.topics[topic.id]?.status || topic.status,
+        }))
+    }));
+
+    for (const unit of dynamicQuestsData) {
+        for (const topic of unit.topics) {
+            if (topic.status === 'active') {
+                nextTopicFound = { ...topic, unitTitle: `Unit ${unit.unitNumber}: ${unit.title}`};
+                break;
+            }
+        }
+        if (nextTopicFound) break;
+    }
+    setNextTopic(nextTopicFound);
+
+  }, []);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background">
       <header className="flex items-center justify-between p-6">
         <div className="flex items-center gap-4">
-          <Avatar className="h-12 w-12 border-2 border-white">
+          <Avatar className="h-12 w-12 border-2 border-primary/50">
             {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
             <AvatarFallback>J</AvatarFallback>
           </Avatar>
           <div>
             <h1 className="text-xl font-bold">Hello, Jacob</h1>
-            <p className="text-sm text-muted-foreground font-medium">Progress: 76%</p>
+            <p className="text-sm text-muted-foreground font-medium flex items-center gap-1.5">
+                <Star className="w-4 h-4 text-yellow-400 fill-yellow-400"/> {isClient ? totalXp.toLocaleString() : '...'} XP
+            </p>
           </div>
         </div>
         <Button variant="ghost" size="icon" className="rounded-full bg-card shadow-sm">
@@ -53,65 +181,67 @@ export default function Home() {
         </Button>
       </header>
 
-      <div className="flex-1 bg-card rounded-t-3xl -mt-4 p-6 space-y-6">
-        <Card className="rounded-3xl overflow-hidden shadow-lg bg-primary text-primary-foreground">
-          <CardContent className="p-6 flex items-center gap-4">
-            {olympiadTrophy && (
-                <div className="w-24 h-24 relative flex-shrink-0">
-                    <Image
-                      src={olympiadTrophy.imageUrl}
-                      alt={olympiadTrophy.description}
-                      fill
-                      className="object-contain"
-                      data-ai-hint={olympiadTrophy.imageHint}
-                    />
-                </div>
-            )}
-            <div className="space-y-2">
-              <h2 className="text-2xl font-bold">A series of Olympiads</h2>
-              <p className="text-sm text-primary-foreground/80">
-                A series of Olympiads for erudite people from all over the world
-              </p>
-              <Button size="icon" className="rounded-full bg-black/20 text-white mt-2">
-                <ArrowRight className="h-5 w-5"/>
-              </Button>
-            </div>
-          </CardContent>
+      <main className="flex-1 bg-secondary/50 rounded-t-3xl -mt-4 p-6 space-y-6">
+        <Card className="rounded-3xl shadow-lg bg-primary text-primary-foreground overflow-hidden">
+          {isClient ? (
+              nextTopic ? (
+                <Link href={`/quests/${nextTopic.id}`} className="block hover:bg-primary/90 transition-colors">
+                    <CardContent className="p-6 flex items-center justify-between gap-4">
+                        <div className="space-y-1">
+                        <p className="text-sm font-semibold opacity-80">Continue learning</p>
+                        <h2 className="text-xl font-bold">{nextTopic.title}</h2>
+                        <p className="text-sm opacity-80">{nextTopic.unitTitle}</p>
+                        </div>
+                        <div className="bg-white/20 p-3 rounded-full">
+                            <ArrowRight className="h-6 w-6 text-white"/>
+                        </div>
+                    </CardContent>
+                </Link>
+              ) : (
+                <CardContent className="p-6">
+                    <h2 className="text-2xl font-bold">All caught up!</h2>
+                    <p className="text-sm text-primary-foreground/80">You've completed all available lessons. Great job!</p>
+                </CardContent>
+              )
+          ) : (
+             <CardContent className="p-6">
+                <div className="h-20 w-full bg-white/20 rounded-xl animate-pulse"/>
+             </CardContent>
+          )}
         </Card>
 
         <div className="grid grid-cols-2 gap-4">
-            <Card className="rounded-3xl bg-accent">
-                <CardContent className="p-4 space-y-2">
-                    <div className="p-2 bg-white rounded-xl w-min">
-                        <BookOpen className="w-5 h-5 text-orange-400" />
-                    </div>
-                    <p className="text-sm text-muted-foreground">Lessons</p>
-                    <p className="text-3xl font-bold">78</p>
-                </CardContent>
-            </Card>
-            <Card className="rounded-3xl bg-secondary">
-                <CardContent className="p-4 space-y-2">
-                    <div className="p-2 bg-white rounded-xl w-min">
-                        <Clock className="w-5 h-5 text-primary" />
-                    </div>
-                    <p className="text-sm text-muted-foreground">Hours</p>
-                    <p className="text-3xl font-bold">43</p>
-                </CardContent>
-            </Card>
+            {isClient ? (
+                <>
+                    <StatCard icon={Flame} title="Day Streak" value={streak} color="bg-orange-100 text-orange-500" href="/progress" />
+                    <StatCard icon={BookOpen} title="Lessons Done" value={lessonsDone} color="bg-purple-100 text-purple-500" href="/progress" />
+                </>
+            ) : (
+                <>
+                    <Card className="rounded-3xl bg-secondary h-[132px]"><CardContent className="p-4 h-full"><div className="h-full w-full bg-muted rounded-xl animate-pulse"/></CardContent></Card>
+                    <Card className="rounded-3xl bg-secondary h-[132px]"><CardContent className="p-4 h-full"><div className="h-full w-full bg-muted rounded-xl animate-pulse"/></CardContent></Card>
+                </>
+            )}
         </div>
 
-        <Card className="rounded-3xl">
-            <CardContent className="p-6">
-                <div className="flex justify-between items-center mb-4">
-                    <h3 className="font-bold">Progress performance</h3>
+        <Card className="rounded-3xl bg-card">
+            <CardHeader>
+                <CardTitle className="flex items-center justify-between">
+                     <div className="flex items-center gap-2">
+                        <Activity className="w-6 h-6"/>
+                        <span>Weekly Activity</span>
+                     </div>
                     <Button variant="ghost" size="icon" className="rounded-full h-8 w-8">
                         <MoreHorizontal className="h-5 w-5 text-muted-foreground"/>
                     </Button>
-                </div>
-                <ProgressChart />
+                </CardTitle>
+                <CardDescription>Time spent learning this week (in minutes)</CardDescription>
+            </CardHeader>
+            <CardContent className="pt-0">
+                {isClient ? <WeeklyActivityChart data={weeklyActivity} /> : <div className="w-full h-[200px] bg-muted rounded-xl animate-pulse" />}
             </CardContent>
         </Card>
-      </div>
+      </main>
     </div>
   );
 }
