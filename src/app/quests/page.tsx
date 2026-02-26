@@ -242,12 +242,18 @@ const UnitSection = ({ unit, isLastUnit }: { unit: Unit, isLastUnit: boolean }) 
 };
 
 function QuestsPageContent() {
-    const spainFlag = PlaceHolderImages.find(img => img.id === 'spain-flag');
+    const [currentCourse, setCurrentCourse] = useState({ id: 'es', name: 'Spanish', flagId: 'spain-flag' });
+    const courseFlag = PlaceHolderImages.find(img => img.id === currentCourse.flagId);
     const [dynamicQuestsData, setDynamicQuestsData] = useState<Unit[]>(questsData);
     const [hasTrophy, setHasTrophy] = useState(false);
     const [streak, setStreak] = useState(0);
 
     useEffect(() => {
+        const storedCourse = localStorage.getItem('lingolink-course');
+        if (storedCourse) {
+            setCurrentCourse(JSON.parse(storedCourse));
+        }
+
         const savedProgressString = localStorage.getItem('lingolink-progress');
         if (savedProgressString) {
             const savedProgress = JSON.parse(savedProgressString);
@@ -309,10 +315,10 @@ function QuestsPageContent() {
     <div className="flex flex-col h-full bg-secondary">
       <header className="sticky top-0 z-20 flex items-center justify-between p-4 border-b bg-background/95 backdrop-blur-sm">
         <div className="flex items-center gap-4">
-            {spainFlag && (
-                <Image src={spainFlag.imageUrl} width={40} height={30} alt="Spanish Flag" className="rounded-md" data-ai-hint={spainFlag.imageHint} />
+            {courseFlag && (
+                <Image src={courseFlag.imageUrl} width={40} height={30} alt={`${currentCourse.name} Flag`} className="rounded-md" data-ai-hint={courseFlag.imageHint} />
             )}
-            <h1 className="text-xl font-bold">Spanish</h1>
+            <h1 className="text-xl font-bold">{currentCourse.name}</h1>
         </div>
         <div className="flex items-center gap-4">
             <Button variant="ghost" className="rounded-full flex items-center px-3">

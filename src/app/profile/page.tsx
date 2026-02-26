@@ -36,17 +36,18 @@ const achievements = [
 ];
 
 const availableCourses = [
-    { id: 'es', name: 'Spanish', flagId: 'spain-flag', current: true },
-    { id: 'fr', name: 'French', flagId: 'france-flag', current: false },
-    { id: 'ar', name: 'Arabic', flagId: 'arabic-flag', current: false },
-    { id: 'en', name: 'English', flagId: 'english-flag', current: false },
-    { id: 'sw', name: 'Swahili', flagId: 'swahili-flag', current: false },
+    { id: 'es', name: 'Spanish', flagId: 'spain-flag' },
+    { id: 'fr', name: 'French', flagId: 'france-flag' },
+    { id: 'ar', name: 'Arabic', flagId: 'arabic-flag' },
+    { id: 'en', name: 'English', flagId: 'english-flag' },
+    { id: 'sw', name: 'Swahili', flagId: 'swahili-flag' },
 ];
 
 export default function ProfilePage() {
     const { toast } = useToast();
     
     const [profile, setProfile] = useState({ name: 'Jacob', username: '@jacob_lingo', avatarId: 'user-avatar' });
+    const [currentCourse, setCurrentCourse] = useState(availableCourses[0]);
     const [isClient, setIsClient] = useState(false);
     
     const [totalXp, setTotalXp] = useState(0);
@@ -67,6 +68,11 @@ export default function ProfilePage() {
             setEditName(parsedProfile.name);
             setEditUsername(parsedProfile.username);
             setEditAvatarId(parsedProfile.avatarId);
+        }
+
+        const storedCourse = localStorage.getItem('lingolink-course');
+        if (storedCourse) {
+            setCurrentCourse(JSON.parse(storedCourse));
         }
 
         const savedProgressString = localStorage.getItem('lingolink-progress');
@@ -126,10 +132,12 @@ export default function ProfilePage() {
         setIsSheetOpen(false);
     };
 
-    const handleAddCourse = (courseName: string) => {
+    const handleSwitchCourse = (course: {id: string, name: string, flagId: string}) => {
+        setCurrentCourse(course);
+        localStorage.setItem('lingolink-course', JSON.stringify(course));
         toast({
-            title: "Course Selected!",
-            description: `You've selected ${courseName}. Language switching will be implemented soon.`,
+            title: "Course Switched!",
+            description: `You are now learning ${course.name}. Your Quests page has been updated.`,
         });
     };
     
@@ -221,27 +229,27 @@ export default function ProfilePage() {
                 
                  <Card className="bg-card rounded-3xl">
                     <CardHeader>
-                        <CardTitle>My Courses</CardTitle>
-                        <CardDescription>Your language learning journeys.</CardDescription>
+                        <CardTitle>My Course</CardTitle>
+                        <CardDescription>Your current language learning journey.</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                        {availableCourses.filter(c => c.current).map(course => {
-                            const flagImage = PlaceHolderImages.find(f => f.id === course.flagId);
+                        {isClient && (() => {
+                            const flagImage = PlaceHolderImages.find(f => f.id === currentCourse.flagId);
                             return (
-                                <div key={course.id} className="flex items-center justify-between p-4 rounded-xl bg-secondary">
+                                <div key={currentCourse.id} className="flex items-center justify-between p-4 rounded-xl bg-secondary">
                                     <div className="flex items-center gap-4">
-                                        {flagImage && <Image src={flagImage.imageUrl} alt={`${course.name} flag`} width={40} height={30} className="rounded-md" />}
-                                        <p className="font-bold text-lg">{course.name}</p>
+                                        {flagImage && <Image src={flagImage.imageUrl} alt={`${currentCourse.name} flag`} width={40} height={30} className="rounded-md" />}
+                                        <p className="font-bold text-lg">{currentCourse.name}</p>
                                     </div>
                                     <span className="text-sm font-semibold text-primary">Current</span>
                                 </div>
                             );
-                        })}
+                        })()}
                          <Sheet>
                             <SheetTrigger asChild>
                                 <Button variant="outline" className="w-full h-14 rounded-xl border-dashed border-2">
                                     <PlusCircle className="mr-2 h-5 w-5" />
-                                    Add a new course
+                                    Switch course
                                 </Button>
                             </SheetTrigger>
                             <SheetContent>
@@ -256,8 +264,8 @@ export default function ProfilePage() {
                                                 key={course.id}
                                                 variant="outline"
                                                 className="w-full h-16 justify-start p-4 text-lg"
-                                                onClick={() => handleAddCourse(course.name)}
-                                                disabled={course.current}
+                                                onClick={() => handleSwitchCourse(course)}
+                                                disabled={isClient && course.id === currentCourse.id}
                                             >
                                                 {flagImage && <Image src={flagImage.imageUrl} alt={`${course.name} flag`} width={40} height={30} className="rounded-md mr-4" />}
                                                 <span>{course.name}</span>
