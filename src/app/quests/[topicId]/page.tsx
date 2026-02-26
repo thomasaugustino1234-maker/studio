@@ -10,8 +10,9 @@ import { Progress } from '@/components/ui/progress';
 import { CheckCircle, XCircle, X, Mic, RotateCcw, Volume2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const CORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_289689a740.mp3';
-const INCORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2022/03/10/audio_c3919f3f9e.mp3';
+const CORRECT_SOUND_URL = 'https://cdn.pixabay.com/audio/2021/08/04/audio_96cbf24a52.mp3';
+const INCORRECT_SOUND_URL = 'https://cdn.pixabay.com/audio/2022/03/10/audio_c3919f3f9e.mp3';
+
 
 interface IncorrectAnswer {
     question: Question;
@@ -67,12 +68,9 @@ export default function TopicPage() {
   const currentQuestion: Question | undefined = useMemo(() => topicQuestions[currentQuestionIndex], [topicQuestions, currentQuestionIndex]);
 
   useEffect(() => {
-    correctSoundRef.current = new Audio();
-    incorrectSoundRef.current = new Audio();
+    correctSoundRef.current = new Audio(CORRECT_SOUND_URL);
+    incorrectSoundRef.current = new Audio(INCORRECT_SOUND_URL);
     listeningAudioRef.current = new Audio();
-
-    correctSoundRef.current.src = CORRECT_SOUND_URL;
-    incorrectSoundRef.current.src = INCORRECT_SOUND_URL;
     
     correctSoundRef.current.load();
     incorrectSoundRef.current.load();
@@ -97,7 +95,9 @@ export default function TopicPage() {
         setSelection(transcript);
       };
       recognition.onerror = (event) => {
-        console.error("Speech recognition error", event.error);
+        if (event.error !== 'no-speech') {
+          console.error("Speech recognition error", event.error);
+        }
         setIsListening(false);
       };
       recognitionRef.current = recognition;
@@ -221,7 +221,7 @@ export default function TopicPage() {
             const playAudio = () => {
                 if (listeningAudioRef.current) {
                     listeningAudioRef.current.src = q.audioUrl;
-                    listeningAudioRef.current.play();
+                    listeningAudioRef.current.play().catch(e => console.error("Error playing audio:", e));
                 }
             }
             return (
