@@ -56,23 +56,5 @@ export const communityPosts: CommunityPost[] = [
         imageId: 'community-post-image-2',
         likes: 128,
         comments: []
-    },
-    {
-        id: 'post3',
-        author: 'Jacob',
-        authorAvatarId: 'user-avatar',
-        timestamp: '1d ago',
-        content: "What's the most beautiful word you've learned in Spanish so far? For me, it's 'ojalá', which means 'hopefully' or 'I wish'. It has such a poetic sound.",
-        likes: 76,
-        comments: [
-            {
-                id: 'c2',
-                author: 'Carlos',
-                authorAvatarId: 'community-avatar-2',
-                content: "Good one! I like 'amanecer' - 'dawn'.",
-                timestamp: '22h ago',
-                replies: []
-            }
-        ]
     }
 ];
