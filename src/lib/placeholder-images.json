@@ -27,74 +27,74 @@
     {
       "id": "shop-double-xp",
       "description": "Icon for a double XP boost.",
-      "imageUrl": "https://images.unsplash.com/photo-1618218152562-4b2e835e01b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib29zdCUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5Njk4MjB8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "boost illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=2X+XP",
+      "imageHint": "double xp"
     },
     {
       "id": "shop-streak-freeze",
       "description": "Icon for a streak freeze.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392390-32130386241c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaGllbGQlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzcyOTY5ODUwfDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "shield illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Streak+Freeze",
+      "imageHint": "streak freeze"
     },
     {
       "id": "shop-extra-hearts",
       "description": "Icon for extra hearts.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392428-21cd761f1a5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFydCUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5Njk4NzF8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "heart illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Extra+Hearts",
+      "imageHint": "extra hearts"
     },
     {
       "id": "shop-timed-challenge",
       "description": "Icon for a timed challenge.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392359-22687133d719?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0aW1lciUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5Njk5MDF8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "timer illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Timed+Challenge",
+      "imageHint": "timed challenge"
     },
     {
       "id": "shop-golden-parrot",
       "description": "A golden outfit for a parrot.",
-      "imageUrl": "https://images.unsplash.com/photo-1617293772099-b0071c3c4155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXJyb3QlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzcyOTY5OTQxfDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "parrot illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Golden+Parrot",
+      "imageHint": "golden parrot"
     },
     {
       "id": "shop-pirate-hat",
       "description": "A pirate hat.",
-      "imageUrl": "https://images.unsplash.com/photo-1617293772099-b0071c3c4155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXJyb3QlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzcyOTY5OTQxfDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "pirate illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Pirate+Hat",
+      "imageHint": "pirate hat"
     },
     {
       "id": "shop-sunglasses",
       "description": "A pair of cool sunglasses.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392397-2195f8a42b1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdW5nbGFzc2VzJTIwaWxsdXN0cmF0aW9ufGVufDB8fHx8MTc3MjEwMjA1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sunglasses illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Sunglasses",
+      "imageHint": "sunglasses icon"
     },
     {
       "id": "shop-french-pack",
       "description": "Icon for French lessons pack.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392461-8935c1d68372?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmFuY2UlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzcyOTcwMDQwfDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "france illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=French+Pack",
+      "imageHint": "french pack"
     },
     {
       "id": "shop-japanese-pack",
       "description": "Icon for Japanese lessons pack.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392408-82a17f4a25a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxqYXBhbiUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5NzAwNjd8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "japan illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Japanese+Pack",
+      "imageHint": "japanese pack"
     },
     {
       "id": "shop-mystery-box",
       "description": "A mystery box.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392455-83c31d16c14e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnaWZ0Ym94JTIwaWxsdXN0cmF0aW9ufGVufDB8fHx8MTc3MjEwMjA3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "giftbox illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Mystery+Box",
+      "imageHint": "mystery box"
     },
     {
       "id": "shop-pro-badge",
       "description": "A pro badge.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392437-8854b7c1a5b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWRnZSUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5NzAwOTZ8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "badge illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Pro+Badge",
+      "imageHint": "pro badge"
     },
     {
       "id": "shop-custom-theme",
       "description": "Icon for a custom theme.",
-      "imageUrl": "https://images.unsplash.com/photo-1611649392436-8854b7c1a5b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYWxldHRlJTIwaWxsdXN0cmF0aW9ufGVufDB8fHx8MTc3MjEwMjA5OXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "palette illustration"
+      "imageUrl": "https://placehold.co/600x400/FFF9F2/8A4DFF?text=Custom+Theme",
+      "imageHint": "custom theme"
     }
   ]
 }
