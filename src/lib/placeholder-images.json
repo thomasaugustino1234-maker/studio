@@ -27,74 +27,74 @@
     {
       "id": "shop-double-xp",
       "description": "Icon for a double XP boost.",
-      "imageUrl": "https://images.unsplash.com/photo-1768198566180-015d58f624cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXJ0b29uJTIwYm9vc3R8ZW58MHx8fHwxNzcyMTAxMzU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon boost"
+      "imageUrl": "https://images.unsplash.com/photo-1618218152562-4b2e835e01b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib29zdCUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5Njk4MjB8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "boost illustration"
     },
     {
       "id": "shop-streak-freeze",
       "description": "Icon for a streak freeze.",
-      "imageUrl": "https://images.unsplash.com/photo-1672957387463-abde9e76314b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwc2hpZWxkfGVufDB8fHx8MTc3MjEwMTM1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon shield"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392390-32130386241c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzaGllbGQlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzcyOTY5ODUwfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "shield illustration"
     },
     {
       "id": "shop-extra-hearts",
       "description": "Icon for extra hearts.",
-      "imageUrl": "https://images.unsplash.com/photo-1769167024664-adde2f760b46?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXJ0b29uJTIwaGVhcnR8ZW58MHx8fHwxNzcyMTAxMzU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon heart"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392428-21cd761f1a5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZWFydCUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5Njk4NzF8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "heart illustration"
     },
     {
       "id": "shop-timed-challenge",
       "description": "Icon for a timed challenge.",
-      "imageUrl": "https://picsum.photos/seed/shop-challenge/400/300",
-      "imageHint": "cartoon stopwatch"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392359-22687133d719?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0aW1lciUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5Njk5MDF8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "timer illustration"
     },
     {
       "id": "shop-golden-parrot",
       "description": "A golden outfit for a parrot.",
-      "imageUrl": "https://images.unsplash.com/photo-1747009792063-cb57158d02ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXJ0b29uJTIwcGFycm90fGVufDB8fHx8MTc3MjEwMTM1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon parrot"
+      "imageUrl": "https://images.unsplash.com/photo-1617293772099-b0071c3c4155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXJyb3QlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzcyOTY5OTQxfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "parrot illustration"
     },
     {
       "id": "shop-pirate-hat",
       "description": "A pirate hat.",
-      "imageUrl": "https://images.unsplash.com/photo-1770240080339-872269ce435d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJ0b29uJTIwaGF0fGVufDB8fHx8MTc3MjEwMTM1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon hat"
+      "imageUrl": "https://images.unsplash.com/photo-1617293772099-b0071c3c4155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYXJyb3QlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzcyOTY5OTQxfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "pirate illustration"
     },
     {
       "id": "shop-sunglasses",
       "description": "A pair of cool sunglasses.",
-      "imageUrl": "https://images.unsplash.com/photo-1771622769202-56158673fdc4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXJ0b29uJTIwc3VuZ2xhc3Nlc3xlbnwwfHx8fDE3NzIxMDEzNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon sunglasses"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392397-2195f8a42b1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdW5nbGFzc2VzJTIwaWxsdXN0cmF0aW9ufGVufDB8fHx8MTc3MjEwMjA1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sunglasses illustration"
     },
     {
       "id": "shop-french-pack",
       "description": "Icon for French lessons pack.",
-      "imageUrl": "https://images.unsplash.com/photo-1583553455208-5d3614850a2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXJ0b29uJTIwZmxhZ3xlbnwwfHx8fDE3NzIxMDEzNTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon flag"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392461-8935c1d68372?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmFuY2UlMjBpbGx1c3RyYXRpb258ZW58MHx8fHwxNzcyOTcwMDQwfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "france illustration"
     },
     {
       "id": "shop-japanese-pack",
       "description": "Icon for Japanese lessons pack.",
-      "imageUrl": "https://images.unsplash.com/photo-1583553455208-5d3614850a2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXJ0b29uJTIwZmxhZ3xlbnwwfHx8fDE3NzIxMDEzNTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon flag"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392408-82a17f4a25a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxqYXBhbiUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5NzAwNjd8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "japan illustration"
     },
     {
       "id": "shop-mystery-box",
       "description": "A mystery box.",
-      "imageUrl": "https://images.unsplash.com/photo-1771255217872-99fe6c876e45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXJ0b29uJTIwYm94fGVufDB8fHx8MTc3MjEwMTM1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon box"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392455-83c31d16c14e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnaWZ0Ym94JTIwaWxsdXN0cmF0aW9ufGVufDB8fHx8MTc3MjEwMjA3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "giftbox illustration"
     },
     {
       "id": "shop-pro-badge",
       "description": "A pro badge.",
-      "imageUrl": "https://images.unsplash.com/photo-1725621504723-650753ae3994?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYXJ0b29uJTIwYmFkZ2V8ZW58MHx8fHwxNzcyMTAxMzU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon badge"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392437-8854b7c1a5b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYWRnZSUyMGlubHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5NzAwOTZ8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "badge illustration"
     },
     {
       "id": "shop-custom-theme",
       "description": "Icon for a custom theme.",
-      "imageUrl": "https://images.unsplash.com/photo-1719084299855-f8cdbf42ec57?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYXJ0b29uJTIwcGFsZXR0ZXxlbnwwfHx8fDE3NzIxMDEzNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cartoon palette"
+      "imageUrl": "https://images.unsplash.com/photo-1611649392436-8854b7c1a5b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYWxldHRlJTIwaWxsdXN0cmF0aW9ufGVufDB8fHx8MTc3MjEwMjA5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "palette illustration"
     }
   ]
 }
