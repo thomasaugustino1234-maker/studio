@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { questsData, Topic, Unit } from '@/lib/quests-data';
 import { Question, ListeningQuestion } from '@/lib/questions-data';
@@ -21,6 +21,8 @@ interface QuizResults {
     topicId: string;
 }
 
+const TROPHY_SOUND_URL = 'https://actions.google.com/sounds/v1/achievements/achievement_fanfare.ogg';
+
 export default function ResultsPage() {
     const router = useRouter();
     const params = useParams();
@@ -31,8 +33,14 @@ export default function ResultsPage() {
     const [unit, setUnit] = useState<Unit | null>(null);
     const [performance, setPerformance] = useState<'green' | 'yellow' | 'red' | null>(null);
     const [xpEarned, setXpEarned] = useState(0);
+    const [isPerfect, setIsPerfect] = useState(false);
+    const trophySoundRef = useRef<HTMLAudioElement | null>(null);
+
 
     useEffect(() => {
+        trophySoundRef.current = new Audio(TROPHY_SOUND_URL);
+        trophySoundRef.current.load();
+        
         const storedResults = sessionStorage.getItem('quizResults');
         if (storedResults) {
             const parsedResults: QuizResults = JSON.parse(storedResults);
@@ -49,6 +57,12 @@ export default function ResultsPage() {
             const accuracy = parsedResults.totalQuestions > 0 ? Math.round((parsedResults.correctAnswers / parsedResults.totalQuestions) * 100) : 0;
             const performanceColor = accuracy >= 80 ? 'green' : accuracy >= 60 ? 'yellow' : 'red';
             setPerformance(performanceColor);
+            
+            const isPerfectScore = accuracy === 100;
+            if (isPerfectScore) {
+                setIsPerfect(true);
+                trophySoundRef.current?.play();
+            }
 
             let foundTopic: Topic | undefined;
             let foundUnit: Unit | undefined;
@@ -109,6 +123,12 @@ export default function ResultsPage() {
                         }
                     }
                 }
+                
+                // 4. Update trophy status
+                if (isPerfectScore) {
+                    savedProgress.hasTrophy = true;
+                }
+                
                 localStorage.setItem('lingolink-progress', JSON.stringify(savedProgress));
 
             } else {
@@ -137,9 +157,9 @@ export default function ResultsPage() {
         switch (performance) {
             case 'green':
                 return {
-                    message: accuracy === 100 ? "Perfect!" : "Great job!",
-                    icon: Trophy,
-                    iconColor: "text-yellow-400 fill-yellow-400",
+                    message: "Great job!",
+                    icon: Award,
+                    iconColor: "text-green-500",
                     cardClass: "bg-green-100 dark:bg-green-900/30 border-green-300 dark:border-green-700",
                 };
             case 'yellow':
@@ -169,33 +189,45 @@ export default function ResultsPage() {
             </header>
             <main className="flex-1 overflow-y-auto p-4 sm:p-6">
                 <div className="max-w-2xl mx-auto">
-                    <Card className={cn("text-center p-6 rounded-3xl mb-6", performanceInfo.cardClass)}>
-                         <performanceInfo.icon className={cn("w-16 h-16 mx-auto mb-4", performanceInfo.iconColor)} />
-                         <h2 className="text-3xl font-bold mb-2">{performanceInfo.message}</h2>
-                         <p className="text-muted-foreground mb-6">You've completed "{topic.title}" from Unit {unit.unitNumber}.</p>
+                    {isPerfect ? (
+                        <Card className="text-center p-6 rounded-3xl mb-6 bg-yellow-100 border-yellow-300 animate-trophy-in">
+                            <Trophy className="w-20 h-20 mx-auto text-yellow-500" fill="currentColor"/>
+                            <h2 className="text-3xl font-bold mt-4">PERFECT!</h2>
+                            <p className="text-muted-foreground mb-6">You've earned a Golden Trophy!</p>
+                        </Card>
+                    ) : (
+                         <Card className={cn("text-center p-6 rounded-3xl mb-6", performanceInfo.cardClass)}>
+                             <performanceInfo.icon className={cn("w-16 h-16 mx-auto mb-4", performanceInfo.iconColor)} />
+                             <h2 className="text-3xl font-bold mb-2">{performanceInfo.message}</h2>
+                             <p className="text-muted-foreground">You've completed "{topic.title}" from Unit {unit.unitNumber}.</p>
+                         </Card>
+                    )}
 
-                         <div className="grid grid-cols-2 gap-4 text-left">
-                            <Card className="bg-background/50 p-4 rounded-2xl">
-                                <CardHeader className="p-0 mb-2">
-                                    <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                                        <Target className="w-4 h-4"/> Accuracy
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent className="p-0">
-                                    <p className="text-3xl font-bold">{accuracy}%</p>
-                                </CardContent>
-                            </Card>
-                            <Card className="bg-background/50 p-4 rounded-2xl">
-                                <CardHeader className="p-0 mb-2">
-                                    <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                                        <Star className="w-4 h-4"/> Total XP
-                                    </CardTitle>
-                                </CardHeader>
-                                <CardContent className="p-0">
-                                    <p className="text-3xl font-bold">+{xpEarned}</p>
-                                </CardContent>
-                            </Card>
-                         </div>
+                    <Card className="rounded-3xl mb-6 bg-card">
+                         <CardContent className="p-6">
+                            <div className="grid grid-cols-2 gap-4 text-left">
+                                <Card className="bg-secondary/50 p-4 rounded-2xl">
+                                    <CardHeader className="p-0 mb-2">
+                                        <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                                            <Target className="w-4 h-4"/> Accuracy
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="p-0">
+                                        <p className="text-3xl font-bold">{accuracy}%</p>
+                                    </CardContent>
+                                </Card>
+                                <Card className="bg-secondary/50 p-4 rounded-2xl">
+                                    <CardHeader className="p-0 mb-2">
+                                        <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
+                                            <Star className="w-4 h-4"/> Total XP
+                                        </CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="p-0">
+                                        <p className="text-3xl font-bold">+{xpEarned}</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                         </CardContent>
                     </Card>
 
                     {incorrectAnswers.length > 0 && (

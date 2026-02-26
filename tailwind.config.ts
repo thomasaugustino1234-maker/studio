@@ -107,13 +107,23 @@ export default {
             boxShadow: '0 0 0px 0px hsl(var(--primary) / 0.5)',
             borderColor: 'hsl(var(--border))',
           },
-        }
+        },
+        'trophy-in': {
+          '0%': { opacity: '0', transform: 'scale(0.5) translateY(50px)' },
+          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
+        'trophy-pulse': {
+            '0%, 100%': { transform: 'scale(1)', filter: 'drop-shadow(0 0 4px #f59e0b)' },
+            '50%': { transform: 'scale(1.05)', filter: 'drop-shadow(0 0 12px #f59e0b)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'liquid-fill': 'liquid-fill 1.2s ease-in-out forwards',
         'shop-glow': 'shop-glow 1.5s ease-in-out',
+        'trophy-in': 'trophy-in 0.7s ease-out forwards',
+        'trophy-pulse': 'trophy-pulse 2.5s ease-in-out infinite',
       },
     },
   },

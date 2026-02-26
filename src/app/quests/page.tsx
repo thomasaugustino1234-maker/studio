@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles, X, Bookmark } from 'lucide-react';
+import { Check, Lock, Star, BookOpen, Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe, Sparkles, X, Bookmark, Trophy } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -18,6 +18,9 @@ import {
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { parseISO } from 'date-fns';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
 
 const icons: { [key: string]: React.ElementType } = {
   Hand, CaseSensitive, MessageSquare, Languages, Users, Pen, Briefcase, UtensilsCrossed, Apple, GlassWater, ShoppingBasket, Map, Bus, Plane, History, FastForward, Calendar, Globe,
@@ -241,12 +244,53 @@ const UnitSection = ({ unit, isLastUnit }: { unit: Unit, isLastUnit: boolean }) 
 function QuestsPageContent() {
     const spainFlag = PlaceHolderImages.find(img => img.id === 'spain-flag');
     const [dynamicQuestsData, setDynamicQuestsData] = useState<Unit[]>(questsData);
+    const [hasTrophy, setHasTrophy] = useState(false);
+    const [streak, setStreak] = useState(0);
 
     useEffect(() => {
         const savedProgressString = localStorage.getItem('lingolink-progress');
         if (savedProgressString) {
             const savedProgress = JSON.parse(savedProgressString);
             
+            if (savedProgress.hasTrophy) {
+                setHasTrophy(true);
+            }
+
+            if (savedProgress.activity && Array.isArray(savedProgress.activity)) {
+                const activeDays = savedProgress.activity.map(a => parseISO(a.date));
+                if (activeDays.length > 0) {
+                    const sortedDays = activeDays.map(d => d.getTime()).sort((a, b) => b - a);
+                    let currentStreak = 0;
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    const yesterday = new Date(today);
+                    yesterday.setDate(today.getDate() - 1);
+            
+                    const firstDay = new Date(sortedDays[0]);
+                    firstDay.setHours(0,0,0,0);
+            
+                    if (firstDay.getTime() === today.getTime() || firstDay.getTime() === yesterday.getTime()) {
+                        currentStreak = 1;
+                        for (let i = 0; i < sortedDays.length - 1; i++) {
+                            const current = new Date(sortedDays[i]);
+                            const next = new Date(sortedDays[i+1]);
+                            current.setHours(0,0,0,0);
+                            next.setHours(0,0,0,0);
+                            
+                            const diffTime = current.getTime() - next.getTime();
+                            const diffDays = diffTime / (1000 * 3600 * 24);
+            
+                            if (diffDays === 1) {
+                                currentStreak++;
+                            } else if (diffDays > 1) {
+                                break;
+                            }
+                        }
+                    }
+                    setStreak(currentStreak);
+                }
+            }
+
             const newQuestsData = questsData.map(unit => ({
                 ...unit,
                 topics: unit.topics.map(topic => {
@@ -277,6 +321,22 @@ function QuestsPageContent() {
             <Button variant="ghost" className="rounded-full flex items-center px-3">
                 <Sparkles className="text-blue-500 fill-blue-500 h-6 w-6" /> <span className="ml-2 font-bold text-lg">1200</span>
             </Button>
+             {hasTrophy && (
+                <TooltipProvider>
+                    <Tooltip>
+                        <TooltipTrigger>
+                            {streak > 0 ? (
+                                <Trophy className="text-yellow-400 animate-trophy-pulse h-7 w-7" fill="currentColor" />
+                            ) : (
+                                <Trophy className="text-blue-300 h-7 w-7" fill="currentColor" />
+                            )}
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>{streak > 0 ? 'Golden Trophy Active!' : 'Trophy Frozen!'}</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </TooltipProvider>
+            )}
         </div>
       </header>
       <main className="flex-1 overflow-y-auto">

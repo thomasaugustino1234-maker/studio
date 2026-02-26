@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Bell, ArrowRight, BookOpen, Flame, Star, MoreHorizontal, Activity } from 'lucide-react';
+import { Bell, ArrowRight, BookOpen, Flame, Star, MoreHorizontal, Activity, Trophy } from 'lucide-react';
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
@@ -81,6 +81,7 @@ export default function Home() {
   const [streak, setStreak] = useState(0);
   const [lessonsDone, setLessonsDone] = useState(0);
   const [weeklyActivity, setWeeklyActivity] = useState<{ name: string; minutes: number }[]>([]);
+  const [hasTrophy, setHasTrophy] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
@@ -88,6 +89,10 @@ export default function Home() {
     if (!savedProgressString) return;
 
     const savedProgress = JSON.parse(savedProgressString);
+    
+    if (savedProgress.hasTrophy) {
+      setHasTrophy(true);
+    }
     
     // Calculate Stats
     if (savedProgress.activity && Array.isArray(savedProgress.activity)) {
@@ -209,6 +214,22 @@ export default function Home() {
              </CardContent>
           )}
         </Card>
+        
+        {isClient && hasTrophy && (
+            <Card className={cn("rounded-3xl", streak > 0 ? 'bg-yellow-100 border-yellow-300' : 'bg-blue-50 border-blue-200')}>
+                <CardContent className="p-4 flex items-center gap-4">
+                    {streak > 0 ? (
+                        <Trophy className="w-10 h-10 text-yellow-500 animate-trophy-pulse" fill="currentColor"/>
+                    ) : (
+                        <Trophy className="w-10 h-10 text-blue-300" fill="currentColor" />
+                    )}
+                    <div>
+                        <h3 className="font-bold text-lg">{streak > 0 ? 'Golden Trophy Active!' : 'Trophy Frozen!'}</h3>
+                        <p className="text-sm text-muted-foreground">{streak > 0 ? 'Keep your streak going to keep it shining!' : 'Losing your streak froze your trophy. Complete a perfect lesson to restore it!'}</p>
+                    </div>
+                </CardContent>
+            </Card>
+        )}
 
         <div className="grid grid-cols-2 gap-4">
             {isClient ? (
