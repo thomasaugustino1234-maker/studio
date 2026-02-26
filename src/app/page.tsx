@@ -144,7 +144,7 @@ export default function Home() {
         ...unit,
         topics: unit.topics.map(topic => ({
             ...topic,
-            status: savedProgress.topics[topic.id]?.status || topic.status,
+            status: savedProgress.topics?.[topic.id]?.status || topic.status,
         }))
     }));
 

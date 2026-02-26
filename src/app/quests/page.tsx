@@ -250,7 +250,7 @@ function QuestsPageContent() {
             const newQuestsData = questsData.map(unit => ({
                 ...unit,
                 topics: unit.topics.map(topic => {
-                    const progressStatus = savedProgress[topic.id]?.status;
+                    const progressStatus = savedProgress.topics?.[topic.id]?.status;
                     if (progressStatus) {
                         return { ...topic, status: progressStatus };
                     }
