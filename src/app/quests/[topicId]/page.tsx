@@ -3,11 +3,11 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { questsData, Unit, Topic } from '@/lib/quests-data';
-import { questionsByTopic, Question, MultipleChoiceQuestion, FillInTheBlankQuestion, SpeechQuestion, WordBankQuestion } from '@/lib/questions-data';
+import { questionsByTopic, Question, MultipleChoiceQuestion, FillInTheBlankQuestion, SpeechQuestion, WordBankQuestion, ListeningQuestion } from '@/lib/questions-data';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
-import { CheckCircle, XCircle, X, Mic, RotateCcw } from 'lucide-react';
+import { CheckCircle, XCircle, X, Mic, RotateCcw, Volume2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const CORRECT_SOUND_URL = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_289689a740.mp3';
@@ -32,8 +32,9 @@ export default function TopicPage() {
     let foundUnit: Unit | undefined;
 
     for (const u of questsData) {
-      foundTopic = u.topics.find((t) => t.id === topicId);
-      if (foundTopic) {
+      const t = u.topics.find((t) => t.id === topicId);
+      if (t) {
+        foundTopic = t;
         foundUnit = u;
         break;
       }
@@ -61,12 +62,18 @@ export default function TopicPage() {
 
   const correctSoundRef = useRef<HTMLAudioElement | null>(null);
   const incorrectSoundRef = useRef<HTMLAudioElement | null>(null);
+  const listeningAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const currentQuestion: Question | undefined = useMemo(() => topicQuestions[currentQuestionIndex], [topicQuestions, currentQuestionIndex]);
 
   useEffect(() => {
-    correctSoundRef.current = new Audio(CORRECT_SOUND_URL);
-    incorrectSoundRef.current = new Audio(INCORRECT_SOUND_URL);
+    correctSoundRef.current = new Audio();
+    incorrectSoundRef.current = new Audio();
+    listeningAudioRef.current = new Audio();
+
+    correctSoundRef.current.src = CORRECT_SOUND_URL;
+    incorrectSoundRef.current.src = INCORRECT_SOUND_URL;
+    
     correctSoundRef.current.load();
     incorrectSoundRef.current.load();
     
@@ -170,10 +177,8 @@ export default function TopicPage() {
     let answer = '';
     if (currentQuestion.type === 'speech') {
         answer = (currentQuestion as SpeechQuestion).sentence;
-    } else if (currentQuestion.type === 'word-bank') {
-        answer = (currentQuestion as WordBankQuestion).correctAnswer;
     } else {
-        answer = (currentQuestion as MultipleChoiceQuestion | FillInTheBlankQuestion).correctAnswer;
+        answer = (currentQuestion as (MultipleChoiceQuestion | FillInTheBlankQuestion | WordBankQuestion | ListeningQuestion)).correctAnswer;
     }
 
     const normalizedSelection = selection.trim().toLowerCase().replace(/[.?!,¿]/g, '').replace(/\s\s+/g, ' ');
@@ -211,6 +216,45 @@ export default function TopicPage() {
   
   const renderQuestion = () => {
     switch(currentQuestion.type) {
+        case 'listening': {
+            const q = currentQuestion as ListeningQuestion;
+            const playAudio = () => {
+                if (listeningAudioRef.current) {
+                    listeningAudioRef.current.src = q.audioUrl;
+                    listeningAudioRef.current.play();
+                }
+            }
+            return (
+                <div className="flex flex-col items-center space-y-8">
+                    <Button size="icon" className="h-28 w-28 rounded-full bg-primary text-primary-foreground hover:bg-primary/90" onClick={playAudio}>
+                        <Volume2 className="h-12 w-12" />
+                    </Button>
+                    <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+                        {q.options.map((option) => {
+                            const isSelected = selection === option;
+                            const isCorrectAnswer = option === q.correctAnswer;
+                            return (
+                                <Button
+                                    key={option}
+                                    onClick={() => setSelection(option)}
+                                    className={cn(
+                                        "h-auto text-lg py-4 whitespace-normal justify-start text-left",
+                                        "border-b-4 text-card-foreground",
+                                        !hasChecked && `border-gray-300 bg-card ${isSelected ? 'bg-secondary border-primary' : 'hover:bg-muted'}`,
+                                        hasChecked && isCorrectAnswer && "bg-green-500 border-green-700 text-white hover:bg-green-500",
+                                        hasChecked && isSelected && !isCorrectAnswer && "bg-red-500 border-red-700 text-white hover:bg-red-500",
+                                        hasChecked && !isSelected && !isCorrectAnswer && "bg-card border-gray-300 text-muted-foreground opacity-50"
+                                    )}
+                                    disabled={hasChecked}
+                                >
+                                    {option}
+                                </Button>
+                            );
+                        })}
+                    </div>
+                </div>
+            )
+        }
         case 'multiple-choice': {
             const q = currentQuestion as MultipleChoiceQuestion;
             return (
@@ -362,7 +406,7 @@ export default function TopicPage() {
                                 {isCorrect ? "Correct!" : "Incorrect!"}
                             </span>
                             {!isCorrect && currentQuestion.type !== 'speech' && (
-                                <p className="text-sm font-medium text-muted-foreground">Correct answer: <span className="font-bold text-foreground">{(currentQuestion as (MultipleChoiceQuestion | FillInTheBlankQuestion | WordBankQuestion)).correctAnswer}</span></p>
+                                <p className="text-sm font-medium text-muted-foreground">Correct answer: <span className="font-bold text-foreground">{(currentQuestion as (MultipleChoiceQuestion | FillInTheBlankQuestion | WordBankQuestion | ListeningQuestion)).correctAnswer}</span></p>
                             )}
                              {!isCorrect && currentQuestion.type === 'speech' && (
                                 <p className="text-sm font-medium text-muted-foreground">You said: <span className="font-bold text-foreground">{selection}</span></p>

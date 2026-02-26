@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { questsData, Topic, Unit } from '@/lib/quests-data';
-import { Question } from '@/lib/questions-data';
+import { Question, ListeningQuestion } from '@/lib/questions-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, XCircle, Target, Repeat, Star, ShieldAlert, Award, Trophy } from 'lucide-react';
@@ -186,14 +186,14 @@ export default function ResultsPage() {
                              <div className="space-y-4">
                                 {incorrectAnswers.map(({ question, selectedAnswer }, index) => (
                                     <div key={index} className="p-4 bg-secondary rounded-xl">
-                                        <p className="font-semibold text-muted-foreground mb-2">{question.question}</p>
+                                        <p className="font-semibold text-muted-foreground mb-2">{question.prompt}</p>
                                         <div className="flex items-center gap-2 text-sm">
                                             <XCircle className="w-5 h-5 text-red-500 flex-shrink-0" /> 
                                             <p className="text-red-500 font-semibold line-through">{selectedAnswer}</p>
                                         </div>
                                         <div className="flex items-center gap-2 text-sm mt-1">
                                             <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-                                            <p className="text-green-500 font-semibold">{question.correctAnswer}</p>
+                                            <p className="text-green-500 font-semibold">{(question as Exclude<Question, { type: 'speech' }>).correctAnswer}</p>
                                         </div>
                                     </div>
                                 ))}
