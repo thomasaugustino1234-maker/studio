@@ -17,6 +17,78 @@
       "description": "An illustration of the flag of Spain.",
       "imageUrl": "https://images.unsplash.com/photo-1555993539-e0bd82f8a353?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmbGFnJTIwb2YlMjBzcGFpbnxlbnwwfHx8fDE3NzI5NTA5NzV8MA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "spain flag"
+    },
+    {
+      "id": "shop-double-xp",
+      "description": "Icon for a double XP boost.",
+      "imageUrl": "https://images.unsplash.com/photo-1558338363-8a225043f8ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwb3dlciUyMHVwfGVufDB8fHx8MTc3MjA5NzY1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "power up"
+    },
+    {
+      "id": "shop-streak-freeze",
+      "description": "Icon for a streak freeze.",
+      "imageUrl": "https://images.unsplash.com/photo-1516715094483-75da7dee9758?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbm93Zmxha2UlMjBzaGllbGR8ZW58MHx8fHwxNzcyMDk3NjU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "snowflake shield"
+    },
+    {
+      "id": "shop-extra-hearts",
+      "description": "Icon for extra hearts.",
+      "imageUrl": "https://picsum.photos/seed/shop3/400/300",
+      "imageHint": "heart plus"
+    },
+    {
+      "id": "shop-timed-challenge",
+      "description": "Icon for a timed challenge.",
+      "imageUrl": "https://images.unsplash.com/photo-1635755088057-a0d3898d3618?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzdG9wd2F0Y2glMjBsaWdodG5pbmd8ZW58MHx8fHwxNzcyMDk3NjU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stopwatch lightning"
+    },
+    {
+      "id": "shop-golden-parrot",
+      "description": "A golden outfit for a parrot.",
+      "imageUrl": "https://images.unsplash.com/photo-1504579264001-833438f93df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxnb2xkJTIwcGFycm90fGVufDB8fHx8MTc3MjA5NzY1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold parrot"
+    },
+    {
+      "id": "shop-pirate-hat",
+      "description": "A pirate hat.",
+      "imageUrl": "https://images.unsplash.com/photo-1766186202168-06ac430a8c77?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwaXJhdGUlMjBoYXR8ZW58MHx8fHwxNzcyMDk3NjU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pirate hat"
+    },
+    {
+      "id": "shop-sunglasses",
+      "description": "A pair of cool sunglasses.",
+      "imageUrl": "https://images.unsplash.com/photo-1764673674584-b1cda29dde97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3VuZ2xhc3NlcyUyMGNvb2x8ZW58MHx8fHwxNzcyMDk3NjU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sunglasses cool"
+    },
+    {
+      "id": "shop-french-pack",
+      "description": "Icon for French lessons pack.",
+      "imageUrl": "https://images.unsplash.com/photo-1686087127912-41d83dbfadaf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxGcmFuY2UlMjBmbGFnfGVufDB8fHx8MTc3MjA5NzY1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "France flag"
+    },
+    {
+      "id": "shop-japanese-pack",
+      "description": "Icon for Japanese lessons pack.",
+      "imageUrl": "https://images.unsplash.com/photo-1627045513738-b30a564a6dd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxKYXBhbiUyMGZsYWd8ZW58MHx8fHwxNzcyMDk3NjU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Japan flag"
+    },
+    {
+      "id": "shop-mystery-box",
+      "description": "A mystery box.",
+      "imageUrl": "https://images.unsplash.com/photo-1761471858192-c97158a53d0f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxteXN0ZXJ5JTIwYm94fGVufDB8fHx8MTc3MjA2NTQyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mystery box"
+    },
+    {
+      "id": "shop-pro-badge",
+      "description": "A pro badge.",
+      "imageUrl": "https://images.unsplash.com/photo-1557775209-af7bbe9121df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnb2xkJTIwYmFkZ2V8ZW58MHx8fHwxNzcyMDk3NjU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold badge"
+    },
+    {
+      "id": "shop-custom-theme",
+      "description": "Icon for a custom theme.",
+      "imageUrl": "https://images.unsplash.com/photo-1591724316824-a6986e18e5c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYWludCUyMHBhbGV0dGV8ZW58MHx8fHwxNzcxOTg1NTg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "paint palette"
     }
   ]
 }

@@ -1,24 +1,20 @@
 'use client';
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Bell, Crown, Search, Star, PlayCircle, MoreHorizontal } from 'lucide-react';
+import { Bell, Crown, Search, Star, PlayCircle, MoreHorizontal, Gem, BookOpen, ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts';
+import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 
-const progressData = [
-  { name: 'Jan', progress: 20 },
-  { name: 'Feb', progress: 35 },
-  { name: 'Mar', progress: 30 },
-  { name: 'Apr', progress: 50 },
-  { name: 'May', progress: 45 },
-  { name: 'Jun', progress: 60 },
-  { name: 'Jul', progress: 75 },
+const dailyQuests = [
+  { title: "Complete 3 lessons", progress: 100, xp: 50 },
+  { title: "Earn 100 XP", progress: 75, xp: 25 },
+  { title: "Practice 10 minutes", progress: 50, xp: 20 },
 ];
 
 export default function Home() {
@@ -37,106 +33,168 @@ export default function Home() {
         <div className="flex items-center gap-4">
           <div className="relative hidden md:block">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input placeholder="Search..." className="w-64 pl-10 bg-card" />
+            <Input placeholder="Search..." className="w-64 pl-10 bg-card rounded-full" />
           </div>
           <Button variant="ghost" size="icon" className="rounded-full">
             <Bell className="h-6 w-6" />
           </Button>
-          <Avatar className="h-10 w-10">
+          <Avatar className="h-10 w-10 border-2 border-primary">
             {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
             <AvatarFallback>J</AvatarFallback>
           </Avatar>
         </div>
       </header>
 
-      <main className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-6">
-        <Card className="rounded-lg bg-card overflow-hidden">
-          <CardContent className="p-0 flex flex-col md:flex-row items-center">
-            {spainFlag && (
-                <div className="w-full md:w-1/3">
-                    <Image
-                      src={spainFlag.imageUrl}
-                      alt={spainFlag.description}
-                      width={400}
-                      height={200}
-                      className="object-cover h-full w-full"
-                      data-ai-hint={spainFlag.imageHint}
-                    />
+      <main className="flex-1 p-4 sm:p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-6">
+          <Card className="rounded-2xl bg-card overflow-hidden shadow-soft-lg">
+            <CardContent className="p-0 flex flex-col md:flex-row items-center">
+              {spainFlag && (
+                  <div className="w-full md:w-1/3 relative aspect-video md:aspect-auto md:h-full">
+                      <Image
+                        src={spainFlag.imageUrl}
+                        alt={spainFlag.description}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={spainFlag.imageHint}
+                      />
+                  </div>
+              )}
+              <div className="p-8 w-full md:w-2/3">
+                <p className="text-sm font-semibold text-primary">CONTINUE LEARNING</p>
+                <CardTitle className="text-2xl font-bold mt-1">Spanish B2</CardTitle>
+                <CardDescription className="text-muted-foreground mt-2">
+                  You have completed 6 out of 10 lessons. Keep up the great work!
+                </CardDescription>
+                <div className="flex items-center gap-4 mt-6">
+                  <Progress value={60} className="w-full h-2 bg-primary/20" />
+                  <span className="text-sm font-bold text-primary">60%</span>
                 </div>
-            )}
-            <div className="p-6 w-full md:w-2/3">
-              <p className="text-sm font-semibold text-primary">CONTINUE LEARNING</p>
-              <CardTitle className="text-xl font-bold mt-1">Spanish B2</CardTitle>
-              <CardDescription className="text-muted-foreground mt-1">
-                You have completed 6 out of 10 lessons.
-              </CardDescription>
-              <div className="flex items-center gap-4 mt-4">
-                <Progress value={60} className="w-full h-2" />
-                <span className="text-sm font-semibold">60%</span>
+                <Button className="mt-8 rounded-full font-bold px-6">
+                  <PlayCircle className="w-5 h-5 mr-2" />
+                  Continue lesson
+                </Button>
               </div>
-              <Button className="mt-6">
-                <PlayCircle className="w-5 h-5 mr-2" />
-                Continue lesson
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
 
-        <div>
-            <h2 className="text-xl font-bold mb-4">Weekly Activity</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="rounded-lg bg-card">
-                <CardContent className="p-6 flex items-center gap-6">
-                    <div className="bg-primary/10 p-3 rounded-lg">
-                        <Star className="w-6 h-6 text-primary" />
+          <h2 className="text-xl font-bold">Your Next Steps</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="rounded-2xl bg-card shadow-soft-lg hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-3">
+                    <div className="p-3 bg-primary/10 rounded-lg">
+                      <BookOpen className="w-6 h-6 text-primary" />
                     </div>
-                    <div>
-                        <p className="text-sm text-muted-foreground">Points</p>
-                        <p className="text-2xl font-bold">1,200</p>
-                    </div>
+                    <span>Practice Vocabulary</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">Strengthen your word power with flashcards and quizzes.</p>
                 </CardContent>
+                 <CardFooter>
+                  <Button variant="outline" className="rounded-full">Start Practice</Button>
+                </CardFooter>
               </Card>
-              <Card className="rounded-lg bg-card">
-                <CardContent className="p-6 flex items-center gap-6">
-                    <div className="bg-accent/10 p-3 rounded-lg">
-                        <Crown className="w-6 h-6 text-accent" />
+              <Card className="rounded-2xl bg-card shadow-soft-lg hover:shadow-lg transition-shadow">
+                <CardHeader>
+                   <CardTitle className="flex items-center gap-3">
+                    <div className="p-3 bg-accent/80 rounded-lg">
+                      <ShieldCheck className="w-6 h-6 text-accent-foreground" />
                     </div>
-                    <div>
-                        <p className="text-sm text-muted-foreground">Leaderboard</p>
-                        <p className="text-2xl font-bold">#5</p>
-                    </div>
+                    <span>Review Mistakes</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">Learn from your past errors to master difficult concepts.</p>
                 </CardContent>
+                <CardFooter>
+                  <Button variant="outline" className="rounded-full">Start Review</Button>
+                </CardFooter>
               </Card>
             </div>
         </div>
 
-        <Card className="rounded-lg bg-card">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-xl font-bold">Monthly Progress</CardTitle>
-            <MoreHorizontal className="w-5 h-5 text-muted-foreground" />
-          </CardHeader>
-          <CardContent className="pt-0">
-            <div className="h-60">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={progressData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
-                  <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
-                  <YAxis tickLine={false} axisLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
-                  <Tooltip
-                    cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1 }}
-                    contentStyle={{
-                      background: 'hsl(var(--card))',
-                      borderRadius: 'var(--radius)',
-                      border: '1px solid hsl(var(--border))',
-                    }}
-                    labelStyle={{ color: 'hsl(var(--foreground))' }}
-                  />
-                  <Line type="monotone" dataKey="progress" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: 'hsl(var(--primary))' }} activeDot={{ r: 6 }} name="Progress" />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="lg:col-span-1 space-y-6">
+            <Card className="rounded-2xl bg-card shadow-soft-lg">
+              <CardHeader>
+                <CardTitle>Leaderboard</CardTitle>
+                <CardDescription>Your weekly ranking</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between p-3 bg-primary/10 rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <span className="font-bold text-lg">5</span>
+                     <Avatar className="h-10 w-10">
+                      {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
+                      <AvatarFallback>J</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="font-bold">You</p>
+                      <p className="text-sm text-primary font-semibold">1,200 XP</p>
+                    </div>
+                  </div>
+                  <Crown className="w-6 h-6 text-yellow-500" />
+                </div>
+                 <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="font-bold text-lg text-muted-foreground">6</span>
+                    <Avatar className="h-10 w-10">
+                      <AvatarImage src="https://picsum.photos/seed/friend1/100/100" alt="Friend 1" />
+                      <AvatarFallback>A</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="font-semibold">Alex</p>
+                      <p className="text-sm text-muted-foreground">1,150 XP</p>
+                    </div>
+                  </div>
+                </div>
+                 <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="font-bold text-lg text-muted-foreground">7</span>
+                     <Avatar className="h-10 w-10">
+                      <AvatarImage src="https://picsum.photos/seed/friend2/100/100" alt="Friend 2" />
+                      <AvatarFallback>S</AvatarFallback>
+                    </Avatar>
+                    <div>
+                      <p className="font-semibold">Sarah</p>
+                      <p className="text-sm text-muted-foreground">1,100 XP</p>
+                    </div>
+                  </div>
+                </div>
+                <Button variant="link" className="w-full">View full leaderboard</Button>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-2xl bg-card shadow-soft-lg">
+              <CardHeader>
+                <CardTitle>Daily Quests</CardTitle>
+                <CardDescription>Complete quests to earn XP</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {dailyQuests.map((quest, index) => (
+                  <div key={index}>
+                    <div className="flex justify-between items-center mb-1">
+                      <p className="font-semibold text-sm">{quest.title}</p>
+                      <p className="text-sm font-bold text-primary flex items-center gap-1">
+                        <Gem className="w-4 h-4" /> +{quest.xp}
+                      </p>
+                    </div>
+                    <Progress value={quest.progress} className="h-2" />
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
+             <Card className="rounded-2xl bg-card shadow-soft-lg text-center p-6">
+                <CardTitle className="text-xl mb-2">Go Pro</CardTitle>
+                <CardDescription className="mb-4">Unlock all features and get unlimited hearts!</CardDescription>
+                <Button className="w-full rounded-full font-bold bg-yellow-500 text-black hover:bg-yellow-600">
+                  <Star className="w-5 h-5 mr-2" />
+                  Upgrade Now
+                </Button>
+              </Card>
+        </div>
       </main>
     </div>
   );
