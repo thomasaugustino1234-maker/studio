@@ -2,13 +2,12 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { Gem, ShoppingCart, Sparkles } from 'lucide-react';
+import { ShoppingCart, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { shopItems, ShopItem } from '@/lib/shop-items';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useToast } from '@/hooks/use-toast';
-import { SidebarTrigger } from '@/components/ui/sidebar';
 
 export default function ShopPage() {
   const [userXp, setUserXp] = useState(2500);
@@ -34,9 +33,6 @@ export default function ShopPage() {
     <div className="flex flex-col h-full bg-secondary text-foreground">
        <header className="flex items-center justify-between p-4 sm:p-6 border-b bg-background">
          <div className="flex items-center gap-4">
-          <div className="md:hidden">
-            <SidebarTrigger />
-          </div>
           <h1 className="text-2xl font-bold">Shop</h1>
         </div>
         <div className="flex items-center gap-2 font-bold text-lg text-primary">
@@ -51,7 +47,7 @@ export default function ShopPage() {
             const placeholderImage = PlaceHolderImages.find(img => img.id === item.imageId);
             const canAfford = userXp >= item.price;
             return (
-              <Card key={item.id} className="flex flex-col overflow-hidden bg-card rounded-lg shadow-sm">
+              <Card key={item.id} className="flex flex-col overflow-hidden bg-card rounded-3xl shadow-sm">
                 <CardHeader className="p-0">
                   {placeholderImage && (
                     <div className="aspect-video relative">

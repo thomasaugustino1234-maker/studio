@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/components/layout/app-sidebar';
 import { Toaster } from '@/components/ui/toaster';
+import { BottomNav } from '@/components/layout/bottom-nav';
 
 export const metadata: Metadata = {
   title: 'LingoLink',
@@ -24,14 +23,12 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased">
-        <SidebarProvider>
-            <AppSidebar />
-            <main className="flex-1 peer-[[data-variant=inset]]:min-h-0">
-                {children}
-            </main>
-          <Toaster />
-        </SidebarProvider>
+      <body className="font-body antialiased bg-background">
+        <main className="pb-28">
+            {children}
+        </main>
+        <BottomNav />
+        <Toaster />
       </body>
     </html>
   );
