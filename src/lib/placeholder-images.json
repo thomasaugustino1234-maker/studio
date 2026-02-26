@@ -113,6 +113,30 @@
       "description": "Icon for an AI Tutor Bot.",
       "imageUrl": "https://images.unsplash.com/photo-1555992336-fb0d29498b13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyb2JvdCUyMGF2YXRhcnxlbnwwfHx8fDE3NzMyNTc3MjN8MA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "robot avatar"
+    },
+    {
+      "id": "community-avatar-1",
+      "description": "A 3D style avatar for a female user.",
+      "imageUrl": "https://images.unsplash.com/photo-1643782290458-5d382d5581b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHwzZCUyMGF2YXRhciUyMGZlbWFsZXxlbnwwfHx8fDE3NzMyNzY3MDJ8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "3d female avatar"
+    },
+    {
+      "id": "community-avatar-2",
+      "description": "A 3D style avatar of a person with glasses.",
+      "imageUrl": "https://images.unsplash.com/photo-1657214059233-5626b35eb349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzMHx8M2QlMjBhdmF0YXJ8ZW58MHx8fHwxNzcyOTYyMzUxfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "3d avatar glasses"
+    },
+    {
+      "id": "community-post-image-1",
+      "description": "A photo of a person studying a language.",
+      "imageUrl": "https://images.unsplash.com/photo-1554310633-c20054a10688?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYW5ndWFnZSUyMHN0dWR5fGVufDB8fHx8MTc3MzI3Njc3NXww&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "language study"
+    },
+    {
+      "id": "community-post-image-2",
+      "description": "A photo of a person traveling in Spain.",
+      "imageUrl": "https://images.unsplash.com/photo-1517404409-5553be3a45c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0cmF2ZWwlMjBzcGFpbnxlbnwwfHx8fDE3NzMyNzY4MDV8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "travel spain"
     }
   ]
 }

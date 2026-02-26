@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { LayoutGrid, Target, Signal, BookOpen, Store } from 'lucide-react';
+import { LayoutGrid, Target, Signal, BookOpen, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const menuItems = [
@@ -10,7 +10,7 @@ const menuItems = [
   { href: "/quests", icon: Target, label: "Quests" },
   { href: "/progress", icon: Signal, label: "Progress" },
   { href: "/library", icon: BookOpen, label: "Library" },
-  { href: "/shop", icon: Store, label: "Shop" },
+  { href: "/community", icon: Users, label: "Community" },
 ];
 
 export function BottomNav() {
@@ -21,7 +21,7 @@ export function BottomNav() {
       <div className="bg-background/80 backdrop-blur-sm rounded-full flex items-center p-2 shadow-lg border">
         <nav className="flex items-center gap-1">
           {menuItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
             return (
               <Link
                 href={item.href}
