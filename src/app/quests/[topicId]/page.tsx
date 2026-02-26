@@ -10,8 +10,8 @@ import { Progress } from '@/components/ui/progress';
 import { CheckCircle, XCircle, X, Mic, RotateCcw, Volume2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const CORRECT_SOUND_URL = 'https://cdn.pixabay.com/audio/2021/08/04/audio_96cbf24a52.mp3';
-const INCORRECT_SOUND_URL = 'https://cdn.pixabay.com/audio/2022/03/10/audio_c3919f3f9e.mp3';
+const CORRECT_SOUND_URL = 'https://actions.google.com/sounds/v1/positive/success_bell.ogg';
+const INCORRECT_SOUND_URL = 'https://actions.google.com/sounds/v1/negative/failure_notification.ogg';
 
 
 interface IncorrectAnswer {
